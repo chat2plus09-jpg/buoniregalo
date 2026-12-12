@@ -1,0 +1,89 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+<meta charset="utf-8">
+<title>Riscuoti il tuo massaggio</title>
+<meta name="claude:search" content="Pagina per riscuotere buoni massaggio inserendo il codice stampato sul coupon. Mostra il tipo di massaggio e la durata, poi prepara un messaggio WhatsApp con la richiesta. Stile sobrio da centro benessere, in verde e oro.">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@600;700&family=Nunito+Sans:wght@400;700&display=swap">
+<style>
+:root{--bg:#FBE9E6;--card:#FFF8EE;--ink:#3A2430;--muted:#7B5A66;--green:#6B2D45;--brass:#C48A1E;--line:#EBC9C9;--err:#A12E3E;
+box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+@media (prefers-color-scheme: dark){:root:not([data-theme="light"]){--bg:#2A1A22;--card:#36212C;--ink:#F6E6EA;--muted:#C9A9B5;--green:#F0A3B8;--brass:#E8BB62;--line:#52303F;--err:#F08C9B}}
+:root[data-theme="dark"]{--bg:#2A1A22;--card:#36212C;--ink:#F6E6EA;--muted:#C9A9B5;--green:#F0A3B8;--brass:#E8BB62;--line:#52303F;--err:#F08C9B}
+html{scroll-padding-top:env(safe-area-inset-top,0px)}*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:400 16px/1.55 'Nunito Sans',system-ui,sans-serif}
+main{max-width:520px;margin:0 auto;padding:30px 18px 44px}
+h1{font:700 36px/1.1 'Cormorant Garamond',Georgia,serif;margin:0 0 6px;color:var(--green)}
+.sub{color:var(--muted);margin:0 0 22px}
+.box{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:18px;margin-bottom:18px}
+label{display:block;font-weight:700;margin-bottom:8px}
+.row{display:flex;gap:10px}
+input{flex:1;min-width:0;font:700 20px 'Courier New',monospace;letter-spacing:.08em;text-transform:uppercase;padding:12px 14px;border:1.5px solid var(--line);border-radius:10px;background:var(--bg);color:var(--ink)}
+button,.btn{font:700 16px 'Nunito Sans',system-ui,sans-serif;border-radius:10px;padding:12px 18px;border:0;background:var(--green);color:var(--bg);cursor:pointer;min-height:46px;text-decoration:none;display:inline-flex;align-items:center;justify-content:center}
+.ghost{background:transparent;color:var(--muted);border:1px solid var(--line)}
+:focus-visible{outline:3px solid var(--brass);outline-offset:2px}
+h2{font:700 25px/1.2 'Cormorant Garamond',Georgia,serif;margin:0 0 4px;color:var(--green)}
+.meta{color:var(--brass);font-weight:700;margin:0 0 8px}
+.msg{background:var(--bg);border-radius:10px;padding:12px;margin:12px 0;color:var(--muted);font-size:15px}
+.err{color:var(--err);font-weight:700;margin:12px 0 0}
+.acts{display:flex;gap:10px;flex-wrap:wrap}
+h3{font:700 20px 'Cormorant Garamond',Georgia,serif;color:var(--green);margin:26px 0 8px}
+ul{list-style:none;padding:0;margin:0}li{padding:9px 0;border-top:1px solid var(--line)}li span{color:var(--muted);font-size:14px}
+details summary{cursor:pointer;font-weight:700;color:var(--green)}
+@media print{button,.btn{display:none}}
+
+</style>
+</head>
+<body>
+<main>
+<h1>Eliana, riscuoti il tuo massaggio</h1>
+<p class="sub">Inserisci il codice che trovi sul tuo buono.</p>
+<div class="box">
+<label for="cod">Codice</label>
+<div class="row"><input id="cod" maxlength="7" autocomplete="off" autocapitalize="characters" spellcheck="false" placeholder="MS-XXXX"><button id="ver">Verifica</button></div>
+<div id="esito"></div>
+</div>
+<h3>Già richiesti</h3>
+<ul id="usati"></ul>
+<h3>Il menù</h3>
+<details><summary>Vedi tutti i tipi di massaggio</summary><ul id="menu"></ul></details>
+</main>
+<script>
+var NUM='393312438934';
+var B=[{"code": "MS-J8PC", "t": "Decontratturante schiena e spalle", "d": "30 minuti", "x": "Schiena e spalle da studentessa sotto esame: si scioglie tutto."}, {"code": "MS-D8R3", "t": "Svedese rilassante", "d": "45 minuti", "x": "Il classico: lento, caldo e morbido, con candele e crema."}, {"code": "MS-99RV", "t": "Cervicale e nuca", "d": "20 minuti", "x": "Per il collo di chi sta ore chinata sui libri."}, {"code": "MS-QYG3", "t": "Cuoio capelluto e viso", "d": "20 minuti", "x": "Pausa totale per la testa, a luce soffusa. Telefono spento, promesso."}, {"code": "MS-SD7J", "t": "Gambe e piedi", "d": "30 minuti", "x": "Per i piedi che hanno camminato troppo e le gambe che si lamentano."}, {"code": "MS-Y6PN", "t": "Mani e avambracci", "d": "15 minuti", "x": "Per le mani che scrivono, ripassano e sottolineano tutto il giorno."}, {"code": "MS-3APC", "t": "Aromaterapico", "d": "45 minuti", "x": "Candele profumate e crema a scelta: lavanda, arancio dolce o vaniglia."}, {"code": "MS-K35T", "t": "Impacco caldo e lombare", "d": "30 minuti", "x": "Borsa calda, massaggio dolce e zero pretese: per i giorni in cui serve."}, {"code": "MS-9Q89", "t": "Massaggio completo", "d": "60 minuti", "x": "Un’ora intera, dalla testa ai piedi. Trattamento da vera Leone."}, {"code": "MS-VRTJ", "t": "Dopo l’esame", "d": "30 minuti", "x": "Vale per ogni esame, qualunque voto. Prima si riposa, poi si festeggia."}, {"code": "MS-UJFM", "t": "A tempo illimitato", "d": "Durata libera", "x": "Come da scommessa del 10 novembre. Finisce quando lo dici tu."}, {"code": "MS-J4T2", "t": "Jolly", "d": "A scelta", "x": "Scegli tu il tipo e il momento. Non servono spiegazioni."}];
+var KEY='riscossi-massaggi',st={};
+try{st=JSON.parse(localStorage.getItem(KEY)||'{}')}catch(e){st={}}
+function salva(){try{localStorage.setItem(KEY,JSON.stringify(st))}catch(e){}}
+function $(i){return document.getElementById(i)}
+function el(tag,cls,txt){var e=document.createElement(tag);if(cls)e.className=cls;if(txt!==undefined)e.textContent=txt;return e}
+function oggi(){return new Date().toLocaleDateString('it-IT',{day:'numeric',month:'long'})}
+function find(c){c=c.trim().toUpperCase().replace(/\s+/g,'');if(c.indexOf('-')<0&&c.indexOf('MS')===0)c='MS-'+c.slice(2);return B.filter(function(b){return b.code===c})[0]}
+function messaggio(b){return 'Ciao Matteo! Voglio riscuotere il mio buono massaggio: '+b.t+' (codice '+b.code+'). Quando sei libero?'}
+function href(b){return 'https://wa.me/'+NUM+'?text='+encodeURIComponent(messaggio(b))}
+function liste(){
+ var u=$('usati');u.textContent='';var n=0;
+ B.forEach(function(b){if(st[b.code]){n++;var li=el('li');li.appendChild(el('strong',null,b.t));li.appendChild(el('br'));li.appendChild(el('span',null,'Richiesto il '+st[b.code]+' · '+b.code));u.appendChild(li)}});
+ if(!n){var li=el('li');li.appendChild(el('span',null,'Nessun buono riscosso per ora.'));u.appendChild(li)}
+ var m=$('menu');m.textContent='';
+ B.forEach(function(b){var li=el('li');li.appendChild(el('strong',null,b.t));li.appendChild(el('br'));li.appendChild(el('span',null,b.d+' · '+b.x));m.appendChild(li)});
+}
+function esito(){
+ var o=$('esito');o.textContent='';var v=$('cod').value;if(!v.trim())return;
+ var b=find(v);
+ if(!b){o.appendChild(el('p','err','Codice non valido. Controlla di averlo scritto come sul buono.'));return}
+ if(st[b.code]){o.appendChild(el('p','err','Questo buono è già stato richiesto il '+st[b.code]+'.'));return}
+ o.appendChild(el('h2',null,b.t));o.appendChild(el('p','meta',b.d));o.appendChild(el('p',null,b.x));
+ o.appendChild(el('div','msg',messaggio(b)));
+ var a=el('div','acts');
+ var l=el('a','btn','Invia la richiesta su WhatsApp');l.href=href(b);l.target='_blank';l.rel='noopener';
+ l.addEventListener('click',function(){st[b.code]=oggi();salva();setTimeout(function(){o.textContent='';o.appendChild(el('p','meta','Richiesta segnata. Se WhatsApp non si è aperto, annulla e riprova.'));var r=el('button','ghost','Annulla richiesta');r.addEventListener('click',function(){delete st[b.code];salva();o.textContent='';liste()});o.appendChild(r);liste()},300)});
+ a.appendChild(l);o.appendChild(a);
+}
+$('ver').addEventListener('click',esito);
+$('cod').addEventListener('keydown',function(e){if(e.key==='Enter')esito()});
+liste();
+
+</script>
+</body>
+</html>
