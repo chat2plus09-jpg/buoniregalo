@@ -78,6 +78,21 @@ details summary{cursor:pointer;font-weight:700;color:var(--green);min-height:32p
 @keyframes pop{from{opacity:0;transform:translateY(10px) scale(.5)}to{opacity:1;transform:none}}
 .inc{list-style:none;padding:0;margin:6px 0 14px}.inc li{padding:5px 0 5px 22px;position:relative;font-size:15px;color:var(--muted)}.inc li:before{content:'';position:absolute;left:2px;top:15px;width:11px;height:2px;border-radius:2px;background:var(--brass)}
 .can{display:block;margin:0 auto}
+.intro{position:fixed;inset:0;z-index:100;background:#0E0B1F;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:6px;transition:opacity .8s}
+.intro.out{opacity:0;pointer-events:none}
+.lion{width:min(72vw,300px);height:auto}
+.lh{transform-origin:100px 110px;animation:shk 1.5s .8s ease-in-out}
+@keyframes shk{0%,100%{transform:none}8%{transform:translate(-3px,1px) scale(1.04)}20%{transform:translate(3px,-1px) scale(1.07)}35%{transform:translate(-3px,1px) scale(1.07)}50%{transform:translate(3px,0) scale(1.07)}65%{transform:translate(-2px,1px) scale(1.05)}80%{transform:scale(1.03)}}
+.jw{animation:jw 1.5s .8s ease-in-out}
+@keyframes jw{0%,100%{transform:none}20%,75%{transform:translateY(15px)}}
+.mi{transform-box:fill-box;transform-origin:50% 0;animation:mo 1.5s .8s ease-in-out both;transform:scaleY(.04)}
+@keyframes mo{0%{transform:scaleY(.04)}20%,75%{transform:scaleY(1)}100%{transform:scaleY(.04)}}
+.wv2{transform-box:fill-box;transform-origin:center;opacity:0;animation:w2 1.4s 1s ease-out}
+@keyframes w2{0%{transform:scale(.8);opacity:.8}100%{transform:scale(2.3);opacity:0}}
+.intro p{margin:0;color:#E4B965;font:700 22px 'Cormorant Garamond',Georgia,serif;letter-spacing:.14em;text-transform:uppercase;opacity:0;animation:pi .9s forwards}
+.intro .p1{animation-delay:.3s;font-size:15px;color:#B9B3E6}.intro .p2{animation-delay:2.4s}
+@keyframes pi{to{opacity:1}}
+
 .fl{transform-box:fill-box;transform-origin:50% 100%;animation:fk 1.8s ease-in-out infinite}
 @keyframes fk{0%,100%{transform:scale(1) rotate(-1deg)}30%{transform:scale(.93,1.08) rotate(2deg)}60%{transform:scale(1.04,.96) rotate(-2deg)}}
 .glow{transform-box:fill-box;transform-origin:center;animation:gl 2.4s ease-in-out infinite}
@@ -88,6 +103,12 @@ details summary{cursor:pointer;font-weight:700;color:var(--green);min-height:32p
 .hl{fill:var(--brass);stroke:none;animation:hlp 2.2s ease-in-out infinite}
 .hs{fill:none;stroke:var(--brass);stroke-width:3.6;stroke-linecap:round;animation:hlp 2.2s ease-in-out infinite}
 @keyframes hlp{0%,100%{opacity:.35}50%{opacity:1}}
+.txt{text-transform:none;font:400 17px 'Nunito Sans',system-ui,sans-serif;letter-spacing:normal}
+textarea{width:100%;font:400 16px/1.4 'Nunito Sans',system-ui,sans-serif;padding:12px 14px;border:1.5px solid var(--line);border-radius:12px;background:var(--bg);color:var(--ink);resize:vertical}
+.ck{display:flex;gap:10px;align-items:center;font-weight:400;margin:14px 0 6px}
+.ck input{flex:none;width:22px;min-width:22px;height:22px;padding:0;accent-color:var(--green)}
+.badge{display:inline-block;border-radius:99px;padding:2px 10px;font-size:13px;font-weight:700;border:1px solid var(--line);color:var(--muted)}
+.badge.ok2{color:var(--green);border-color:var(--green)}.badge.no{color:var(--err);border-color:var(--err)}
 .rp{transform-box:fill-box;transform-origin:center;animation:rp 2.7s ease-out infinite;opacity:0}
 @keyframes rp{0%{transform:scale(.6);opacity:.9}100%{transform:scale(3.4);opacity:0}}
 .bb{animation:bb 2.2s ease-in infinite}@keyframes bb{0%{transform:translateY(0);opacity:0}20%{opacity:1}100%{transform:translateY(-8px);opacity:0}}
@@ -102,11 +123,12 @@ details summary{cursor:pointer;font-weight:700;color:var(--green);min-height:32p
 </style>
 </head>
 <body>
+<div id="intro" class="intro"><svg class="lion" viewBox="-8 -8 216 216" aria-hidden="true"><circle cx="100" cy="100" r="96" fill="none" stroke="#E4B965" stroke-width="4"/><circle cx="100" cy="100" r="90" fill="none" stroke="#E4B965" stroke-width="1.2" opacity=".6"/><circle class="wv2" cx="100" cy="112" r="40" fill="none" stroke="#E4B965" stroke-width="2"/><circle class="wv2" style="animation-delay:1.15s" cx="100" cy="112" r="40" fill="none" stroke="#E4B965" stroke-width="2"/><circle class="wv2" style="animation-delay:1.4s" cx="100" cy="112" r="40" fill="none" stroke="#E4B965" stroke-width="2"/><g class="lh"><ellipse cx="100" cy="34" rx="17" ry="33" fill="#8F6A1F" transform="rotate(0.0 100 104)"/><ellipse cx="100" cy="34" rx="17" ry="33" fill="#8F6A1F" transform="rotate(25.7 100 104)"/><ellipse cx="100" cy="34" rx="17" ry="33" fill="#8F6A1F" transform="rotate(51.4 100 104)"/><ellipse cx="100" cy="34" rx="17" ry="33" fill="#8F6A1F" transform="rotate(77.1 100 104)"/><ellipse cx="100" cy="34" rx="17" ry="33" fill="#8F6A1F" transform="rotate(102.9 100 104)"/><ellipse cx="100" cy="34" rx="17" ry="33" fill="#8F6A1F" transform="rotate(128.6 100 104)"/><ellipse cx="100" cy="34" rx="17" ry="33" fill="#8F6A1F" transform="rotate(154.3 100 104)"/><ellipse cx="100" cy="34" rx="17" ry="33" fill="#8F6A1F" transform="rotate(180.0 100 104)"/><ellipse cx="100" cy="34" rx="17" ry="33" fill="#8F6A1F" transform="rotate(205.7 100 104)"/><ellipse cx="100" cy="34" rx="17" ry="33" fill="#8F6A1F" transform="rotate(231.4 100 104)"/><ellipse cx="100" cy="34" rx="17" ry="33" fill="#8F6A1F" transform="rotate(257.1 100 104)"/><ellipse cx="100" cy="34" rx="17" ry="33" fill="#8F6A1F" transform="rotate(282.9 100 104)"/><ellipse cx="100" cy="34" rx="17" ry="33" fill="#8F6A1F" transform="rotate(308.6 100 104)"/><ellipse cx="100" cy="34" rx="17" ry="33" fill="#8F6A1F" transform="rotate(334.3 100 104)"/><ellipse cx="100" cy="46" rx="15" ry="27" fill="#B98A2E" transform="rotate(12.9 100 104)"/><ellipse cx="100" cy="46" rx="15" ry="27" fill="#B98A2E" transform="rotate(38.6 100 104)"/><ellipse cx="100" cy="46" rx="15" ry="27" fill="#B98A2E" transform="rotate(64.3 100 104)"/><ellipse cx="100" cy="46" rx="15" ry="27" fill="#B98A2E" transform="rotate(90.0 100 104)"/><ellipse cx="100" cy="46" rx="15" ry="27" fill="#B98A2E" transform="rotate(115.7 100 104)"/><ellipse cx="100" cy="46" rx="15" ry="27" fill="#B98A2E" transform="rotate(141.4 100 104)"/><ellipse cx="100" cy="46" rx="15" ry="27" fill="#B98A2E" transform="rotate(167.1 100 104)"/><ellipse cx="100" cy="46" rx="15" ry="27" fill="#B98A2E" transform="rotate(192.9 100 104)"/><ellipse cx="100" cy="46" rx="15" ry="27" fill="#B98A2E" transform="rotate(218.6 100 104)"/><ellipse cx="100" cy="46" rx="15" ry="27" fill="#B98A2E" transform="rotate(244.3 100 104)"/><ellipse cx="100" cy="46" rx="15" ry="27" fill="#B98A2E" transform="rotate(270.0 100 104)"/><ellipse cx="100" cy="46" rx="15" ry="27" fill="#B98A2E" transform="rotate(295.7 100 104)"/><ellipse cx="100" cy="46" rx="15" ry="27" fill="#B98A2E" transform="rotate(321.4 100 104)"/><ellipse cx="100" cy="46" rx="15" ry="27" fill="#B98A2E" transform="rotate(347.1 100 104)"/><circle cx="64" cy="68" r="14" fill="#C98F2E"/><circle cx="64" cy="68" r="7" fill="#7A4A2A"/><circle cx="136" cy="68" r="14" fill="#C98F2E"/><circle cx="136" cy="68" r="7" fill="#7A4A2A"/><ellipse cx="100" cy="108" rx="44" ry="48" fill="#D9A441"/><ellipse cx="100" cy="126" rx="27" ry="20" fill="#F2D58E"/><ellipse cx="82" cy="95" rx="7.5" ry="4.5" fill="#fff"/><circle cx="83" cy="95" r="3" fill="#2A1A10"/><ellipse cx="118" cy="95" rx="7.5" ry="4.5" fill="#fff"/><circle cx="117" cy="95" r="3" fill="#2A1A10"/><path d="M70 84 92 93M130 84 108 93" stroke="#5A3A12" stroke-width="4" stroke-linecap="round"/><g class="mi"><path d="M80 130Q100 123 120 130Q118 156 100 160Q82 156 80 130Z" fill="#6B1620"/><ellipse cx="100" cy="151" rx="10" ry="5" fill="#D4566B"/><path d="M86 130l3 11 3-11zM108 130l3 11 3-11z" fill="#fff"/></g><path d="M92 112h16l-8 10z" fill="#4A2020"/><path d="M100 122v7M80 130Q100 123 120 130" stroke="#5A3A12" stroke-width="2.4" fill="none" stroke-linecap="round"/><g class="jw"><path d="M78 142Q100 176 122 142Q100 152 78 142Z" fill="#D9A441"/><path d="M90 146l2.5-6 2.5 6zM105 146l2.5-6 2.5 6z" fill="#fff"/></g></g></svg><p class="p1">Matteo presenta</p><p class="p2">I buoni di Eliana</p></div>
 <canvas id="cf"></canvas>
 <main>
 <div class="top"><button class="tg" id="tg" aria-label="Cambia tema"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="9"/><path d="M12 3a9 9 0 0 0 0 18z" fill="currentColor"/></svg></button></div>
 <header class="hero"><div class="fx" aria-hidden="true"><span style="left:8%;animation-delay:0.0s;animation-duration:8s"></span><span style="left:22%;animation-delay:2.5s;animation-duration:9s"></span><span style="left:38%;animation-delay:5.0s;animation-duration:7s"></span><span style="left:55%;animation-delay:1.2s;animation-duration:10s"></span><span style="left:70%;animation-delay:3.8s;animation-duration:8s"></span><span style="left:84%;animation-delay:6.0s;animation-duration:9s"></span><span style="left:93%;animation-delay:0.8s;animation-duration:7s"></span></div><svg class="can" viewBox="0 0 80 96" width="72" height="86" aria-hidden="true"><defs><radialGradient id="gl"><stop offset="0" stop-color="#E0B65C" stop-opacity=".55"/><stop offset="1" stop-color="#E0B65C" stop-opacity="0"/></radialGradient></defs><circle class="glow" cx="40" cy="30" r="30" fill="url(#gl)"/><rect x="28" y="46" width="24" height="42" rx="4" fill="var(--card)" stroke="var(--brass)" stroke-width="2"/><path d="M40 46v-6" stroke="var(--ink)" stroke-width="2" stroke-linecap="round"/><path class="fl" d="M40 14c7 8 8 14 0 24-8-10-7-16 0-24z" fill="var(--brass)"/></svg><h1>Eliana, riscuoti il tuo massaggio</h1><p class="sub">Inserisci il codice che trovi sul tuo buono.</p><div class="prog"><div class="bar"><i id="bar"></i></div><span id="cnt"></span></div></header>
-<div class="tabs" role="tablist"><button class="tab on" data-v="home">Riscuoti</button><button class="tab" data-v="scegli">Scegli il massaggio</button></div>
+<div class="tabs" role="tablist"><button class="tab on" data-v="home">Riscuoti</button><button class="tab" data-v="scegli">Scegli</button><button class="tab" data-v="crea">Crea il tuo</button></div>
 <section id="v-home">
 <div class="ios" id="ios" hidden>Per averla come app: tocca <b>Condividi</b> e poi <b>Aggiungi alla schermata Home</b>.<br><button class="ghost" id="okios" style="min-height:38px;margin-top:8px">Ho capito</button></div>
 <div class="box">
@@ -125,6 +147,25 @@ details summary{cursor:pointer;font-weight:700;color:var(--green);min-height:32p
 <p class="sub" style="text-align:center">Tocca il massaggio che ti piace: qui trovi il codice anche senza il buono stampato.</p>
 <div class="chips" id="chips2"></div><div class="tiles" id="tiles"></div><div id="det"></div>
 </section>
+<section id="v-crea" hidden>
+<p class="sub" style="text-align:center">Inventa un coupon tutto tuo. Se è di tipo intimo, serve l’ok di Matteo.</p>
+<div class="box">
+<label for="ct">Titolo</label><input id="ct" class="txt" maxlength="40" placeholder="Es. Cena a sorpresa">
+<label for="cx" style="margin-top:14px">Cosa vorresti?</label><textarea id="cx" rows="3" maxlength="200" placeholder="Descrivi il tuo coupon…"></textarea>
+<label class="ck"><input type="checkbox" id="ci"> È un coupon di tipo intimo / sessuale</label>
+<p class="sub" id="cnote" style="min-height:22px;margin:0 0 10px"></p>
+<button id="cinv">Crea il coupon</button>
+</div>
+<h3>I tuoi coupon</h3><div id="miei"></div>
+<button class="ghost" id="cchk" style="margin-top:10px">Controlla risposte di Matteo</button>
+</section>
+<section id="v-auth" hidden>
+<div class="box"><h2>Coupon da autorizzare</h2><div id="adet"></div>
+<label for="apin" style="margin-top:14px">PIN di Matteo</label>
+<div class="row"><input id="apin" type="password" inputmode="numeric" maxlength="4" placeholder="PIN" autocomplete="off"></div>
+<div class="acts" style="margin-top:12px"><button id="aok">Approva</button><button class="ghost" id="ano">Rifiuta</button></div>
+<p id="aes" class="meta"></p></div>
+</section>
 </main>
 <script>
 var PINH='ef5839d610a3567ed8e2b6df29dce544e3fb9ffbaf45f507b3a69fbc5e81f507';
@@ -142,12 +183,22 @@ function messaggio(b){var z=b.z.charAt(0).toLowerCase()+b.z.slice(1);return 'Mat
 var CUSTOM='';
 function testo(b){var c=CUSTOM.trim();return c?c+'\n\n('+b.t+', '+b.d+' · codice '+b.code+')':messaggio(b)}
 function href(b){return 'https://wa.me/'+NUM+'?text='+encodeURIComponent(testo(b))}
+function roar(){try{var A=window.AudioContext||window.webkitAudioContext,c=new A(),t=c.currentTime+.05,g=c.createGain(),f=c.createBiquadFilter(),o=c.createOscillator(),lf=c.createOscillator(),lg=c.createGain(),n=c.createBufferSource(),bf=c.createBuffer(1,c.sampleRate*2,c.sampleRate),da=bf.getChannelData(0),ng=c.createGain(),i;
+ g.gain.setValueAtTime(0,t);g.gain.linearRampToValueAtTime(.5,t+.25);g.gain.linearRampToValueAtTime(.35,t+1.1);g.gain.exponentialRampToValueAtTime(.001,t+1.8);
+ f.type='lowpass';f.frequency.setValueAtTime(900,t);f.frequency.linearRampToValueAtTime(350,t+1.7);
+ o.type='sawtooth';o.frequency.setValueAtTime(95,t);o.frequency.exponentialRampToValueAtTime(48,t+1.8);lf.frequency.value=24;lg.gain.value=14;lf.connect(lg);lg.connect(o.frequency);
+ for(i=0;i<da.length;i++)da[i]=Math.random()*2-1;n.buffer=bf;ng.gain.value=.5;n.connect(ng);ng.connect(f);o.connect(f);f.connect(g);g.connect(c.destination);
+ o.start(t);lf.start(t);n.start(t);o.stop(t+1.9);lf.stop(t+1.9);n.stop(t+1.9);if(c.state==='suspended')c.resume()}catch(e){}}
+(function(){var it=$('intro');function fine(){if(!it)return;it.classList.add('out');var x=it;it=null;setTimeout(function(){x.remove()},900)}
+ if(matchMedia('(prefers-reduced-motion:reduce)').matches){fine();return}
+ setTimeout(roar,900);it.addEventListener('click',fine);setTimeout(fine,4300)})();
 var FIL='',FIL2='',SEL='';
 var INC=[[/tisana|camomilla/,'Una tisana calda, per cominciare o per finire con calma.'],[/candel/,'Luce di candela e atmosfera morbida.'],[/crema|vaniglia|lavanda|arancio/,'Una crema profumata che scivola lenta sulla pelle.'],[/vino|calice/,'Un calice di vino a fare compagnia.'],[/acqua calda|impacco|borsa calda/,'La borsa dell’acqua calda, per scaldare e sciogliere la tensione.'],[/melatonina/,'Se ti va, una melatonina per dormire meglio.'],[/musica/,'Musica bassa in sottofondo.'],[/luce soffusa/,'Luce soffusa e telefono spento.']];
-function vista(v){$('v-home').hidden=v!=='home';$('v-scegli').hidden=v!=='scegli';
+function vista(v){['home','scegli','crea','auth'].forEach(function(k){$('v-'+k).hidden=k!==v});
  document.querySelectorAll('.tab').forEach(function(t){t.classList.toggle('on',t.getAttribute('data-v')===v)});
- try{history.replaceState(null,'',v==='scegli'?'#scegli':location.pathname)}catch(e){}
- if(v==='scegli')scegli()}
+ document.querySelector('.tabs').hidden=v==='auth';
+ try{history.replaceState(null,'',v==='scegli'?'#scegli':v==='crea'?'#crea':location.pathname)}catch(e){}
+ if(v==='scegli')scegli();if(v==='crea'){miei();poll()}}
 function scegli(){
  var ch=$('chips2');ch.textContent='';
  ['Tutti','15 minuti','20 minuti','30 minuti'].forEach(function(t,i){var k=i?t:'';var c=el('button','chip'+(FIL2===k?' on':''),t);c.addEventListener('click',function(){FIL2=k;scegli()});ch.appendChild(c)});
@@ -171,7 +222,48 @@ function dettaglio(b){
  try{d.scrollIntoView({behavior:'smooth',block:'nearest'})}catch(e){}
 }
 document.querySelectorAll('.tab').forEach(function(t){t.addEventListener('click',function(){vista(t.getAttribute('data-v'))})});
-if(location.hash==='#scegli')setTimeout(function(){vista('scegli')},0);
+var RESP='risposte-49ea6c8bb30a',APP=location.origin+location.pathname;
+var INT=/sess|intim|\bnud[oiae]|spoglia|lingerie|erotic|sensual|orgasm|preliminar|amplesso|fare l.amore|piccant|porn/i;
+var MINE=[];try{MINE=JSON.parse(localStorage.getItem('mine')||'[]')}catch(e){}
+function saveM(){try{localStorage.setItem('mine',JSON.stringify(MINE))}catch(e){}}
+function enc(o){return encodeURIComponent(btoa(unescape(encodeURIComponent(JSON.stringify(o)))))}
+function dec(t){return JSON.parse(decodeURIComponent(escape(atob(decodeURIComponent(t)))))}
+function pub(o){var r=fetch('https://ntfy.sh/',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(o)}).then(function(r){return r.ok}).catch(function(){return false});
+ return Promise.race([r,new Promise(function(x){setTimeout(function(){x(false)},8000)})])}
+function avvisa(c){
+ if(c.intimo)return pub({topic:TOPIC,title:'Coupon da autorizzare',message:'Eliana propone: '+c.t+' — '+c.x+'\n(serve la tua autorizzazione)',priority:4,tags:['lock'],click:APP+'#autorizza='+enc({id:c.id,t:c.t,x:c.x}),
+  actions:[{action:'http',label:'Approva',url:'https://ntfy.sh/'+RESP,method:'POST',body:'ok:'+c.id,clear:true},{action:'http',label:'Rifiuta',url:'https://ntfy.sh/'+RESP,method:'POST',body:'no:'+c.id,clear:true}]});
+ return pub({topic:TOPIC,title:'Nuovo coupon di Eliana',message:c.t+' — '+c.x,priority:3,tags:['tada']})}
+function miei(){var m=$('miei');m.textContent='';
+ if(!MINE.length){m.appendChild(el('p','sub','Non hai ancora creato nessun coupon.'));return}
+ MINE.forEach(function(c){var r=el('div','it'),d=el('div');r.appendChild(ic('ic',{t:c.t,z:'A scelta tua',x:c.x}));
+  d.appendChild(el('strong',null,c.t));d.appendChild(el('br'));d.appendChild(el('span',null,c.x));d.appendChild(el('br'));
+  var st=c.usato?['Usato il '+c.usato,'badge']:c.stato==='attesa'?['In attesa di Matteo','badge']:c.stato==='rifiutato'?['Matteo non l’ha approvato','badge no']:['Pronto da usare','badge ok2'];
+  d.appendChild(el('span',st[1],st[0]));var a=el('div','acts');a.style.marginTop='8px';
+  if(!c.usato&&c.stato==='pronto'){var u=el('button',null,'Usa questo coupon');u.addEventListener('click',function(){u.disabled=true;pub({topic:TOPIC,title:'Coupon riscosso',message:'Eliana usa il suo coupon: '+c.t+' — '+c.x,priority:4,tags:['tada']}).then(function(ok){if(ok){c.usato=oggi();saveM();boom()}else{u.disabled=false;alert('Notifica non partita, riprova.')}miei()})});a.appendChild(u)}
+  if(c.stato==='attesa'){var ri=el('button','ghost','Riinvia a Matteo');ri.addEventListener('click',function(){ri.textContent='Invio…';avvisa(c).then(function(){ri.textContent='Inviato'})});a.appendChild(ri)}
+  var x=el('button','ghost','Elimina');x.addEventListener('click',function(){MINE=MINE.filter(function(q){return q!==c});saveM();miei()});a.appendChild(x);
+  d.appendChild(a);r.appendChild(d);m.appendChild(r)})}
+function poll(){if(!MINE.some(function(c){return c.stato==='attesa'}))return;
+ fetch('https://ntfy.sh/'+RESP+'/json?poll=1&since=all').then(function(r){return r.text()}).then(function(t){var ch=false;
+  t.split('\n').forEach(function(l){if(!l)return;try{var m=JSON.parse(l);if(m.event!=='message')return;var p=m.message.split(':'),c=MINE.filter(function(q){return q.id===p[1]})[0];if(c&&c.stato==='attesa'){c.stato=p[0]==='ok'?'pronto':'rifiutato';ch=true}}catch(e){}});
+  if(ch){saveM();miei()}}).catch(function(){})}
+setInterval(function(){if(!$('v-crea').hidden)poll()},10000);
+$('cchk').addEventListener('click',function(){poll();miei()});
+$('cinv').addEventListener('click',function(){var t=$('ct').value.trim(),x=$('cx').value.trim(),n=$('cnote');
+ if(!t||!x){n.textContent='Scrivi un titolo e una descrizione.';return}
+ var forzato=INT.test(t+' '+x),intimo=$('ci').checked||forzato;
+ var c={id:Math.random().toString(36).slice(2,8),t:t,x:x,intimo:intimo,stato:intimo?'attesa':'pronto'};MINE.unshift(c);saveM();
+ $('ct').value='';$('cx').value='';$('ci').checked=false;miei();
+ n.textContent=intimo?(forzato&&!$('ci').checked?'Sembra un coupon intimo: serve l’autorizzazione di Matteo. Gli ho mandato la richiesta.':'Richiesta inviata: aspetta l’ok di Matteo.'):'Coupon creato! Matteo è stato avvisato.';
+ avvisa(c).then(function(ok){if(!ok)n.textContent='Coupon salvato, ma non sono riuscita ad avvisare Matteo. Usa “Riinvia”.'})});
+function authvedi(){try{var o=dec(location.hash.slice(11));$('adet').textContent='';$('adet').appendChild(el('strong',null,o.t));$('adet').appendChild(el('p',null,o.x));$('adet').dataset.id=o.id;vista('auth')}catch(e){}}
+function risp(v){var es=$('aes'),id=$('adet').dataset.id;sha($('apin').value.trim()).then(function(h){if(h!==PINH){es.textContent='PIN non corretto.';return}
+ fetch('https://ntfy.sh/'+RESP,{method:'POST',body:v+':'+id}).then(function(r){es.textContent=r.ok?(v==='ok'?'Approvato: Eliana lo vedrà tra poco.':'Rifiutato: Eliana lo vedrà tra poco.'):'Invio non riuscito, riprova.'}).catch(function(){es.textContent='Invio non riuscito, riprova.'})})}
+$('aok').addEventListener('click',function(){risp('ok')});$('ano').addEventListener('click',function(){risp('no')});
+if(location.hash.indexOf('#autorizza=')===0)setTimeout(authvedi,0);
+else if(location.hash==='#scegli')setTimeout(function(){vista('scegli')},0);
+else if(location.hash==='#crea')setTimeout(function(){vista('crea')},0);
 function S(i){return '<svg viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">'+i+'</svg>'}
 var IC={
 onda:S('<path class="wv" d="M4 17c5-5 7 5 12 0s7 5 12 0 7 5 12 0"/><path class="wv" style="animation-delay:.6s" d="M4 27c5-5 7 5 12 0s7 5 12 0 7 5 12 0" stroke="var(--brass)"/><path class="wv" style="animation-delay:1.2s" d="M4 37c5-5 7 5 12 0s7 5 12 0 7 5 12 0"/>'),
@@ -195,9 +287,9 @@ function reg(b){var z=b.z.toLowerCase().replace('schiena bassa','lombari'),r=[];
  if(/tutto il corpo|testa ai piedi/.test(z))return['tutto'];
  [['testa',/testa|viso|cuoio/],['collo',/collo|nuca/],['spalle',/spalle|trapezi/],['schiena',/schiena|scapole/],['lombari',/lombar/],['braccia',/braccia|mani|avambracci/],['gambe',/gambe/],['piedi',/piedi/]].forEach(function(k){if(k[1].test(z))r.push(k[0])});
  return r}
-function ic(c,b){var d=el('div',c),r=reg(b);
- if(/scelta/.test(b.z.toLowerCase())){d.innerHTML=IC.jolly;return d}
- var all=r[0]==='tutto';
+function ic(c,b){var d=el('div',c),k=ico(b);
+ if(k!=='onda'){d.innerHTML=IC[k];return d}
+ var r=reg(b),all=r[0]==='tutto';
  d.innerHTML=S('<g class="bd'+(all?' all':'')+'" style="stroke-width:1.8"><circle cx="24" cy="8" r="5"/><path d="M21.5 12.8v3M26.5 12.8v3"/><path d="M12.5 17Q24 13 35.5 17L33.3 31Q24 33 14.7 31Z"/><path d="M12.4 17.5 8.7 32M35.6 17.5 39.3 32"/><path d="M19 32l-1 12M29 32l1 12"/></g>'+r.map(function(k){return SH[k]||''}).join(''));
  return d}
 function riga(b,extra,ok){var r=el('div','it'+(st[b.code]?' off':''));r.appendChild(ic('ic',b));var d=el('div');d.appendChild(el('strong',null,b.t));d.appendChild(el('br'));d.appendChild(el('span',ok?'ok':null,extra));r.appendChild(d);return r}
