@@ -148,23 +148,15 @@ textarea{width:100%;font:400 16px/1.4 'Nunito Sans',system-ui,sans-serif;padding
 <div class="chips" id="chips2"></div><div class="tiles" id="tiles"></div><div id="det"></div>
 </section>
 <section id="v-crea" hidden>
-<p class="sub" style="text-align:center">Inventa un coupon tutto tuo. Se è di tipo intimo, serve l’ok di Matteo.</p>
+<p class="sub" style="text-align:center">Qui inventi un coupon intimo, solo per voi due. Non vale finché Matteo non dà il suo consenso.</p>
 <div class="box">
-<label for="ct">Titolo</label><input id="ct" class="txt" maxlength="40" placeholder="Es. Cena a sorpresa">
-<label for="cx" style="margin-top:14px">Cosa vorresti?</label><textarea id="cx" rows="3" maxlength="200" placeholder="Descrivi il tuo coupon…"></textarea>
-<label class="ck"><input type="checkbox" id="ci"> È un coupon di tipo intimo / sessuale</label>
-<p class="sub" id="cnote" style="min-height:22px;margin:0 0 10px"></p>
-<button id="cinv">Crea il coupon</button>
+<label for="ct">Titolo</label><input id="ct" class="txt" maxlength="40" placeholder="Dai un nome al tuo coupon">
+<label for="cx" style="margin-top:14px">Cosa vorresti?</label><textarea id="cx" rows="3" maxlength="200" placeholder="Descrivi cosa vorresti…"></textarea>
+<p class="sub" id="cnote" style="min-height:22px;margin:10px 0"></p>
+<button id="cinv">Chiedi il consenso a Matteo</button>
 </div>
 <h3>I tuoi coupon</h3><div id="miei"></div>
 <button class="ghost" id="cchk" style="margin-top:10px">Controlla risposte di Matteo</button>
-</section>
-<section id="v-auth" hidden>
-<div class="box"><h2>Coupon da autorizzare</h2><div id="adet"></div>
-<label for="apin" style="margin-top:14px">PIN di Matteo</label>
-<div class="row"><input id="apin" type="password" inputmode="numeric" maxlength="4" placeholder="PIN" autocomplete="off"></div>
-<div class="acts" style="margin-top:12px"><button id="aok">Approva</button><button class="ghost" id="ano">Rifiuta</button></div>
-<p id="aes" class="meta"></p></div>
 </section>
 </main>
 <script>
@@ -194,9 +186,8 @@ function roar(){try{var A=window.AudioContext||window.webkitAudioContext,c=new A
  setTimeout(roar,900);it.addEventListener('click',fine);setTimeout(fine,4300)})();
 var FIL='',FIL2='',SEL='';
 var INC=[[/tisana|camomilla/,'Una tisana calda, per cominciare o per finire con calma.'],[/candel/,'Luce di candela e atmosfera morbida.'],[/crema|vaniglia|lavanda|arancio/,'Una crema profumata che scivola lenta sulla pelle.'],[/vino|calice/,'Un calice di vino a fare compagnia.'],[/acqua calda|impacco|borsa calda/,'La borsa dell’acqua calda, per scaldare e sciogliere la tensione.'],[/melatonina/,'Se ti va, una melatonina per dormire meglio.'],[/musica/,'Musica bassa in sottofondo.'],[/luce soffusa/,'Luce soffusa e telefono spento.']];
-function vista(v){['home','scegli','crea','auth'].forEach(function(k){$('v-'+k).hidden=k!==v});
+function vista(v){['home','scegli','crea'].forEach(function(k){$('v-'+k).hidden=k!==v});
  document.querySelectorAll('.tab').forEach(function(t){t.classList.toggle('on',t.getAttribute('data-v')===v)});
- document.querySelector('.tabs').hidden=v==='auth';
  try{history.replaceState(null,'',v==='scegli'?'#scegli':v==='crea'?'#crea':location.pathname)}catch(e){}
  if(v==='scegli')scegli();if(v==='crea'){miei();poll()}}
 function scegli(){
@@ -222,47 +213,38 @@ function dettaglio(b){
  try{d.scrollIntoView({behavior:'smooth',block:'nearest'})}catch(e){}
 }
 document.querySelectorAll('.tab').forEach(function(t){t.addEventListener('click',function(){vista(t.getAttribute('data-v'))})});
-var RESP='risposte-49ea6c8bb30a',APP=location.origin+location.pathname;
-var INT=/sess|intim|\bnud[oiae]|spoglia|lingerie|erotic|sensual|orgasm|preliminar|amplesso|fare l.amore|piccant|porn/i;
+var RESP='risposte-49ea6c8bb30a',BASE=location.origin+location.pathname.replace(/[^\/]*$/,'');
 var MINE=[];try{MINE=JSON.parse(localStorage.getItem('mine')||'[]')}catch(e){}
+MINE.forEach(function(c){if(!c.ok&&!c.usato&&c.stato==='pronto')c.stato='attesa'});
 function saveM(){try{localStorage.setItem('mine',JSON.stringify(MINE))}catch(e){}}
-function enc(o){return encodeURIComponent(btoa(unescape(encodeURIComponent(JSON.stringify(o)))))}
-function dec(t){return JSON.parse(decodeURIComponent(escape(atob(decodeURIComponent(t)))))}
 function pub(o){var r=fetch('https://ntfy.sh/',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(o)}).then(function(r){return r.ok}).catch(function(){return false});
  return Promise.race([r,new Promise(function(x){setTimeout(function(){x(false)},8000)})])}
-function avvisa(c){
- if(c.intimo)return pub({topic:TOPIC,title:'Coupon da autorizzare',message:'Eliana propone: '+c.t+' — '+c.x+'\n(serve la tua autorizzazione)',priority:4,tags:['lock'],click:APP+'#autorizza='+enc({id:c.id,t:c.t,x:c.x}),
-  actions:[{action:'http',label:'Approva',url:'https://ntfy.sh/'+RESP,method:'POST',body:'ok:'+c.id,clear:true},{action:'http',label:'Rifiuta',url:'https://ntfy.sh/'+RESP,method:'POST',body:'no:'+c.id,clear:true}]});
- return pub({topic:TOPIC,title:'Nuovo coupon di Eliana',message:c.t+' — '+c.x,priority:3,tags:['tada']})}
+function avvisa(c){return pub({topic:TOPIC,title:'Coupon da autorizzare',message:'Eliana propone un coupon intimo: '+c.t+' — '+c.x+'\nServe il tuo consenso.',priority:4,tags:['lock'],
+ click:BASE+'autorizza.html?i='+c.id+'&t='+encodeURIComponent(c.t)+'&x='+encodeURIComponent(c.x),
+ actions:[{action:'http',label:'Approva',url:'https://ntfy.sh/'+RESP,method:'POST',body:'ok:'+c.id,clear:true},{action:'http',label:'Rifiuta',url:'https://ntfy.sh/'+RESP,method:'POST',body:'no:'+c.id,clear:true}]})}
 function miei(){var m=$('miei');m.textContent='';
  if(!MINE.length){m.appendChild(el('p','sub','Non hai ancora creato nessun coupon.'));return}
  MINE.forEach(function(c){var r=el('div','it'),d=el('div');r.appendChild(ic('ic',{t:c.t,z:'A scelta tua',x:c.x}));
   d.appendChild(el('strong',null,c.t));d.appendChild(el('br'));d.appendChild(el('span',null,c.x));d.appendChild(el('br'));
-  var st=c.usato?['Usato il '+c.usato,'badge']:c.stato==='attesa'?['In attesa di Matteo','badge']:c.stato==='rifiutato'?['Matteo non l’ha approvato','badge no']:['Pronto da usare','badge ok2'];
-  d.appendChild(el('span',st[1],st[0]));var a=el('div','acts');a.style.marginTop='8px';
-  if(!c.usato&&c.stato==='pronto'){var u=el('button',null,'Usa questo coupon');u.addEventListener('click',function(){u.disabled=true;pub({topic:TOPIC,title:'Coupon riscosso',message:'Eliana usa il suo coupon: '+c.t+' — '+c.x,priority:4,tags:['tada']}).then(function(ok){if(ok){c.usato=oggi();saveM();boom()}else{u.disabled=false;alert('Notifica non partita, riprova.')}miei()})});a.appendChild(u)}
-  if(c.stato==='attesa'){var ri=el('button','ghost','Riinvia a Matteo');ri.addEventListener('click',function(){ri.textContent='Invio…';avvisa(c).then(function(){ri.textContent='Inviato'})});a.appendChild(ri)}
+  var st=c.usato?['Usato il '+c.usato,'badge']:c.stato==='attesa'?['In attesa del consenso di Matteo','badge']:c.stato==='rifiutato'?['Matteo non ha dato il consenso','badge no']:['Consenso dato: pronto da usare','badge ok2'];
+  d.appendChild(el('span',st[1],st[0]));var a=el('div','acts'),er=el('p','err');a.style.marginTop='8px';er.style.margin='6px 0 0';
+  if(!c.usato&&c.stato==='pronto'){var u=el('button',null,'Usa questo coupon');u.addEventListener('click',function(){u.disabled=true;u.textContent='Invio…';pub({topic:TOPIC,title:'Coupon riscosso',message:'Eliana usa il suo coupon: '+c.t+' — '+c.x,priority:4,tags:['tada']}).then(function(ok){if(ok){c.usato=oggi();saveM();boom();miei()}else{u.disabled=false;u.textContent='Usa questo coupon';er.textContent='Notifica non partita, riprova.'}})});a.appendChild(u)}
+  if(c.stato==='attesa'){var ri=el('button','ghost','Riinvia a Matteo');ri.addEventListener('click',function(){ri.disabled=true;ri.textContent='Invio…';avvisa(c).then(function(ok){ri.disabled=false;ri.textContent=ok?'Inviata di nuovo':'Non partita, riprova'})});a.appendChild(ri)}
   var x=el('button','ghost','Elimina');x.addEventListener('click',function(){MINE=MINE.filter(function(q){return q!==c});saveM();miei()});a.appendChild(x);
-  d.appendChild(a);r.appendChild(d);m.appendChild(r)})}
-function poll(){if(!MINE.some(function(c){return c.stato==='attesa'}))return;
- fetch('https://ntfy.sh/'+RESP+'/json?poll=1&since=all').then(function(r){return r.text()}).then(function(t){var ch=false;
-  t.split('\n').forEach(function(l){if(!l)return;try{var m=JSON.parse(l);if(m.event!=='message')return;var p=m.message.split(':'),c=MINE.filter(function(q){return q.id===p[1]})[0];if(c&&c.stato==='attesa'){c.stato=p[0]==='ok'?'pronto':'rifiutato';ch=true}}catch(e){}});
-  if(ch){saveM();miei()}}).catch(function(){})}
+  d.appendChild(a);d.appendChild(er);r.appendChild(d);m.appendChild(r)})}
+function poll(){if(!MINE.some(function(c){return c.stato==='attesa'}))return Promise.resolve(false);
+ return fetch('https://ntfy.sh/'+RESP+'/json?poll=1&since=all').then(function(r){return r.text()}).then(function(t){var ch=false;
+  t.split('\n').forEach(function(l){if(!l)return;try{var m=JSON.parse(l);if(m.event!=='message')return;var p=m.message.split(':'),c=MINE.filter(function(q){return q.id===p[1]})[0];if(c&&c.stato==='attesa'){c.stato=p[0]==='ok'?'pronto':'rifiutato';c.ok=p[0]==='ok';ch=true}}catch(e){}});
+  if(ch){saveM();miei()}return ch}).catch(function(){return false})}
 setInterval(function(){if(!$('v-crea').hidden)poll()},10000);
-$('cchk').addEventListener('click',function(){poll();miei()});
-$('cinv').addEventListener('click',function(){var t=$('ct').value.trim(),x=$('cx').value.trim(),n=$('cnote');
+$('cchk').addEventListener('click',function(){var b=$('cchk'),pend=MINE.some(function(c){return c.stato==='attesa'});b.disabled=true;b.textContent='Controllo…';
+ poll().then(function(ch){b.disabled=false;b.textContent=ch?'Aggiornato':pend?'Nessuna risposta ancora':'Nessun coupon in attesa';setTimeout(function(){b.textContent='Controlla risposte di Matteo'},2500)})});
+$('cinv').addEventListener('click',function(){var t=$('ct').value.trim(),x=$('cx').value.trim(),n=$('cnote'),b=$('cinv');
  if(!t||!x){n.textContent='Scrivi un titolo e una descrizione.';return}
- var forzato=INT.test(t+' '+x),intimo=$('ci').checked||forzato;
- var c={id:Math.random().toString(36).slice(2,8),t:t,x:x,intimo:intimo,stato:intimo?'attesa':'pronto'};MINE.unshift(c);saveM();
- $('ct').value='';$('cx').value='';$('ci').checked=false;miei();
- n.textContent=intimo?(forzato&&!$('ci').checked?'Sembra un coupon intimo: serve l’autorizzazione di Matteo. Gli ho mandato la richiesta.':'Richiesta inviata: aspetta l’ok di Matteo.'):'Coupon creato! Matteo è stato avvisato.';
- avvisa(c).then(function(ok){if(!ok)n.textContent='Coupon salvato, ma non sono riuscita ad avvisare Matteo. Usa “Riinvia”.'})});
-function authvedi(){try{var o=dec(location.hash.slice(11));$('adet').textContent='';$('adet').appendChild(el('strong',null,o.t));$('adet').appendChild(el('p',null,o.x));$('adet').dataset.id=o.id;vista('auth')}catch(e){}}
-function risp(v){var es=$('aes'),id=$('adet').dataset.id;sha($('apin').value.trim()).then(function(h){if(h!==PINH){es.textContent='PIN non corretto.';return}
- fetch('https://ntfy.sh/'+RESP,{method:'POST',body:v+':'+id}).then(function(r){es.textContent=r.ok?(v==='ok'?'Approvato: Eliana lo vedrà tra poco.':'Rifiutato: Eliana lo vedrà tra poco.'):'Invio non riuscito, riprova.'}).catch(function(){es.textContent='Invio non riuscito, riprova.'})})}
-$('aok').addEventListener('click',function(){risp('ok')});$('ano').addEventListener('click',function(){risp('no')});
-if(location.hash.indexOf('#autorizza=')===0)setTimeout(authvedi,0);
-else if(location.hash==='#scegli')setTimeout(function(){vista('scegli')},0);
+ var c={id:Math.random().toString(36).slice(2,8),t:t,x:x,stato:'attesa'};MINE.unshift(c);saveM();
+ $('ct').value='';$('cx').value='';miei();b.disabled=true;n.textContent='Invio la richiesta a Matteo…';
+ avvisa(c).then(function(ok){b.disabled=false;n.textContent=ok?'Richiesta inviata: il coupon vale solo dopo il consenso di Matteo.':'Coupon salvato, ma non sono riuscita ad avvisare Matteo. Usa «Riinvia a Matteo».'})});
+if(location.hash==='#scegli')setTimeout(function(){vista('scegli')},0);
 else if(location.hash==='#crea')setTimeout(function(){vista('crea')},0);
 function S(i){return '<svg viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">'+i+'</svg>'}
 var IC={
@@ -323,7 +305,7 @@ function invia(testo){
 }
 function wa(b,onclick){var l=el('a','btn ghost','Non è arrivata? Manda il messaggio su WhatsApp');l.href=href(b);l.target='_blank';l.rel='noopener';l.style.marginTop='10px';l.addEventListener('click',onclick);return l}
 function esito(){
- var o=$('esito');o.textContent='';var v=$('cod').value;if(!v.trim())return;
+ var o=$('esito');o.textContent='';var v=$('cod').value;if(!v.trim()){o.appendChild(el('p','err','Scrivi il codice che trovi sul buono.'));$('cod').focus();return}
  var b=find(v);
  if(!b){o.appendChild(el('p','err','Codice non valido. Controlla di averlo scritto come sul buono.'));return}
  if(st[b.code]){o.appendChild(el('p','err','Questo buono è già stato richiesto il '+st[b.code]+'.'));return}
