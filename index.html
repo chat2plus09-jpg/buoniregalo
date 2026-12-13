@@ -109,6 +109,7 @@ textarea{width:100%;font:400 16px/1.4 'Nunito Sans',system-ui,sans-serif;padding
 .ck input{flex:none;width:22px;min-width:22px;height:22px;padding:0;accent-color:var(--green)}
 .badge{display:inline-block;border-radius:99px;padding:2px 10px;font-size:13px;font-weight:700;border:1px solid var(--line);color:var(--muted)}
 .badge.ok2{color:var(--green);border-color:var(--green)}.badge.no{color:var(--err);border-color:var(--err)}
+.rq{transform-box:fill-box;transform-origin:center;animation:rq 2.6s ease-out infinite;opacity:0}@keyframes rq{0%{transform:scale(.5);opacity:.9}100%{transform:scale(2.2);opacity:0}}
 .rp{transform-box:fill-box;transform-origin:center;animation:rp 2.7s ease-out infinite;opacity:0}
 @keyframes rp{0%{transform:scale(.6);opacity:.9}100%{transform:scale(3.4);opacity:0}}
 .bb{animation:bb 2.2s ease-in infinite}@keyframes bb{0%{transform:translateY(0);opacity:0}20%{opacity:1}100%{transform:translateY(-8px);opacity:0}}
@@ -269,10 +270,18 @@ function reg(b){var z=b.z.toLowerCase().replace('schiena bassa','lombari'),r=[];
  if(/tutto il corpo|testa ai piedi/.test(z))return['tutto'];
  [['testa',/testa|viso|cuoio/],['collo',/collo|nuca/],['spalle',/spalle|trapezi/],['schiena',/schiena|scapole/],['lombari',/lombar/],['braccia',/braccia|mani|avambracci/],['gambe',/gambe/],['piedi',/piedi/]].forEach(function(k){if(k[1].test(z))r.push(k[0])});
  return r}
+var SB={
+collo:'<rect class="hl" x="21" y="13.4" width="6" height="5.4" rx="1.8"/>',
+spalle:'<path class="hl" d="M10.4 28c.4-3.2 2.6-5.4 6.2-6.8l4.2-1.5v6.4z"/><path class="hl" d="M37.6 28c-.4-3.2-2.6-5.4-6.2-6.8l-4.2-1.5v6.4z"/>',
+schiena:'<ellipse class="hl" cx="24" cy="31" rx="9.5" ry="6"/>',
+lombari:'<ellipse class="hl" cx="24" cy="40.2" rx="9.5" ry="3.4"/>',
+braccia:'<path class="hs" d="M9.2 29v13M38.8 29v13"/>'};
+IC.mano=S('<path d="M16 28V15.5a2.2 2.2 0 0 1 4.4 0V24M20.4 24V10.5a2.2 2.2 0 0 1 4.4 0V24M24.8 24V11.5a2.2 2.2 0 0 1 4.4 0V25M29.2 25V15.5a2.2 2.2 0 0 1 4.4 0V31c0 7-4 12-11 12h-1c-5 0-8-3-10-7l-4-8c-.8-1.6.8-3 2.3-2l3.9 3.2"/><circle class="rq" cx="24" cy="35" r="4.5" stroke="var(--brass)"/><circle class="rq" style="animation-delay:1.3s" cx="24" cy="35" r="4.5" stroke="var(--brass)"/>');
 function ic(c,b){var d=el('div',c),k=ico(b);
  if(k!=='onda'){d.innerHTML=IC[k];return d}
- var r=reg(b),all=r[0]==='tutto';
- d.innerHTML=S('<g class="bd'+(all?' all':'')+'" style="stroke-width:1.8"><circle cx="24" cy="8" r="5"/><path d="M21.5 12.8v3M26.5 12.8v3"/><path d="M12.5 17Q24 13 35.5 17L33.3 31Q24 33 14.7 31Z"/><path d="M12.4 17.5 8.7 32M35.6 17.5 39.3 32"/><path d="M19 32l-1 12M29 32l1 12"/></g>'+r.map(function(k){return SH[k]||''}).join(''));
+ var r=reg(b),all=r[0]==='tutto',bu=all||r.some(function(q){return q==='schiena'||q==='spalle'||q==='lombari'||q==='collo'});
+ if(!bu){d.innerHTML=IC.mano;return d}
+ d.innerHTML=S('<g class="bd'+(all?' all':'')+'" style="stroke-width:1.8"><circle cx="24" cy="9" r="5.2"/><path d="M21.6 14.2v3.6M26.4 14.2v3.6"/><path d="M9 43V28c0-4 2-6.5 6-8l6-2.2h6l6 2.2c4 1.5 6 4 6 8v15"/><path d="M24 18.5v24" stroke-dasharray="1.5 3" stroke-width="1.4" opacity=".6"/><path d="M17 25c1.5 4 4.5 5 7 2M31 25c-1.5 4-4.5 5-7 2" stroke-width="1.4" opacity=".7"/></g>'+r.map(function(k){return SB[k]||''}).join(''));
  return d}
 function riga(b,extra,ok){var r=el('div','it'+(st[b.code]?' off':''));r.appendChild(ic('ic',b));var d=el('div');d.appendChild(el('strong',null,b.t));d.appendChild(el('br'));d.appendChild(el('span',ok?'ok':null,extra));r.appendChild(d);return r}
 function liste(){
