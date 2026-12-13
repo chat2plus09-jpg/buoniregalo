@@ -6,14 +6,14 @@
 <meta name="claude:search" content="Pagina per riscuotere buoni massaggio inserendo il codice stampato sul coupon. Mostra il tipo di massaggio e la durata, poi prepara un messaggio WhatsApp con la richiesta. Stile sobrio da centro benessere, in verde e oro.">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <link rel="manifest" href="manifest.webmanifest">
-<meta name="theme-color" content="#1F5B52">
+<meta name="theme-color" content="#4B3F8F">
 <link rel="apple-touch-icon" href="icons/apple-touch-icon.png">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@600;700&family=Nunito+Sans:wght@400;700&display=swap">
 <style>
-:root{--bg:#EAF0EC;--card:#FBFDFB;--ink:#17302B;--muted:#587068;--green:#1F5B52;--brass:#B8862B;--line:#CFDCD5;--err:#A12E3E;
+:root{--bg:#EEEDF6;--card:#FCFBFF;--ink:#231F3D;--muted:#66618A;--green:#4B3F8F;--brass:#B98A2E;--line:#D6D3EA;--err:#A12E3E;
 box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
-@media (prefers-color-scheme: dark){:root:not([data-theme="light"]){--bg:#0F1F1C;--card:#162B27;--ink:#E8F2EE;--muted:#9DB7AE;--green:#7FD1BE;--brass:#E0B65C;--line:#28433D;--err:#F08C9B}}
-:root[data-theme="dark"]{--bg:#0F1F1C;--card:#162B27;--ink:#E8F2EE;--muted:#9DB7AE;--green:#7FD1BE;--brass:#E0B65C;--line:#28433D;--err:#F08C9B}
+@media (prefers-color-scheme: dark){:root:not([data-theme="light"]){--bg:#15122A;--card:#1E1A3A;--ink:#ECE9FF;--muted:#A9A3D4;--green:#A99CFF;--brass:#E4B965;--line:#342E5E;--err:#F08C9B}}
+:root[data-theme="dark"]{--bg:#15122A;--card:#1E1A3A;--ink:#ECE9FF;--muted:#A9A3D4;--green:#A99CFF;--brass:#E4B965;--line:#342E5E;--err:#F08C9B}
 html{scroll-padding-top:env(safe-area-inset-top,0px)}*{box-sizing:border-box}
 body{margin:0;background:var(--bg);background:radial-gradient(900px 420px at 50% -90px,color-mix(in srgb,var(--brass) 26%,transparent),transparent),var(--bg);color:var(--ink);font:400 16px/1.55 'Nunito Sans',system-ui,sans-serif;min-height:100vh}
 [hidden]{display:none!important}
@@ -46,6 +46,7 @@ h2{font:700 27px/1.15 'Cormorant Garamond',Georgia,serif;margin:0 0 4px;color:va
 .tk:empty{display:none}
 @keyframes tk{from{opacity:0;transform:translateY(-14px) rotate(-2.5deg) scale(.94)}}
 h3{font:700 22px 'Cormorant Garamond',Georgia,serif;color:var(--green);margin:28px 0 8px}
+.tk textarea{width:100%;margin:6px 0 12px;font:400 16px/1.4 'Nunito Sans',system-ui,sans-serif;padding:12px 14px;border:1.5px solid var(--line);border-radius:12px;background:var(--card);color:var(--ink);resize:vertical}
 .chips{display:flex;gap:8px;flex-wrap:wrap;margin:12px 0 4px}
 .chip{min-height:38px;padding:6px 14px;border-radius:99px;background:transparent;color:var(--muted);border:1px solid var(--line);font-size:14px}
 .chip.on{background:var(--green);color:var(--bg);border-color:var(--green)}
@@ -134,7 +135,9 @@ function el(tag,cls,txt){var e=document.createElement(tag);if(cls)e.className=cl
 function oggi(){return new Date().toLocaleDateString('it-IT',{day:'numeric',month:'long'})}
 function find(c){c=c.trim().toUpperCase().replace(/\s+/g,'');if(c.indexOf('-')<0&&c.indexOf('MS')===0)c='MS-'+c.slice(2);return B.filter(function(b){return b.code===c})[0]}
 function messaggio(b){var z=b.z.charAt(0).toLowerCase()+b.z.slice(1);return 'Matteoooo, è arrivato il momento del mio massaggio '+b.t+', '+b.d+', zona '+z+' (codice '+b.code+'). Daiiii su muoviti! '+String.fromCodePoint(0x1F981)}
-function href(b){return 'https://wa.me/'+NUM+'?text='+encodeURIComponent(messaggio(b))}
+var CUSTOM='';
+function testo(b){var c=CUSTOM.trim();return c?c+'\n\n('+b.t+', '+b.d+' · codice '+b.code+')':messaggio(b)}
+function href(b){return 'https://wa.me/'+NUM+'?text='+encodeURIComponent(testo(b))}
 var FIL='',FIL2='',SEL='';
 var INC=[[/tisana|camomilla/,'Una tisana calda, per cominciare o per finire con calma.'],[/candel/,'Luce di candela e atmosfera morbida.'],[/crema|vaniglia|lavanda|arancio/,'Una crema profumata che scivola lenta sulla pelle.'],[/vino|calice/,'Un calice di vino a fare compagnia.'],[/impacco|borsa calda/,'Un impacco caldo che scioglie la tensione.'],[/melatonina/,'Se ti va, una melatonina per dormire meglio.'],[/musica/,'Musica bassa in sottofondo.'],[/luce soffusa/,'Luce soffusa e telefono spento.']];
 function vista(v){$('v-home').hidden=v!=='home';$('v-scegli').hidden=v!=='scegli';
@@ -187,7 +190,7 @@ function boom(){
  try{navigator.vibrate&&navigator.vibrate(60)}catch(e){}
  if(matchMedia('(prefers-reduced-motion:reduce)').matches)return;
  var c=$('cf'),x=c.getContext('2d');c.width=innerWidth;c.height=innerHeight;
- var cols=['#B8862B','#1F5B52','#7FD1BE','#E0B65C','#FBFDFB'],p=[],i;
+ var cols=['#B98A2E','#4B3F8F','#A99CFF','#E4B965','#FCFBFF'],p=[],i;
  for(i=0;i<90;i++)p.push({x:innerWidth/2,y:innerHeight*.35,vx:(Math.random()-.5)*13,vy:-Math.random()*12-2,s:5+Math.random()*6,c:cols[i%5],r:Math.random()*6});
  var f=0;(function t(){x.clearRect(0,0,c.width,c.height);p.forEach(function(q){q.x+=q.vx;q.y+=q.vy;q.vy+=.35;q.r+=.2;x.fillStyle=q.c;x.save();x.translate(q.x,q.y);x.rotate(q.r);x.fillRect(-q.s/2,-q.s/2,q.s,q.s*.6);x.restore()});if(++f<110)requestAnimationFrame(t);else x.clearRect(0,0,c.width,c.height)})();
 }
@@ -212,12 +215,18 @@ function esito(){
  if(!b){o.appendChild(el('p','err','Codice non valido. Controlla di averlo scritto come sul buono.'));return}
  if(st[b.code]){o.appendChild(el('p','err','Questo buono è già stato richiesto il '+st[b.code]+'.'));return}
  var tk=el('div','tk');o.appendChild(tk);o=tk;o.appendChild(el('h2',null,b.t));o.appendChild(el('p','meta',b.d+' · '+b.z));o.appendChild(el('p',null,b.x));
- o.appendChild(el('div','msg',messaggio(b)));
+ CUSTOM='';var mg=el('div','msg',messaggio(b));o.appendChild(mg);
+ var sc=el('div','chips'),c1=el('button','chip on','Messaggio pronto'),c2=el('button','chip','Scrivi il tuo'),ta=el('textarea');
+ ta.hidden=true;ta.maxLength=240;ta.rows=3;ta.placeholder='Scrivi cosa vuoi dire a Matteo…';ta.setAttribute('aria-label','Il tuo messaggio');
+ c1.addEventListener('click',function(){CUSTOM='';ta.hidden=true;c1.className='chip on';c2.className='chip';mg.textContent=messaggio(b)});
+ c2.addEventListener('click',function(){ta.hidden=false;c2.className='chip on';c1.className='chip';ta.focus();CUSTOM=ta.value;mg.textContent=testo(b)});
+ ta.addEventListener('input',function(){CUSTOM=ta.value;mg.textContent=testo(b)});
+ sc.appendChild(c1);sc.appendChild(c2);o.appendChild(sc);o.appendChild(ta);
  var a=el('div','acts');
 var inv=el('button',null,'Invia la richiesta a Matteo');
 inv.addEventListener('click',function(){
   inv.disabled=true;inv.textContent='Invio in corso…';
-  invia(messaggio(b)).then(function(ok){
+  invia(testo(b)).then(function(ok){
     if(ok){
       st[b.code]=oggi();salva();o.textContent='';boom();
       o.appendChild(el('p','meta','Notifica inviata a Matteo ✓'));
