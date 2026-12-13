@@ -5,128 +5,63 @@
 <title>Riscuoti il tuo massaggio</title>
 <meta name="claude:search" content="Pagina per riscuotere buoni massaggio inserendo il codice stampato sul coupon. Mostra il tipo di massaggio e la durata, poi prepara un messaggio WhatsApp con la richiesta. Stile sobrio da centro benessere, in verde e oro.">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<link rel="manifest" href="manifest.webmanifest">
-<meta name="theme-color" content="#4B3F8F">
-<link rel="apple-touch-icon" href="icons/apple-touch-icon.png">
+<link rel="icon" type="image/svg+xml" href="logo.svg">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
+<link rel="manifest" href="manifest.json">
+<meta name="theme-color" content="#6B2D45">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@600;700&family=Nunito+Sans:wght@400;700&display=swap">
 <style>
-:root{--bg:#EEEDF6;--card:#FCFBFF;--ink:#231F3D;--muted:#66618A;--green:#4B3F8F;--brass:#B98A2E;--line:#D6D3EA;--err:#A12E3E;
+:root{--bg:#FBE9E6;--card:#FFF8EE;--ink:#3A2430;--muted:#7B5A66;--green:#6B2D45;--brass:#C48A1E;--line:#EBC9C9;--err:#A12E3E;
 box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
-@media (prefers-color-scheme: dark){:root:not([data-theme="light"]){--bg:#15122A;--card:#1E1A3A;--ink:#ECE9FF;--muted:#A9A3D4;--green:#A99CFF;--brass:#E4B965;--line:#342E5E;--err:#F08C9B}}
-:root[data-theme="dark"]{--bg:#15122A;--card:#1E1A3A;--ink:#ECE9FF;--muted:#A9A3D4;--green:#A99CFF;--brass:#E4B965;--line:#342E5E;--err:#F08C9B}
+@media (prefers-color-scheme: dark){:root:not([data-theme="light"]){--bg:#2A1A22;--card:#36212C;--ink:#F6E6EA;--muted:#C9A9B5;--green:#F0A3B8;--brass:#E8BB62;--line:#52303F;--err:#F08C9B}}
+:root[data-theme="dark"]{--bg:#2A1A22;--card:#36212C;--ink:#F6E6EA;--muted:#C9A9B5;--green:#F0A3B8;--brass:#E8BB62;--line:#52303F;--err:#F08C9B}
 html{scroll-padding-top:env(safe-area-inset-top,0px)}*{box-sizing:border-box}
-body{margin:0;background:var(--bg);background:radial-gradient(900px 420px at 50% -90px,color-mix(in srgb,var(--brass) 26%,transparent),transparent),var(--bg);color:var(--ink);font:400 16px/1.55 'Nunito Sans',system-ui,sans-serif;min-height:100vh}
-[hidden]{display:none!important}
-main{max-width:560px;margin:0 auto;padding:18px 18px 48px}
-.top{display:flex;justify-content:flex-end}
-.tg{background:transparent;border:1px solid var(--line);color:var(--ink);width:40px;min-height:40px;padding:0;border-radius:50%}
-.hero{text-align:center;margin:0 0 24px}
-.lion{font-size:58px;line-height:1;display:inline-block;transform-origin:50% 90%;animation:wave 1.1s .3s ease-in-out 1}
-@keyframes wave{25%{transform:rotate(-10deg)}60%{transform:rotate(8deg)}}
-h1{font:700 36px/1.08 'Cormorant Garamond',Georgia,serif;margin:8px 0 8px;color:var(--green)}
-.sub{color:var(--muted);margin:0 0 6px}
-.prog{max-width:300px;margin:16px auto 0}
-.bar{height:8px;border-radius:99px;background:var(--line);overflow:hidden}
-.bar i{display:block;height:100%;width:0;background:var(--brass);border-radius:99px;transition:width .9s cubic-bezier(.2,.8,.2,1)}
-#cnt{display:block;margin-top:7px;font-size:14px;color:var(--muted)}
-.box{background:var(--card);border:1px solid var(--line);border-radius:20px;padding:20px;margin-bottom:18px}
+body{margin:0;background:var(--bg);color:var(--ink);font:400 16px/1.55 'Nunito Sans',system-ui,sans-serif}
+main{max-width:520px;margin:0 auto;padding:30px 18px 44px}
+h1{font:700 36px/1.1 'Cormorant Garamond',Georgia,serif;margin:0 0 6px;color:var(--green)}
+.sub{color:var(--muted);margin:0 0 22px}
+.box{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:18px;margin-bottom:18px}
 label{display:block;font-weight:700;margin-bottom:8px}
 .row{display:flex;gap:10px}
-input{flex:1;min-width:0;font:700 22px 'Courier New',monospace;letter-spacing:.1em;text-transform:uppercase;padding:12px 14px;border:1.5px solid var(--line);border-radius:12px;background:var(--bg);color:var(--ink)}
-button,.btn{font:700 16px 'Nunito Sans',system-ui,sans-serif;border-radius:12px;padding:12px 18px;border:0;background:var(--green);color:var(--bg);cursor:pointer;min-height:48px;text-decoration:none;display:inline-flex;align-items:center;justify-content:center;transition:transform .12s}
-button:active,.btn:active{transform:scale(.97)}
+input{flex:1;min-width:0;font:700 20px 'Courier New',monospace;letter-spacing:.08em;text-transform:uppercase;padding:12px 14px;border:1.5px solid var(--line);border-radius:10px;background:var(--bg);color:var(--ink)}
+button,.btn{font:700 16px 'Nunito Sans',system-ui,sans-serif;border-radius:10px;padding:12px 18px;border:0;background:var(--green);color:var(--bg);cursor:pointer;min-height:46px;text-decoration:none;display:inline-flex;align-items:center;justify-content:center}
 .ghost{background:transparent;color:var(--muted);border:1px solid var(--line)}
 :focus-visible{outline:3px solid var(--brass);outline-offset:2px}
-h2{font:700 27px/1.15 'Cormorant Garamond',Georgia,serif;margin:0 0 4px;color:var(--green)}
+h2{font:700 25px/1.2 'Cormorant Garamond',Georgia,serif;margin:0 0 4px;color:var(--green)}
 .meta{color:var(--brass);font-weight:700;margin:0 0 8px}
-.msg{background:var(--bg);border-radius:12px;padding:12px;margin:12px 0;color:var(--muted);font-size:15px}
+.msg{background:var(--bg);border-radius:10px;padding:12px;margin:12px 0;color:var(--muted);font-size:15px}
 .err{color:var(--err);font-weight:700;margin:12px 0 0}
 .acts{display:flex;gap:10px;flex-wrap:wrap}
-.tk{margin-top:16px;padding:16px;border:2px dashed var(--brass);border-radius:16px;background:var(--bg);animation:tk .6s cubic-bezier(.2,1.3,.4,1) both}
-.tk:empty{display:none}
-@keyframes tk{from{opacity:0;transform:translateY(-14px) rotate(-2.5deg) scale(.94)}}
-h3{font:700 22px 'Cormorant Garamond',Georgia,serif;color:var(--green);margin:28px 0 8px}
-.tk textarea{width:100%;margin:6px 0 12px;font:400 16px/1.4 'Nunito Sans',system-ui,sans-serif;padding:12px 14px;border:1.5px solid var(--line);border-radius:12px;background:var(--card);color:var(--ink);resize:vertical}
-.chips{display:flex;gap:8px;flex-wrap:wrap;margin:12px 0 4px}
-.chip{min-height:38px;padding:6px 14px;border-radius:99px;background:transparent;color:var(--muted);border:1px solid var(--line);font-size:14px}
-.chip.on{background:var(--green);color:var(--bg);border-color:var(--green)}
-.it{display:flex;gap:12px;align-items:flex-start;padding:12px 0;border-top:1px solid var(--line)}
-.it.off .ic{filter:grayscale(1);opacity:.5}
-.ic{font-size:26px;width:42px;height:42px;flex:none;display:grid;place-items:center;border-radius:50%;background:var(--card)}
-.it span{color:var(--muted);font-size:14px}
-.ok{color:var(--brass);font-weight:700}
-.ios{border:1px dashed var(--brass);border-radius:14px;padding:12px 14px;margin-bottom:18px;font-size:15px}
-details summary{cursor:pointer;font-weight:700;color:var(--green);min-height:32px}
-#cf{position:fixed;inset:0;width:100%;height:100%;pointer-events:none;z-index:50}
-.hero{position:relative}.hero>*:not(.fx){position:relative}
-.fx{position:absolute;inset:0;pointer-events:none;overflow:hidden}
-.fx span{position:absolute;bottom:0;width:70px;height:70px;border-radius:50%;background:radial-gradient(circle,var(--brass),transparent 70%);filter:blur(6px);opacity:0;animation:ri 10s ease-in infinite}
-@keyframes ri{12%{opacity:.2}100%{transform:translate(16px,-240px) rotate(20deg);opacity:0}}
-.bar i{background:linear-gradient(90deg,var(--brass),#F1D08A,var(--brass));background-size:200% 100%;animation:sh 3.5s linear infinite}
-@keyframes sh{to{background-position:-200% 0}}
-.tabs{display:flex;gap:4px;background:var(--card);border:1px solid var(--line);border-radius:99px;padding:4px;margin:0 0 20px}
-.tab{flex:1;min-height:42px;background:transparent;color:var(--muted);border-radius:99px;font-size:15px;padding:8px}
-.tab.on{background:var(--green);color:var(--bg)}
-.tiles{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin:12px 0 16px}
-.tile{flex-direction:column;gap:2px;min-height:98px;background:var(--card);color:var(--ink);border:1px solid var(--line);text-align:center;padding:10px 8px;font-size:14px;line-height:1.25}
-.tile b{font-size:28px;display:block;font-weight:400}.tile small{color:var(--muted);font-weight:400}
-.tile.on{border-color:var(--brass);box-shadow:0 0 0 2px var(--brass)}.tile.off{opacity:.55}
-.big{width:88px;height:88px;margin:0 auto 6px;color:var(--green)}
-@keyframes br{50%{transform:scale(1.1) rotate(-4deg)}}
-.cd{font:700 34px 'Courier New',monospace;letter-spacing:.14em;text-align:center;color:var(--green);margin:6px 0 14px}
-.cd span{display:inline-block;opacity:0;animation:pop .4s both}
-@keyframes pop{from{opacity:0;transform:translateY(10px) scale(.5)}to{opacity:1;transform:none}}
-.inc{list-style:none;padding:0;margin:6px 0 14px}.inc li{padding:5px 0 5px 22px;position:relative;font-size:15px;color:var(--muted)}.inc li:before{content:'';position:absolute;left:2px;top:15px;width:11px;height:2px;border-radius:2px;background:var(--brass)}
-.can{display:block;margin:0 auto}
-.fl{transform-box:fill-box;transform-origin:50% 100%;animation:fk 1.8s ease-in-out infinite}
-@keyframes fk{0%,100%{transform:scale(1) rotate(-1deg)}30%{transform:scale(.93,1.08) rotate(2deg)}60%{transform:scale(1.04,.96) rotate(-2deg)}}
-.glow{transform-box:fill-box;transform-origin:center;animation:gl 2.4s ease-in-out infinite}
-@keyframes gl{50%{transform:scale(1.18);opacity:.65}}
-.ic svg{width:26px;height:26px;color:var(--green)}.tb{width:46px;height:46px;margin:0 auto 4px;color:var(--green)}.tb svg,.big svg{width:100%;height:100%}
-.wv{animation:wv 3s ease-in-out infinite}@keyframes wv{50%{transform:translateX(-3px)}}
-.rp{transform-box:fill-box;transform-origin:center;animation:rp 2.7s ease-out infinite;opacity:0}
-@keyframes rp{0%{transform:scale(.6);opacity:.9}100%{transform:scale(3.4);opacity:0}}
-.bb{animation:bb 2.2s ease-in infinite}@keyframes bb{0%{transform:translateY(0);opacity:0}20%{opacity:1}100%{transform:translateY(-8px);opacity:0}}
-.lq{transform-box:fill-box;transform-origin:center;animation:lq 2.5s ease-in-out infinite}@keyframes lq{50%{transform:rotate(3deg)}}
-.tz,.sy{transform-box:fill-box;transform-origin:50% 0;animation:sw 2.6s ease-in-out infinite}.sy{transform-origin:20% 90%}@keyframes sw{50%{transform:rotate(12deg)}}
-.scr{animation:sc 2.8s ease-in-out infinite}@keyframes sc{0%,100%{opacity:.25}50%{opacity:.65}}
-.lid{animation:lid 2.4s ease-in-out infinite}@keyframes lid{0%,60%,100%{transform:translateY(0)}75%{transform:translateY(-4px)}}
-.tp{transform-box:fill-box;transform-origin:center;animation:tp 2s ease-in-out infinite}@keyframes tp{50%{transform:scale(1.35)}}
-.st{margin:0;padding-left:20px;color:var(--muted)}.st li{padding:3px 0}
-@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}.cd span{opacity:1!important}}
+h3{font:700 20px 'Cormorant Garamond',Georgia,serif;color:var(--green);margin:26px 0 8px}
+ul{list-style:none;padding:0;margin:0}li{padding:9px 0;border-top:1px solid var(--line)}li span{color:var(--muted);font-size:14px}
+details summary{cursor:pointer;font-weight:700;color:var(--green)}
 @media print{button,.btn{display:none}}
+
+.logo{display:block;width:64px;height:64px;margin:0 0 12px;border-radius:15px}
+
 </style>
 </head>
 <body>
-<canvas id="cf"></canvas>
 <main>
-<div class="top"><button class="tg" id="tg" aria-label="Cambia tema"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="9"/><path d="M12 3a9 9 0 0 0 0 18z" fill="currentColor"/></svg></button></div>
-<header class="hero"><div class="fx" aria-hidden="true"><span style="left:8%;animation-delay:0.0s;animation-duration:8s"></span><span style="left:22%;animation-delay:2.5s;animation-duration:9s"></span><span style="left:38%;animation-delay:5.0s;animation-duration:7s"></span><span style="left:55%;animation-delay:1.2s;animation-duration:10s"></span><span style="left:70%;animation-delay:3.8s;animation-duration:8s"></span><span style="left:84%;animation-delay:6.0s;animation-duration:9s"></span><span style="left:93%;animation-delay:0.8s;animation-duration:7s"></span></div><svg class="can" viewBox="0 0 80 96" width="72" height="86" aria-hidden="true"><defs><radialGradient id="gl"><stop offset="0" stop-color="#E0B65C" stop-opacity=".55"/><stop offset="1" stop-color="#E0B65C" stop-opacity="0"/></radialGradient></defs><circle class="glow" cx="40" cy="30" r="30" fill="url(#gl)"/><rect x="28" y="46" width="24" height="42" rx="4" fill="var(--card)" stroke="var(--brass)" stroke-width="2"/><path d="M40 46v-6" stroke="var(--ink)" stroke-width="2" stroke-linecap="round"/><path class="fl" d="M40 14c7 8 8 14 0 24-8-10-7-16 0-24z" fill="var(--brass)"/></svg><h1>Eliana, riscuoti il tuo massaggio</h1><p class="sub">Inserisci il codice che trovi sul tuo buono.</p><div class="prog"><div class="bar"><i id="bar"></i></div><span id="cnt"></span></div></header>
-<div class="tabs" role="tablist"><button class="tab on" data-v="home">Riscuoti</button><button class="tab" data-v="scegli">Scegli il massaggio</button></div>
-<section id="v-home">
-<div class="ios" id="ios" hidden>Per averla come app: tocca <b>Condividi</b> e poi <b>Aggiungi alla schermata Home</b>.<br><button class="ghost" id="okios" style="min-height:38px;margin-top:8px">Ho capito</button></div>
+<img class="logo" src="logo.svg" alt="" width="64" height="64">
+<h1>Eliana, riscuoti il tuo massaggio</h1>
+<p class="sub">Inserisci il codice che trovi sul tuo buono.</p>
 <div class="box">
 <label for="cod">Codice</label>
 <div class="row"><input id="cod" maxlength="7" autocomplete="off" autocapitalize="characters" spellcheck="false" placeholder="MS-XXXX"><button id="ver">Verifica</button></div>
 <div id="esito"></div>
 </div>
-<h3>Come funziona</h3>
-<ol class="st"><li>Scegli il massaggio che preferisci nella scheda «Scegli il massaggio», oppure inserisci il codice del tuo buono.</li><li>Tocca «Invia la richiesta a Matteo»: gli arriva subito una notifica.</li><li>Mettiti comoda: al resto pensa lui.</li></ol>
 <h3>Già richiesti</h3>
-<div id="usati"></div>
+<ul id="usati"></ul>
 <h3>Area riservata</h3>
 <details><summary>Solo per Matteo</summary><div class="row" style="margin-top:10px"><input id="pin" type="password" inputmode="numeric" maxlength="4" placeholder="PIN" autocomplete="off"><button id="entra">Entra</button></div><div id="area"></div></details>
-</section>
-<section id="v-scegli" hidden>
-<p class="sub" style="text-align:center">Tocca il massaggio che ti piace: qui trovi il codice anche senza il buono stampato.</p>
-<div class="chips" id="chips2"></div><div class="tiles" id="tiles"></div><div id="det"></div>
-</section>
+<h3>Il menù</h3>
+<details><summary>Vedi tutti i tipi di massaggio</summary><ul id="menu"></ul></details>
 </main>
 <script>
 var PINH='ef5839d610a3567ed8e2b6df29dce544e3fb9ffbaf45f507b3a69fbc5e81f507';
 var NUM='393312438934';
-var TOPIC='massaggi-f19342f284ff';
-var B=[{"code": "MS-J8PC", "t": "Decontratturante schiena e spalle", "d": "30 minuti", "x": "Schiena e spalle da studentessa sotto esame: si scioglie tutto, tisana inclusa.", "z": "Schiena e spalle"}, {"code": "MS-D8R3", "t": "Svedese rilassante", "d": "30 minuti", "x": "Il classico: lento, caldo e morbido, con candele, crema e una tisana.", "z": "Tutto il corpo"}, {"code": "MS-99RV", "t": "Cervicale e nuca", "d": "20 minuti", "x": "Per il collo di chi sta ore chinata sui libri, con la borsa dell’acqua calda sulla nuca dopo.", "z": "Collo e nuca"}, {"code": "MS-QYG3", "t": "Cuoio capelluto e viso", "d": "20 minuti", "x": "Pausa totale per la testa, con tisana e luce soffusa. Telefono spento, promesso.", "z": "Testa e viso"}, {"code": "MS-SD7J", "t": "Gambe e piedi", "d": "30 minuti", "x": "Per i piedi che hanno camminato troppo e le gambe che si lamentano.", "z": "Gambe e piedi"}, {"code": "MS-Y6PN", "t": "Mani e avambracci", "d": "15 minuti", "x": "Per le mani che scrivono, ripassano e sottolineano tutto il giorno.", "z": "Mani e braccia"}, {"code": "MS-3APC", "t": "Aromaterapico", "d": "30 minuti", "x": "Candele profumate, tisana e crema a scelta: lavanda, arancio dolce o vaniglia.", "z": "Schiena e braccia"}, {"code": "MS-K35T", "t": "Impacco caldo e lombare", "d": "30 minuti", "x": "La borsa dell’acqua calda e un massaggio dolce: per i giorni in cui serve.", "z": "Lombari"}, {"code": "MS-9Q89", "t": "Massaggio completo", "d": "30 minuti", "x": "Mezz’ora dalla testa ai piedi e una tisana per finire. Trattamento da vera Leone.", "z": "Dalla testa ai piedi"}, {"code": "MS-VRTJ", "t": "Dopo l’esame", "d": "30 minuti", "x": "Vale per ogni esame, qualunque voto. Prima si riposa con una tisana, poi si festeggia.", "z": "Schiena e spalle"}, {"code": "MS-UJFM", "t": "Bonus scommessa", "d": "30 minuti", "x": "Come da scommessa del 10 novembre: il bonus massaggi si riscuote quando vuoi.", "z": "A scelta tua"}, {"code": "MS-J4T2", "t": "Jolly", "d": "30 minuti", "x": "Scegli tu il tipo e il momento. Non servono spiegazioni.", "z": "A scelta tua"}, {"code": "MS-Q846", "t": "Serata serie", "d": "20 minuti", "x": "Massaggio sul divano mentre guardi la tua serie, con un calice di vino.", "z": "Spalle e schiena"}, {"code": "MS-KYCF", "t": "Schiena da studio", "d": "20 minuti", "x": "Dopo ore sui libri: schiena e spalle da rimettere in sesto, con la borsa dell’acqua calda.", "z": "Schiena e scapole"}, {"code": "MS-7Y4B", "t": "Piedi e crema", "d": "20 minuti", "x": "Massaggio ai piedi con crema, per staccare a fine giornata.", "z": "Piedi"}, {"code": "MS-7GCN", "t": "Spalle e trapezi", "d": "15 minuti", "x": "Per il punto dove si accumula tutto lo stress.", "z": "Spalle e trapezi"}, {"code": "MS-VAQE", "t": "Lombare", "d": "20 minuti", "x": "Per la schiena bassa dopo troppe ore seduta, con la borsa dell’acqua calda sui lombari.", "z": "Schiena bassa"}, {"code": "MS-REMP", "t": "Mattina pigra", "d": "15 minuti", "x": "Massaggio a letto la domenica mattina, con la borsa dell’acqua calda sotto le coperte e senza sveglia.", "z": "Schiena"}, {"code": "MS-E2K4", "t": "Buonanotte", "d": "20 minuti", "x": "Schiena e nuca prima di dormire, a luce soffusa, con la borsa dell’acqua calda ai piedi e, se ti va, una melatonina.", "z": "Schiena e nuca"}, {"code": "MS-42BW", "t": "Candele e vaniglia", "d": "30 minuti", "x": "Luce di candela, musica bassa, un calice di vino e crema alla vaniglia.", "z": "Schiena e gambe"}, {"code": "MS-97H5", "t": "Dopo l’allenamento", "d": "20 minuti", "x": "Gambe e schiena dopo la palestra: polpacci, cosce e lombari, e una tisana.", "z": "Gambe e lombari"}, {"code": "MS-K9UT", "t": "Prima dell’esame", "d": "15 minuti", "x": "Collo e spalle e una tisana alla camomilla per scaricare l’ansia prima di entrare.", "z": "Collo e spalle"}, {"code": "MS-C6XE", "t": "Calice e spalle", "d": "15 minuti", "x": "Un calice di vino e un massaggio alle spalle mentre ti rilassi.", "z": "Spalle"}, {"code": "MS-TTCW", "t": "Vino e candele", "d": "30 minuti", "x": "Un vino scelto da me, candele accese e mezz’ora di schiena.", "z": "Schiena"}];
+var B=[{"code": "MS-J8PC", "t": "Decontratturante schiena e spalle", "d": "30 minuti", "x": "Schiena e spalle da studentessa sotto esame: si scioglie tutto, tisana inclusa.", "z": "Schiena e spalle"}, {"code": "MS-D8R3", "t": "Svedese rilassante", "d": "30 minuti", "x": "Il classico: lento, caldo e morbido, con candele, crema e una tisana.", "z": "Tutto il corpo"}, {"code": "MS-99RV", "t": "Cervicale e nuca", "d": "20 minuti", "x": "Per il collo di chi sta ore chinata sui libri, con una tisana calda dopo.", "z": "Collo e nuca"}, {"code": "MS-QYG3", "t": "Cuoio capelluto e viso", "d": "20 minuti", "x": "Pausa totale per la testa, con tisana e luce soffusa. Telefono spento, promesso.", "z": "Testa e viso"}, {"code": "MS-SD7J", "t": "Gambe e piedi", "d": "30 minuti", "x": "Per i piedi che hanno camminato troppo e le gambe che si lamentano.", "z": "Gambe e piedi"}, {"code": "MS-Y6PN", "t": "Mani e avambracci", "d": "15 minuti", "x": "Per le mani che scrivono, ripassano e sottolineano tutto il giorno.", "z": "Mani e braccia"}, {"code": "MS-3APC", "t": "Aromaterapico", "d": "30 minuti", "x": "Candele profumate, tisana e crema a scelta: lavanda, arancio dolce o vaniglia.", "z": "Schiena e braccia"}, {"code": "MS-K35T", "t": "Impacco caldo e lombare", "d": "30 minuti", "x": "Borsa calda, tisana e massaggio dolce: per i giorni in cui serve.", "z": "Lombari"}, {"code": "MS-9Q89", "t": "Massaggio completo", "d": "30 minuti", "x": "Mezz’ora dalla testa ai piedi e una tisana per finire. Trattamento da vera Leone.", "z": "Dalla testa ai piedi"}, {"code": "MS-VRTJ", "t": "Dopo l’esame", "d": "30 minuti", "x": "Vale per ogni esame, qualunque voto. Prima si riposa con una tisana, poi si festeggia.", "z": "Schiena e spalle"}, {"code": "MS-UJFM", "t": "Bonus scommessa", "d": "30 minuti", "x": "Come da scommessa del 10 novembre: il bonus massaggi si riscuote quando vuoi.", "z": "A scelta tua"}, {"code": "MS-J4T2", "t": "Jolly", "d": "30 minuti", "x": "Scegli tu il tipo e il momento. Non servono spiegazioni.", "z": "A scelta tua"}, {"code": "MS-Q846", "t": "Serata serie", "d": "20 minuti", "x": "Massaggio sul divano mentre guardi la tua serie, con un calice di vino.", "z": "Spalle e schiena"}, {"code": "MS-KYCF", "t": "Schiena da studio", "d": "20 minuti", "x": "Dopo ore sui libri: schiena e spalle da rimettere in sesto, con una tisana.", "z": "Schiena e scapole"}, {"code": "MS-7Y4B", "t": "Piedi e crema", "d": "20 minuti", "x": "Massaggio ai piedi con crema, per staccare a fine giornata.", "z": "Piedi"}, {"code": "MS-7GCN", "t": "Spalle e trapezi", "d": "15 minuti", "x": "Per il punto dove si accumula tutto lo stress.", "z": "Spalle e trapezi"}, {"code": "MS-VAQE", "t": "Lombare", "d": "20 minuti", "x": "Per la schiena bassa dopo troppe ore seduta, con una tisana calda.", "z": "Schiena bassa"}, {"code": "MS-REMP", "t": "Mattina pigra", "d": "15 minuti", "x": "Massaggio a letto la domenica mattina, con una tisana e senza sveglia.", "z": "Schiena"}, {"code": "MS-E2K4", "t": "Buonanotte", "d": "20 minuti", "x": "Schiena e nuca prima di dormire, a luce soffusa, con una tisana calda e, se ti va, una melatonina.", "z": "Schiena e nuca"}, {"code": "MS-42BW", "t": "Candele e vaniglia", "d": "30 minuti", "x": "Luce di candela, musica bassa, un calice di vino e crema alla vaniglia.", "z": "Schiena e gambe"}, {"code": "MS-97H5", "t": "Dopo l’allenamento", "d": "20 minuti", "x": "Gambe e schiena dopo la palestra: polpacci, cosce e lombari, e una tisana.", "z": "Gambe e lombari"}, {"code": "MS-K9UT", "t": "Prima dell’esame", "d": "15 minuti", "x": "Collo e spalle e una tisana alla camomilla per scaricare l’ansia prima di entrare.", "z": "Collo e spalle"}, {"code": "MS-C6XE", "t": "Calice e spalle", "d": "15 minuti", "x": "Un calice di vino e un massaggio alle spalle mentre ti rilassi.", "z": "Spalle"}, {"code": "MS-TTCW", "t": "Vino e candele", "d": "30 minuti", "x": "Un vino scelto da me, candele accese e mezz’ora di schiena.", "z": "Schiena"}];
 var KEY='riscossi-massaggi',st={};
 try{st=JSON.parse(localStorage.getItem(KEY)||'{}')}catch(e){st={}}
 function salva(){try{localStorage.setItem(KEY,JSON.stringify(st))}catch(e){}}
@@ -135,132 +70,33 @@ function el(tag,cls,txt){var e=document.createElement(tag);if(cls)e.className=cl
 function oggi(){return new Date().toLocaleDateString('it-IT',{day:'numeric',month:'long'})}
 function find(c){c=c.trim().toUpperCase().replace(/\s+/g,'');if(c.indexOf('-')<0&&c.indexOf('MS')===0)c='MS-'+c.slice(2);return B.filter(function(b){return b.code===c})[0]}
 function messaggio(b){var z=b.z.charAt(0).toLowerCase()+b.z.slice(1);return 'Matteoooo, è arrivato il momento del mio massaggio '+b.t+', '+b.d+', zona '+z+' (codice '+b.code+'). Daiiii su muoviti! '+String.fromCodePoint(0x1F981)}
-var CUSTOM='';
-function testo(b){var c=CUSTOM.trim();return c?c+'\n\n('+b.t+', '+b.d+' · codice '+b.code+')':messaggio(b)}
-function href(b){return 'https://wa.me/'+NUM+'?text='+encodeURIComponent(testo(b))}
-var FIL='',FIL2='',SEL='';
-var INC=[[/tisana|camomilla/,'Una tisana calda, per cominciare o per finire con calma.'],[/candel/,'Luce di candela e atmosfera morbida.'],[/crema|vaniglia|lavanda|arancio/,'Una crema profumata che scivola lenta sulla pelle.'],[/vino|calice/,'Un calice di vino a fare compagnia.'],[/acqua calda|impacco|borsa calda/,'La borsa dell’acqua calda, per scaldare e sciogliere la tensione.'],[/melatonina/,'Se ti va, una melatonina per dormire meglio.'],[/musica/,'Musica bassa in sottofondo.'],[/luce soffusa/,'Luce soffusa e telefono spento.']];
-function vista(v){$('v-home').hidden=v!=='home';$('v-scegli').hidden=v!=='scegli';
- document.querySelectorAll('.tab').forEach(function(t){t.classList.toggle('on',t.getAttribute('data-v')===v)});
- try{history.replaceState(null,'',v==='scegli'?'#scegli':location.pathname)}catch(e){}
- if(v==='scegli')scegli()}
-function scegli(){
- var ch=$('chips2');ch.textContent='';
- ['Tutti','15 minuti','20 minuti','30 minuti'].forEach(function(t,i){var k=i?t:'';var c=el('button','chip'+(FIL2===k?' on':''),t);c.addEventListener('click',function(){FIL2=k;scegli()});ch.appendChild(c)});
- var g=$('tiles');g.textContent='';
- B.filter(function(b){return !FIL2||b.d===FIL2}).forEach(function(b){
-  var t=el('button','tile'+(b.code===SEL?' on':'')+(st[b.code]?' off':''));t.appendChild(ic('tb',b));t.appendChild(document.createTextNode(b.t));t.appendChild(el('br'));t.appendChild(el('small',null,b.d));
-  t.addEventListener('click',function(){SEL=b.code;scegli();dettaglio(b)});g.appendChild(t)});
-}
-function dettaglio(b){
- var d=$('det');d.textContent='';var tk=el('div','tk');d.appendChild(tk);
- tk.appendChild(ic('big',b));tk.appendChild(el('h2',null,b.t));tk.appendChild(el('p','meta',b.d+' · '+b.z));tk.appendChild(el('p',null,b.x));
- tk.appendChild(el('p','sub','Si svolge in '+b.d+', con attenzione a: '+b.z.toLowerCase()+'.'));
- var inc=el('ul','inc'),tx=b.x.toLowerCase();INC.forEach(function(k){if(k[0].test(tx))inc.appendChild(el('li',null,k[1]))});if(inc.children.length){tk.appendChild(el('p','meta','Cosa aspettarti'));tk.appendChild(inc)}
- tk.appendChild(el('p','meta','Il tuo codice'));
- var cd=el('div','cd');b.code.split('').forEach(function(ch,i){var sp=el('span',null,ch);sp.style.animationDelay=(i*90)+'ms';cd.appendChild(sp)});tk.appendChild(cd);
- var a=el('div','acts');
- if(st[b.code]){tk.appendChild(el('p','err','Già richiesto il '+st[b.code]+'.'))}
- else{var u=el('button',null,'Usa questo buono');u.addEventListener('click',function(){vista('home');$('cod').value=b.code;esito();window.scrollTo({top:0,behavior:'smooth'})});a.appendChild(u)}
- var cp=el('button','ghost','Copia il codice');cp.addEventListener('click',function(){try{navigator.clipboard.writeText(b.code).then(function(){cp.textContent='Copiato ✓'})}catch(e){cp.textContent=b.code}});a.appendChild(cp);
- tk.appendChild(a);
- try{d.scrollIntoView({behavior:'smooth',block:'nearest'})}catch(e){}
-}
-document.querySelectorAll('.tab').forEach(function(t){t.addEventListener('click',function(){vista(t.getAttribute('data-v'))})});
-if(location.hash==='#scegli')setTimeout(function(){vista('scegli')},0);
-function S(i){return '<svg viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">'+i+'</svg>'}
-var IC={
-onda:S('<path class="wv" d="M4 17c5-5 7 5 12 0s7 5 12 0 7 5 12 0"/><path class="wv" style="animation-delay:.6s" d="M4 27c5-5 7 5 12 0s7 5 12 0 7 5 12 0" stroke="var(--brass)"/><path class="wv" style="animation-delay:1.2s" d="M4 37c5-5 7 5 12 0s7 5 12 0 7 5 12 0"/>'),
-vino:S('<path d="M15 7h18l-1.5 15a7.5 7.5 0 0 1-15 0z"/><path d="M24 29.5V41M17 42h14"/><path class="lq" d="M16.4 16h15.2" stroke="var(--brass)"/><path class="lq" style="animation-delay:.8s" d="M17.6 21h12.8" stroke="var(--brass)" opacity=".6"/>'),
-esame:S('<path d="M3 18 24 9l21 9-21 9z"/><path d="M12 23v8c0 3 5.5 6 12 6s12-3 12-6v-8"/><g class="tz"><path d="M45 18v11" stroke="var(--brass)"/><circle cx="45" cy="31" r="1.8" fill="var(--brass)" stroke="none"/></g>'),
-serie:S('<rect x="6" y="11" width="36" height="25" rx="3.5"/><rect class="scr" x="10" y="15" width="28" height="17" rx="1.5" fill="var(--brass)" stroke="none"/><path d="M17 42h14M20 6l4 5 4-5"/>'),
-jolly:S('<g class="lid"><rect x="6" y="15" width="36" height="8" rx="2"/><path d="M24 15c-5-9-13-6-9 0M24 15c5-9 13-6 9 0" stroke="var(--brass)"/></g><path d="M9 23v17a2 2 0 0 0 2 2h26a2 2 0 0 0 2-2V23M24 23v19"/>'),
-piedi:S('<ellipse cx="22" cy="32" rx="9" ry="11" transform="rotate(-12 22 32)"/><ellipse class="tp" cx="13" cy="16" rx="2.4" ry="3" stroke="var(--brass)"/><ellipse class="tp" style="animation-delay:.25s" cx="20" cy="12" rx="2.5" ry="3.2" stroke="var(--brass)"/><ellipse class="tp" style="animation-delay:.5s" cx="28" cy="12.5" rx="2.4" ry="3" stroke="var(--brass)"/><ellipse class="tp" style="animation-delay:.75s" cx="34" cy="17" rx="2.1" ry="2.7" stroke="var(--brass)"/>'),
-foglia:S('<path class="sy" d="M10 38C10 20 20 9 38 9c0 18-10 29-28 29z"/><path d="M10 38 28 20"/>')};
-function ico(b){var t=(b.t+' '+b.z).toLowerCase();return /vino|calice/.test(t)?'vino':/esame/.test(t)?'esame':/serie/.test(t)?'serie':/jolly|scelta/.test(t)?'jolly':/piedi|gambe/.test(t)?'piedi':/testa|viso|cuoio/.test(t)?'foglia':'onda'}
-function ic(c,b){var d=el('div',c);d.innerHTML=IC[ico(b)];return d}
-function riga(b,extra,ok){var r=el('div','it'+(st[b.code]?' off':''));r.appendChild(ic('ic',b));var d=el('div');d.appendChild(el('strong',null,b.t));d.appendChild(el('br'));d.appendChild(el('span',ok?'ok':null,extra));r.appendChild(d);return r}
+function href(b){return 'https://wa.me/'+NUM+'?text='+encodeURIComponent(messaggio(b))}
 function liste(){
  var u=$('usati');u.textContent='';var n=0;
- B.forEach(function(b){if(st[b.code]){n++;u.appendChild(riga(b,'Richiesto il '+st[b.code]+' · '+b.code,true))}});
- if(!n)u.appendChild(el('p','sub','Nessun buono riscosso per ora.'));
- $('cnt').textContent=(B.length-n)+' buoni ancora da riscuotere su '+B.length;$('bar').style.width=((B.length-n)/B.length*100)+'%';
+ B.forEach(function(b){if(st[b.code]){n++;var li=el('li');li.appendChild(el('strong',null,b.t));li.appendChild(el('br'));li.appendChild(el('span',null,'Richiesto il '+st[b.code]+' · '+b.code));u.appendChild(li)}});
+ if(!n){var li=el('li');li.appendChild(el('span',null,'Nessun buono riscosso per ora.'));u.appendChild(li)}
+ var m=$('menu');m.textContent='';
+ B.forEach(function(b){var li=el('li');li.appendChild(el('strong',null,b.t));li.appendChild(el('br'));li.appendChild(el('span',null,b.d+' · '+b.z+' · '+b.x));m.appendChild(li)});
 }
-function boom(){
- try{navigator.vibrate&&navigator.vibrate(60)}catch(e){}
- if(matchMedia('(prefers-reduced-motion:reduce)').matches)return;
- var c=$('cf'),x=c.getContext('2d');c.width=innerWidth;c.height=innerHeight;
- var cols=['#B98A2E','#4B3F8F','#A99CFF','#E4B965','#FCFBFF'],p=[],i;
- for(i=0;i<90;i++)p.push({x:innerWidth/2,y:innerHeight*.35,vx:(Math.random()-.5)*13,vy:-Math.random()*12-2,s:5+Math.random()*6,c:cols[i%5],r:Math.random()*6});
- var f=0;(function t(){x.clearRect(0,0,c.width,c.height);p.forEach(function(q){q.x+=q.vx;q.y+=q.vy;q.vy+=.35;q.r+=.2;x.fillStyle=q.c;x.save();x.translate(q.x,q.y);x.rotate(q.r);x.fillRect(-q.s/2,-q.s/2,q.s,q.s*.6);x.restore()});if(++f<110)requestAnimationFrame(t);else x.clearRect(0,0,c.width,c.height)})();
-}
-(function(){
- var R=document.documentElement;
- try{var t0=localStorage.getItem('tema');if(t0)R.setAttribute('data-theme',t0)}catch(e){}
- $('tg').addEventListener('click',function(){var d=R.getAttribute('data-theme')||(matchMedia('(prefers-color-scheme:dark)').matches?'dark':'light');var n=d==='dark'?'light':'dark';R.setAttribute('data-theme',n);try{localStorage.setItem('tema',n)}catch(e){}});
- var ios=/iphone|ipad/i.test(navigator.userAgent)&&!navigator.standalone,vis=false;
- try{vis=localStorage.getItem('ios')==='1'}catch(e){}
- if(ios&&!vis)$('ios').hidden=false;
- $('okios').addEventListener('click',function(){$('ios').hidden=true;try{localStorage.setItem('ios','1')}catch(e){}});
-})();
-function invia(testo){
-  var req=fetch('https://ntfy.sh/',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({topic:TOPIC,title:'Massaggio richiesto',message:testo,priority:4,tags:['lion']})}).then(function(r){return r.ok}).catch(function(){return false});
-  var to=new Promise(function(res){setTimeout(function(){res(false)},8000)});
-  return Promise.race([req,to]);
-}
-function wa(b,onclick){var l=el('a','btn ghost','Non è arrivata? Manda il messaggio su WhatsApp');l.href=href(b);l.target='_blank';l.rel='noopener';l.style.marginTop='10px';l.addEventListener('click',onclick);return l}
 function esito(){
  var o=$('esito');o.textContent='';var v=$('cod').value;if(!v.trim())return;
  var b=find(v);
  if(!b){o.appendChild(el('p','err','Codice non valido. Controlla di averlo scritto come sul buono.'));return}
  if(st[b.code]){o.appendChild(el('p','err','Questo buono è già stato richiesto il '+st[b.code]+'.'));return}
- var tk=el('div','tk');o.appendChild(tk);o=tk;o.appendChild(el('h2',null,b.t));o.appendChild(el('p','meta',b.d+' · '+b.z));o.appendChild(el('p',null,b.x));
- CUSTOM='';var mg=el('div','msg',messaggio(b));o.appendChild(mg);
- var sc=el('div','chips'),c1=el('button','chip on','Messaggio pronto'),c2=el('button','chip','Scrivi il tuo'),ta=el('textarea');
- ta.hidden=true;ta.maxLength=240;ta.rows=3;ta.placeholder='Scrivi cosa vuoi dire a Matteo…';ta.setAttribute('aria-label','Il tuo messaggio');
- c1.addEventListener('click',function(){CUSTOM='';ta.hidden=true;c1.className='chip on';c2.className='chip';mg.textContent=messaggio(b)});
- c2.addEventListener('click',function(){ta.hidden=false;c2.className='chip on';c1.className='chip';ta.focus();CUSTOM=ta.value;mg.textContent=testo(b)});
- ta.addEventListener('input',function(){CUSTOM=ta.value;mg.textContent=testo(b)});
- sc.appendChild(c1);sc.appendChild(c2);o.appendChild(sc);o.appendChild(ta);
+ o.appendChild(el('h2',null,b.t));o.appendChild(el('p','meta',b.d+' · '+b.z));o.appendChild(el('p',null,b.x));
+ o.appendChild(el('div','msg',messaggio(b)));
  var a=el('div','acts');
-var inv=el('button',null,'Invia la richiesta a Matteo');
-inv.addEventListener('click',function(){
-  inv.disabled=true;inv.textContent='Invio in corso…';
-  invia(testo(b)).then(function(ok){
-    if(ok){
-      st[b.code]=oggi();salva();o.textContent='';boom();
-      o.appendChild(el('p','meta','Notifica inviata a Matteo ✓'));
-      o.appendChild(el('p',null,'Se non risponde, puoi mandargli anche il messaggio.'));
-      var w=wa(b,function(){});var ac=el('div','acts');ac.appendChild(w);
-      var r=el('button','ghost','Annulla richiesta');r.addEventListener('click',function(){delete st[b.code];salva();o.textContent='';liste()});ac.appendChild(r);
-      o.appendChild(ac);liste();
-    }else{
-      inv.disabled=false;inv.textContent='Riprova';
-      var e=o.querySelector('.err');if(e)e.remove();
-      o.appendChild(el('p','err','La notifica non è partita. Riprova, oppure manda il messaggio su WhatsApp.'));
-      var w=wa(b,function(){st[b.code]=oggi();salva();o.textContent='';o.appendChild(el('p','meta','Richiesta segnata. Se WhatsApp non si è aperto, annulla e riprova.'));var r=el('button','ghost','Annulla richiesta');r.addEventListener('click',function(){delete st[b.code];salva();o.textContent='';liste()});o.appendChild(r);liste()});
-      o.appendChild(w);
-    }
-  });
-});
-a.appendChild(inv);o.appendChild(a);
+ var l=el('a','btn','Invia la richiesta su WhatsApp');l.href=href(b);l.target='_blank';l.rel='noopener';
+ l.addEventListener('click',function(){st[b.code]=oggi();salva();setTimeout(function(){o.textContent='';o.appendChild(el('p','meta','Richiesta segnata. Se WhatsApp non si è aperto, annulla e riprova.'));var r=el('button','ghost','Annulla richiesta');r.addEventListener('click',function(){delete st[b.code];salva();o.textContent='';liste()});o.appendChild(r);liste()},300)});
+ a.appendChild(l);o.appendChild(a);
 }
 $('ver').addEventListener('click',esito);
 $('cod').addEventListener('keydown',function(e){if(e.key==='Enter')esito()});
 liste();
-if("serviceWorker" in navigator){window.addEventListener("load",function(){navigator.serviceWorker.register("sw.js").catch(function(){})})}
 
 function sha(s){return crypto.subtle.digest('SHA-256',new TextEncoder().encode(s)).then(function(b){return Array.from(new Uint8Array(b)).map(function(x){return x.toString(16).padStart(2,'0')}).join('')})}
 function area(a){
- a.textContent='';
- var n=el('div','msg');n.appendChild(el('strong',null,'Notifiche'));n.appendChild(el('br'));
- n.appendChild(document.createTextNode('Installa l’app gratuita ntfy, tocca + e iscriviti al canale: '));n.appendChild(el('strong',null,TOPIC));
- var pr=el('button','ghost','Invia notifica di prova');pr.style.marginTop='10px';pr.addEventListener('click',function(){pr.textContent='Invio…';invia('Prova: le notifiche funzionano ✓').then(function(ok){pr.textContent=ok?'Inviata ✓':'Non partita, riprova'})});
- n.appendChild(el('br'));n.appendChild(pr);a.appendChild(n);
- var dt=el('details');dt.appendChild(el('summary',null,'Tutti i codici'));
- B.forEach(function(b){var r=el('div','it'+(st[b.code]?' off':''));r.appendChild(ic('ic',b));var d=el('div');d.appendChild(el('strong',null,b.t));d.appendChild(el('br'));d.appendChild(el('span',null,b.code+(st[b.code]?' · riscosso il '+st[b.code]:'')));r.appendChild(d);dt.appendChild(r)});
- a.appendChild(dt);
- var u=B.filter(function(b){return st[b.code]});
+ a.textContent='';var u=B.filter(function(b){return st[b.code]});
  if(!u.length){a.appendChild(el('p','meta','Nessun buono da sbloccare.'));return}
  u.forEach(function(b){var r=el('div','row');r.style.margin='8px 0';r.style.alignItems='center';
   r.appendChild(el('span',null,b.code+' · '+b.t));
