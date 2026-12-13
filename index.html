@@ -57,6 +57,12 @@ h3{font:700 22px 'Cormorant Garamond',Georgia,serif;color:var(--green);margin:28
 .ios{border:1px dashed var(--brass);border-radius:14px;padding:12px 14px;margin-bottom:18px;font-size:15px}
 details summary{cursor:pointer;font-weight:700;color:var(--green);min-height:32px}
 #cf{position:fixed;inset:0;width:100%;height:100%;pointer-events:none;z-index:50}
+.hero{position:relative}.hero>*:not(.fx){position:relative}
+.fx{position:absolute;inset:0;pointer-events:none;overflow:hidden}
+.fx span{position:absolute;bottom:0;font-size:17px;opacity:0;animation:ri 8s ease-in infinite}
+@keyframes ri{12%{opacity:.85}100%{transform:translate(16px,-240px) rotate(20deg);opacity:0}}
+.bar i{background:linear-gradient(90deg,var(--brass),#F1D08A,var(--brass));background-size:200% 100%;animation:sh 3.5s linear infinite}
+@keyframes sh{to{background-position:-200% 0}}
 @media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
 @media print{button,.btn{display:none}}
 </style>
@@ -65,7 +71,7 @@ details summary{cursor:pointer;font-weight:700;color:var(--green);min-height:32p
 <canvas id="cf"></canvas>
 <main>
 <div class="top"><button class="tg" id="tg" aria-label="Cambia tema">🌓</button></div>
-<header class="hero"><div class="lion">🦁</div><h1>Eliana, riscuoti il tuo massaggio</h1><p class="sub">Inserisci il codice che trovi sul tuo buono.</p><div class="prog"><div class="bar"><i id="bar"></i></div><span id="cnt"></span></div></header>
+<header class="hero"><div class="fx" aria-hidden="true"><span style="left:8%;animation-delay:0.0s;animation-duration:8s">✨</span><span style="left:22%;animation-delay:2.5s;animation-duration:9s">🕯️</span><span style="left:38%;animation-delay:5.0s;animation-duration:7s">✨</span><span style="left:55%;animation-delay:1.2s;animation-duration:10s">🌸</span><span style="left:70%;animation-delay:3.8s;animation-duration:8s">✨</span><span style="left:84%;animation-delay:6.0s;animation-duration:9s">🕯️</span><span style="left:93%;animation-delay:0.8s;animation-duration:7s">🌸</span></div><div class="lion">🦁</div><h1>Eliana, riscuoti il tuo massaggio</h1><p class="sub">Inserisci il codice che trovi sul tuo buono.</p><div class="prog"><div class="bar"><i id="bar"></i></div><span id="cnt"></span></div></header>
 <div class="ios" id="ios" hidden>📲 Per averla come app: tocca <b>Condividi</b> e poi <b>Aggiungi alla schermata Home</b>.<br><button class="ghost" id="okios" style="min-height:38px;margin-top:8px">Ho capito</button></div>
 <div class="box">
 <label for="cod">Codice</label>
@@ -170,6 +176,9 @@ function area(a){
  n.appendChild(document.createTextNode('Installa l’app gratuita ntfy, tocca + e iscriviti al canale: '));n.appendChild(el('strong',null,TOPIC));
  var pr=el('button','ghost','Invia notifica di prova');pr.style.marginTop='10px';pr.addEventListener('click',function(){pr.textContent='Invio…';invia('Prova: le notifiche funzionano ✓').then(function(ok){pr.textContent=ok?'Inviata ✓':'Non partita, riprova'})});
  n.appendChild(el('br'));n.appendChild(pr);a.appendChild(n);
+ var dt=el('details');dt.appendChild(el('summary',null,'Tutti i codici'));
+ B.forEach(function(b){var r=el('div','it'+(st[b.code]?' off':''));r.appendChild(el('div','ic',ico(b)));var d=el('div');d.appendChild(el('strong',null,b.t));d.appendChild(el('br'));d.appendChild(el('span',null,b.code+(st[b.code]?' · riscosso il '+st[b.code]:'')));r.appendChild(d);dt.appendChild(r)});
+ a.appendChild(dt);
  var u=B.filter(function(b){return st[b.code]});
  if(!u.length){a.appendChild(el('p','meta','Nessun buono da sbloccare.'));return}
  u.forEach(function(b){var r=el('div','row');r.style.margin='8px 0';r.style.alignItems='center';
