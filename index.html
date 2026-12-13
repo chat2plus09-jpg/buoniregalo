@@ -62,7 +62,7 @@ function $(i){return document.getElementById(i)}
 function el(tag,cls,txt){var e=document.createElement(tag);if(cls)e.className=cls;if(txt!==undefined)e.textContent=txt;return e}
 function oggi(){return new Date().toLocaleDateString('it-IT',{day:'numeric',month:'long'})}
 function find(c){c=c.trim().toUpperCase().replace(/\s+/g,'');if(c.indexOf('-')<0&&c.indexOf('MS')===0)c='MS-'+c.slice(2);return B.filter(function(b){return b.code===c})[0]}
-function messaggio(b){var z=b.z.charAt(0).toLowerCase()+b.z.slice(1);return 'Matteoooo, è il momento: voglio il mio massaggio '+b.t+', '+b.d+', zona '+z+' (codice '+b.code+'). Daiiii su muoviti! 🦁'}
+function messaggio(b){var z=b.z.charAt(0).toLowerCase()+b.z.slice(1);return 'Matteoooo, è arrivato il momento del mio massaggio '+b.t+', '+b.d+', zona '+z+' (codice '+b.code+'). Daiiii su muoviti! '+String.fromCodePoint(0x1F981)}
 function href(b){return 'https://wa.me/'+NUM+'?text='+encodeURIComponent(messaggio(b))}
 function liste(){
  var u=$('usati');u.textContent='';var n=0;
