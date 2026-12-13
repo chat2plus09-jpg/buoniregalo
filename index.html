@@ -6,14 +6,14 @@
 <meta name="claude:search" content="Pagina per riscuotere buoni massaggio inserendo il codice stampato sul coupon. Mostra il tipo di massaggio e la durata, poi prepara un messaggio WhatsApp con la richiesta. Stile sobrio da centro benessere, in verde e oro.">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <link rel="manifest" href="manifest.webmanifest">
-<meta name="theme-color" content="#6B2D45">
+<meta name="theme-color" content="#1F5B52">
 <link rel="apple-touch-icon" href="icons/apple-touch-icon.png">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@600;700&family=Nunito+Sans:wght@400;700&display=swap">
 <style>
-:root{--bg:#FBE9E6;--card:#FFF8EE;--ink:#3A2430;--muted:#7B5A66;--green:#6B2D45;--brass:#C48A1E;--line:#EBC9C9;--err:#A12E3E;
+:root{--bg:#EAF0EC;--card:#FBFDFB;--ink:#17302B;--muted:#587068;--green:#1F5B52;--brass:#B8862B;--line:#CFDCD5;--err:#A12E3E;
 box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
-@media (prefers-color-scheme: dark){:root:not([data-theme="light"]){--bg:#2A1A22;--card:#36212C;--ink:#F6E6EA;--muted:#C9A9B5;--green:#F0A3B8;--brass:#E8BB62;--line:#52303F;--err:#F08C9B}}
-:root[data-theme="dark"]{--bg:#2A1A22;--card:#36212C;--ink:#F6E6EA;--muted:#C9A9B5;--green:#F0A3B8;--brass:#E8BB62;--line:#52303F;--err:#F08C9B}
+@media (prefers-color-scheme: dark){:root:not([data-theme="light"]){--bg:#0F1F1C;--card:#162B27;--ink:#E8F2EE;--muted:#9DB7AE;--green:#7FD1BE;--brass:#E0B65C;--line:#28433D;--err:#F08C9B}}
+:root[data-theme="dark"]{--bg:#0F1F1C;--card:#162B27;--ink:#E8F2EE;--muted:#9DB7AE;--green:#7FD1BE;--brass:#E0B65C;--line:#28433D;--err:#F08C9B}
 html{scroll-padding-top:env(safe-area-inset-top,0px)}*{box-sizing:border-box}
 body{margin:0;background:var(--bg);background:radial-gradient(900px 420px at 50% -90px,color-mix(in srgb,var(--brass) 26%,transparent),transparent),var(--bg);color:var(--ink);font:400 16px/1.55 'Nunito Sans',system-ui,sans-serif;min-height:100vh}
 [hidden]{display:none!important}
@@ -59,7 +59,7 @@ details summary{cursor:pointer;font-weight:700;color:var(--green);min-height:32p
 #cf{position:fixed;inset:0;width:100%;height:100%;pointer-events:none;z-index:50}
 .hero{position:relative}.hero>*:not(.fx){position:relative}
 .fx{position:absolute;inset:0;pointer-events:none;overflow:hidden}
-.fx span{position:absolute;bottom:0;font-size:17px;opacity:0;animation:ri 8s ease-in infinite}
+.fx span{position:absolute;bottom:0;width:6px;height:6px;border-radius:50%;background:var(--brass);box-shadow:0 0 10px var(--brass);opacity:0;animation:ri 8s ease-in infinite}
 @keyframes ri{12%{opacity:.85}100%{transform:translate(16px,-240px) rotate(20deg);opacity:0}}
 .bar i{background:linear-gradient(90deg,var(--brass),#F1D08A,var(--brass));background-size:200% 100%;animation:sh 3.5s linear infinite}
 @keyframes sh{to{background-position:-200% 0}}
@@ -70,12 +70,27 @@ details summary{cursor:pointer;font-weight:700;color:var(--green);min-height:32p
 .tile{flex-direction:column;gap:2px;min-height:98px;background:var(--card);color:var(--ink);border:1px solid var(--line);text-align:center;padding:10px 8px;font-size:14px;line-height:1.25}
 .tile b{font-size:28px;display:block;font-weight:400}.tile small{color:var(--muted);font-weight:400}
 .tile.on{border-color:var(--brass);box-shadow:0 0 0 2px var(--brass)}.tile.off{opacity:.55}
-.big{font-size:68px;line-height:1;text-align:center;animation:br 3.2s ease-in-out infinite}
+.big{width:88px;height:88px;margin:0 auto 6px;color:var(--green)}
 @keyframes br{50%{transform:scale(1.1) rotate(-4deg)}}
 .cd{font:700 34px 'Courier New',monospace;letter-spacing:.14em;text-align:center;color:var(--green);margin:6px 0 14px}
 .cd span{display:inline-block;opacity:0;animation:pop .4s both}
 @keyframes pop{from{opacity:0;transform:translateY(10px) scale(.5)}to{opacity:1;transform:none}}
-.inc{display:flex;gap:8px;flex-wrap:wrap;margin:10px 0}.inc span{border:1px solid var(--line);border-radius:99px;padding:4px 12px;font-size:14px;color:var(--muted)}
+.inc{list-style:none;padding:0;margin:6px 0 14px}.inc li{padding:5px 0 5px 22px;position:relative;font-size:15px;color:var(--muted)}.inc li:before{content:'';position:absolute;left:4px;top:13px;width:8px;height:8px;border-radius:50%;background:var(--brass)}
+.can{display:block;margin:0 auto}
+.fl{transform-box:fill-box;transform-origin:50% 100%;animation:fk 1.8s ease-in-out infinite}
+@keyframes fk{0%,100%{transform:scale(1) rotate(-1deg)}30%{transform:scale(.93,1.08) rotate(2deg)}60%{transform:scale(1.04,.96) rotate(-2deg)}}
+.glow{transform-box:fill-box;transform-origin:center;animation:gl 2.4s ease-in-out infinite}
+@keyframes gl{50%{transform:scale(1.18);opacity:.65}}
+.ic svg{width:26px;height:26px;color:var(--green)}.tb{width:46px;height:46px;margin:0 auto 4px;color:var(--green)}.tb svg,.big svg{width:100%;height:100%}
+.rp{transform-box:fill-box;transform-origin:center;animation:rp 2.7s ease-out infinite;opacity:0}
+@keyframes rp{0%{transform:scale(.6);opacity:.9}100%{transform:scale(3.4);opacity:0}}
+.bb{animation:bb 2.2s ease-in infinite}@keyframes bb{0%{transform:translateY(0);opacity:0}20%{opacity:1}100%{transform:translateY(-8px);opacity:0}}
+.lq{transform-box:fill-box;transform-origin:center;animation:lq 2.5s ease-in-out infinite}@keyframes lq{50%{transform:rotate(3deg)}}
+.tz,.sy{transform-box:fill-box;transform-origin:50% 0;animation:sw 2.6s ease-in-out infinite}.sy{transform-origin:20% 90%}@keyframes sw{50%{transform:rotate(12deg)}}
+.scr{animation:sc 2.8s ease-in-out infinite}@keyframes sc{0%,100%{opacity:.25}50%{opacity:.65}}
+.lid{animation:lid 2.4s ease-in-out infinite}@keyframes lid{0%,60%,100%{transform:translateY(0)}75%{transform:translateY(-4px)}}
+.tp{transform-box:fill-box;transform-origin:center;animation:tp 2s ease-in-out infinite}@keyframes tp{50%{transform:scale(1.35)}}
+.st{margin:0;padding-left:20px;color:var(--muted)}.st li{padding:3px 0}
 @media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}.cd span{opacity:1!important}}
 @media print{button,.btn{display:none}}
 </style>
@@ -83,20 +98,20 @@ details summary{cursor:pointer;font-weight:700;color:var(--green);min-height:32p
 <body>
 <canvas id="cf"></canvas>
 <main>
-<div class="top"><button class="tg" id="tg" aria-label="Cambia tema">🌓</button></div>
-<header class="hero"><div class="fx" aria-hidden="true"><span style="left:8%;animation-delay:0.0s;animation-duration:8s">✨</span><span style="left:22%;animation-delay:2.5s;animation-duration:9s">🕯️</span><span style="left:38%;animation-delay:5.0s;animation-duration:7s">✨</span><span style="left:55%;animation-delay:1.2s;animation-duration:10s">🌸</span><span style="left:70%;animation-delay:3.8s;animation-duration:8s">✨</span><span style="left:84%;animation-delay:6.0s;animation-duration:9s">🕯️</span><span style="left:93%;animation-delay:0.8s;animation-duration:7s">🌸</span></div><div class="lion">🦁</div><h1>Eliana, riscuoti il tuo massaggio</h1><p class="sub">Inserisci il codice che trovi sul tuo buono.</p><div class="prog"><div class="bar"><i id="bar"></i></div><span id="cnt"></span></div></header>
+<div class="top"><button class="tg" id="tg" aria-label="Cambia tema"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="9"/><path d="M12 3a9 9 0 0 0 0 18z" fill="currentColor"/></svg></button></div>
+<header class="hero"><div class="fx" aria-hidden="true"><span style="left:8%;animation-delay:0.0s;animation-duration:8s"></span><span style="left:22%;animation-delay:2.5s;animation-duration:9s"></span><span style="left:38%;animation-delay:5.0s;animation-duration:7s"></span><span style="left:55%;animation-delay:1.2s;animation-duration:10s"></span><span style="left:70%;animation-delay:3.8s;animation-duration:8s"></span><span style="left:84%;animation-delay:6.0s;animation-duration:9s"></span><span style="left:93%;animation-delay:0.8s;animation-duration:7s"></span></div><svg class="can" viewBox="0 0 80 96" width="72" height="86" aria-hidden="true"><defs><radialGradient id="gl"><stop offset="0" stop-color="#E0B65C" stop-opacity=".55"/><stop offset="1" stop-color="#E0B65C" stop-opacity="0"/></radialGradient></defs><circle class="glow" cx="40" cy="30" r="30" fill="url(#gl)"/><rect x="28" y="46" width="24" height="42" rx="4" fill="var(--card)" stroke="var(--brass)" stroke-width="2"/><path d="M40 46v-6" stroke="var(--ink)" stroke-width="2" stroke-linecap="round"/><path class="fl" d="M40 14c7 8 8 14 0 24-8-10-7-16 0-24z" fill="var(--brass)"/></svg><h1>Eliana, riscuoti il tuo massaggio</h1><p class="sub">Inserisci il codice che trovi sul tuo buono.</p><div class="prog"><div class="bar"><i id="bar"></i></div><span id="cnt"></span></div></header>
 <div class="tabs" role="tablist"><button class="tab on" data-v="home">Riscuoti</button><button class="tab" data-v="scegli">Scegli il massaggio</button></div>
 <section id="v-home">
-<div class="ios" id="ios" hidden>📲 Per averla come app: tocca <b>Condividi</b> e poi <b>Aggiungi alla schermata Home</b>.<br><button class="ghost" id="okios" style="min-height:38px;margin-top:8px">Ho capito</button></div>
+<div class="ios" id="ios" hidden>Per averla come app: tocca <b>Condividi</b> e poi <b>Aggiungi alla schermata Home</b>.<br><button class="ghost" id="okios" style="min-height:38px;margin-top:8px">Ho capito</button></div>
 <div class="box">
 <label for="cod">Codice</label>
 <div class="row"><input id="cod" maxlength="7" autocomplete="off" autocapitalize="characters" spellcheck="false" placeholder="MS-XXXX"><button id="ver">Verifica</button></div>
 <div id="esito"></div>
 </div>
+<h3>Come funziona</h3>
+<ol class="st"><li>Scegli il massaggio che preferisci nella scheda «Scegli il massaggio», oppure inserisci il codice del tuo buono.</li><li>Tocca «Invia la richiesta a Matteo»: gli arriva subito una notifica.</li><li>Mettiti comoda: al resto pensa lui.</li></ol>
 <h3>Già richiesti</h3>
 <div id="usati"></div>
-<h3>Il menù</h3>
-<details><summary>Vedi tutti i tipi di massaggio</summary><div class="chips" id="chips"></div><div id="menu"></div></details>
 <h3>Area riservata</h3>
 <details><summary>Solo per Matteo</summary><div class="row" style="margin-top:10px"><input id="pin" type="password" inputmode="numeric" maxlength="4" placeholder="PIN" autocomplete="off"><button id="entra">Entra</button></div><div id="area"></div></details>
 </section>
@@ -120,7 +135,7 @@ function find(c){c=c.trim().toUpperCase().replace(/\s+/g,'');if(c.indexOf('-')<0
 function messaggio(b){var z=b.z.charAt(0).toLowerCase()+b.z.slice(1);return 'Matteoooo, è arrivato il momento del mio massaggio '+b.t+', '+b.d+', zona '+z+' (codice '+b.code+'). Daiiii su muoviti! '+String.fromCodePoint(0x1F981)}
 function href(b){return 'https://wa.me/'+NUM+'?text='+encodeURIComponent(messaggio(b))}
 var FIL='',FIL2='',SEL='';
-var INC=[[/tisana|camomilla/,'🫖','Tisana'],[/candel/,'🕯️','Candele'],[/crema|vaniglia|lavanda/,'🧴','Crema'],[/vino|calice/,'🍷','Vino'],[/impacco|borsa calda/,'🔥','Impacco caldo'],[/melatonina/,'🌙','Melatonina'],[/musica/,'🎶','Musica'],[/luce soffusa/,'💡','Luce soffusa']];
+var INC=[[/tisana|camomilla/,'Una tisana calda, per cominciare o per finire con calma.'],[/candel/,'Luce di candela e atmosfera morbida.'],[/crema|vaniglia|lavanda|arancio/,'Una crema profumata che scivola lenta sulla pelle.'],[/vino|calice/,'Un calice di vino a fare compagnia.'],[/impacco|borsa calda/,'Un impacco caldo che scioglie la tensione.'],[/melatonina/,'Se ti va, una melatonina per dormire meglio.'],[/musica/,'Musica bassa in sottofondo.'],[/luce soffusa/,'Luce soffusa e telefono spento.']];
 function vista(v){$('v-home').hidden=v!=='home';$('v-scegli').hidden=v!=='scegli';
  document.querySelectorAll('.tab').forEach(function(t){t.classList.toggle('on',t.getAttribute('data-v')===v)});
  try{history.replaceState(null,'',v==='scegli'?'#scegli':location.pathname)}catch(e){}
@@ -130,13 +145,14 @@ function scegli(){
  ['Tutti','15 minuti','20 minuti','30 minuti'].forEach(function(t,i){var k=i?t:'';var c=el('button','chip'+(FIL2===k?' on':''),t);c.addEventListener('click',function(){FIL2=k;scegli()});ch.appendChild(c)});
  var g=$('tiles');g.textContent='';
  B.filter(function(b){return !FIL2||b.d===FIL2}).forEach(function(b){
-  var t=el('button','tile'+(b.code===SEL?' on':'')+(st[b.code]?' off':''));t.appendChild(el('b',null,ico(b)));t.appendChild(document.createTextNode(b.t));t.appendChild(el('br'));t.appendChild(el('small',null,b.d));
+  var t=el('button','tile'+(b.code===SEL?' on':'')+(st[b.code]?' off':''));t.appendChild(ic('tb',b));t.appendChild(document.createTextNode(b.t));t.appendChild(el('br'));t.appendChild(el('small',null,b.d));
   t.addEventListener('click',function(){SEL=b.code;scegli();dettaglio(b)});g.appendChild(t)});
 }
 function dettaglio(b){
  var d=$('det');d.textContent='';var tk=el('div','tk');d.appendChild(tk);
- tk.appendChild(el('div','big',ico(b)));tk.appendChild(el('h2',null,b.t));tk.appendChild(el('p','meta',b.d+' · '+b.z));tk.appendChild(el('p',null,b.x));
- var inc=el('div','inc'),tx=b.x.toLowerCase();INC.forEach(function(k){if(k[0].test(tx))inc.appendChild(el('span',null,k[1]+' '+k[2]))});if(inc.children.length)tk.appendChild(inc);
+ tk.appendChild(ic('big',b));tk.appendChild(el('h2',null,b.t));tk.appendChild(el('p','meta',b.d+' · '+b.z));tk.appendChild(el('p',null,b.x));
+ tk.appendChild(el('p','sub','Si svolge in '+b.d+', con attenzione a: '+b.z.toLowerCase()+'.'));
+ var inc=el('ul','inc'),tx=b.x.toLowerCase();INC.forEach(function(k){if(k[0].test(tx))inc.appendChild(el('li',null,k[1]))});if(inc.children.length){tk.appendChild(el('p','meta','Cosa aspettarti'));tk.appendChild(inc)}
  tk.appendChild(el('p','meta','Il tuo codice'));
  var cd=el('div','cd');b.code.split('').forEach(function(ch,i){var sp=el('span',null,ch);sp.style.animationDelay=(i*90)+'ms';cd.appendChild(sp)});tk.appendChild(cd);
  var a=el('div','acts');
@@ -148,22 +164,29 @@ function dettaglio(b){
 }
 document.querySelectorAll('.tab').forEach(function(t){t.addEventListener('click',function(){vista(t.getAttribute('data-v'))})});
 if(location.hash==='#scegli')setTimeout(function(){vista('scegli')},0);
-function ico(b){var t=(b.t+' '+b.z).toLowerCase();return /vino|calice/.test(t)?'🍷':/esame/.test(t)?'🎓':/serie/.test(t)?'📺':/jolly|scelta/.test(t)?'🎁':/piedi|gambe/.test(t)?'🦶':/mani/.test(t)?'🤲':/testa|viso|cuoio/.test(t)?'🌿':'💆'}
-function riga(b,extra,ok){var r=el('div','it'+(st[b.code]?' off':''));r.appendChild(el('div','ic',ico(b)));var d=el('div');d.appendChild(el('strong',null,b.t));d.appendChild(el('br'));d.appendChild(el('span',ok?'ok':null,extra));r.appendChild(d);return r}
+function S(i){return '<svg viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">'+i+'</svg>'}
+var IC={
+onda:S('<circle class="rp" cx="24" cy="24" r="6"/><circle class="rp" style="animation-delay:.9s" cx="24" cy="24" r="6"/><circle class="rp" style="animation-delay:1.8s" cx="24" cy="24" r="6"/><circle cx="24" cy="24" r="3.5" fill="var(--brass)" stroke="none"/>'),
+vino:S('<path d="M15 7h18l-1.5 15a7.5 7.5 0 0 1-15 0z"/><path d="M24 29.5V41M17 42h14"/><path class="lq" d="M16.4 16h15.2" stroke="var(--brass)"/><circle class="bb" cx="22" cy="24" r="1.3" fill="var(--brass)" stroke="none"/><circle class="bb" style="animation-delay:1s" cx="27" cy="25" r="1" fill="var(--brass)" stroke="none"/>'),
+esame:S('<path d="M3 18 24 9l21 9-21 9z"/><path d="M12 23v8c0 3 5.5 6 12 6s12-3 12-6v-8"/><g class="tz"><path d="M45 18v11" stroke="var(--brass)"/><circle cx="45" cy="31" r="1.8" fill="var(--brass)" stroke="none"/></g>'),
+serie:S('<rect x="6" y="11" width="36" height="25" rx="3.5"/><rect class="scr" x="10" y="15" width="28" height="17" rx="1.5" fill="var(--brass)" stroke="none"/><path d="M17 42h14M20 6l4 5 4-5"/>'),
+jolly:S('<g class="lid"><rect x="6" y="15" width="36" height="8" rx="2"/><path d="M24 15c-5-9-13-6-9 0M24 15c5-9 13-6 9 0" stroke="var(--brass)"/></g><path d="M9 23v17a2 2 0 0 0 2 2h26a2 2 0 0 0 2-2V23M24 23v19"/>'),
+piedi:S('<ellipse cx="22" cy="32" rx="9" ry="11" transform="rotate(-12 22 32)"/><circle class="tp" cx="13" cy="16" r="2.4" fill="var(--brass)" stroke="none"/><circle class="tp" style="animation-delay:.25s" cx="20" cy="12" r="2.6" fill="var(--brass)" stroke="none"/><circle class="tp" style="animation-delay:.5s" cx="28" cy="12.5" r="2.4" fill="var(--brass)" stroke="none"/><circle class="tp" style="animation-delay:.75s" cx="34" cy="17" r="2.1" fill="var(--brass)" stroke="none"/>'),
+foglia:S('<path class="sy" d="M10 38C10 20 20 9 38 9c0 18-10 29-28 29z"/><path d="M10 38 28 20"/>')};
+function ico(b){var t=(b.t+' '+b.z).toLowerCase();return /vino|calice/.test(t)?'vino':/esame/.test(t)?'esame':/serie/.test(t)?'serie':/jolly|scelta/.test(t)?'jolly':/piedi|gambe/.test(t)?'piedi':/testa|viso|cuoio/.test(t)?'foglia':'onda'}
+function ic(c,b){var d=el('div',c);d.innerHTML=IC[ico(b)];return d}
+function riga(b,extra,ok){var r=el('div','it'+(st[b.code]?' off':''));r.appendChild(ic('ic',b));var d=el('div');d.appendChild(el('strong',null,b.t));d.appendChild(el('br'));d.appendChild(el('span',ok?'ok':null,extra));r.appendChild(d);return r}
 function liste(){
  var u=$('usati');u.textContent='';var n=0;
  B.forEach(function(b){if(st[b.code]){n++;u.appendChild(riga(b,'Richiesto il '+st[b.code]+' · '+b.code,true))}});
  if(!n)u.appendChild(el('p','sub','Nessun buono riscosso per ora.'));
  $('cnt').textContent=(B.length-n)+' buoni ancora da riscuotere su '+B.length;$('bar').style.width=((B.length-n)/B.length*100)+'%';
- var ch=$('chips');ch.textContent='';['Tutti','15 minuti','20 minuti','30 minuti'].forEach(function(t,i){var k=i?t:'';var c=el('button','chip'+(FIL===k?' on':''),t);c.addEventListener('click',function(){FIL=k;liste()});ch.appendChild(c)});
- var m=$('menu');m.textContent='';
- B.filter(function(b){return !FIL||b.d===FIL}).forEach(function(b){m.appendChild(riga(b,b.d+' · '+b.z+' · '+b.x))});
 }
 function boom(){
  try{navigator.vibrate&&navigator.vibrate(60)}catch(e){}
  if(matchMedia('(prefers-reduced-motion:reduce)').matches)return;
  var c=$('cf'),x=c.getContext('2d');c.width=innerWidth;c.height=innerHeight;
- var cols=['#C48A1E','#6B2D45','#F0A3B8','#E8BB62','#FFF8EE'],p=[],i;
+ var cols=['#B8862B','#1F5B52','#7FD1BE','#E0B65C','#FBFDFB'],p=[],i;
  for(i=0;i<90;i++)p.push({x:innerWidth/2,y:innerHeight*.35,vx:(Math.random()-.5)*13,vy:-Math.random()*12-2,s:5+Math.random()*6,c:cols[i%5],r:Math.random()*6});
  var f=0;(function t(){x.clearRect(0,0,c.width,c.height);p.forEach(function(q){q.x+=q.vx;q.y+=q.vy;q.vy+=.35;q.r+=.2;x.fillStyle=q.c;x.save();x.translate(q.x,q.y);x.rotate(q.r);x.fillRect(-q.s/2,-q.s/2,q.s,q.s*.6);x.restore()});if(++f<110)requestAnimationFrame(t);else x.clearRect(0,0,c.width,c.height)})();
 }
@@ -225,7 +248,7 @@ function area(a){
  var pr=el('button','ghost','Invia notifica di prova');pr.style.marginTop='10px';pr.addEventListener('click',function(){pr.textContent='Invio…';invia('Prova: le notifiche funzionano ✓').then(function(ok){pr.textContent=ok?'Inviata ✓':'Non partita, riprova'})});
  n.appendChild(el('br'));n.appendChild(pr);a.appendChild(n);
  var dt=el('details');dt.appendChild(el('summary',null,'Tutti i codici'));
- B.forEach(function(b){var r=el('div','it'+(st[b.code]?' off':''));r.appendChild(el('div','ic',ico(b)));var d=el('div');d.appendChild(el('strong',null,b.t));d.appendChild(el('br'));d.appendChild(el('span',null,b.code+(st[b.code]?' · riscosso il '+st[b.code]:'')));r.appendChild(d);dt.appendChild(r)});
+ B.forEach(function(b){var r=el('div','it'+(st[b.code]?' off':''));r.appendChild(ic('ic',b));var d=el('div');d.appendChild(el('strong',null,b.t));d.appendChild(el('br'));d.appendChild(el('span',null,b.code+(st[b.code]?' · riscosso il '+st[b.code]:'')));r.appendChild(d);dt.appendChild(r)});
  a.appendChild(dt);
  var u=B.filter(function(b){return st[b.code]});
  if(!u.length){a.appendChild(el('p','meta','Nessun buono da sbloccare.'));return}
