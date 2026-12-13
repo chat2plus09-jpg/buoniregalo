@@ -5,6 +5,9 @@
 <title>Riscuoti il tuo massaggio</title>
 <meta name="claude:search" content="Pagina per riscuotere buoni massaggio inserendo il codice stampato sul coupon. Mostra il tipo di massaggio e la durata, poi prepara un messaggio WhatsApp con la richiesta. Stile sobrio da centro benessere, in verde e oro.">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<link rel="manifest" href="manifest.webmanifest">
+<meta name="theme-color" content="#6B2D45">
+<link rel="apple-touch-icon" href="icons/apple-touch-icon.png">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@600;700&family=Nunito+Sans:wght@400;700&display=swap">
 <style>
 :root{--bg:#FBE9E6;--card:#FFF8EE;--ink:#3A2430;--muted:#7B5A66;--green:#6B2D45;--brass:#C48A1E;--line:#EBC9C9;--err:#A12E3E;
@@ -86,6 +89,7 @@ function esito(){
 $('ver').addEventListener('click',esito);
 $('cod').addEventListener('keydown',function(e){if(e.key==='Enter')esito()});
 liste();
+if("serviceWorker" in navigator){window.addEventListener("load",function(){navigator.serviceWorker.register("sw.js").catch(function(){})})}
 
 function sha(s){return crypto.subtle.digest('SHA-256',new TextEncoder().encode(s)).then(function(b){return Array.from(new Uint8Array(b)).map(function(x){return x.toString(16).padStart(2,'0')}).join('')})}
 function area(a){
