@@ -63,7 +63,20 @@ details summary{cursor:pointer;font-weight:700;color:var(--green);min-height:32p
 @keyframes ri{12%{opacity:.85}100%{transform:translate(16px,-240px) rotate(20deg);opacity:0}}
 .bar i{background:linear-gradient(90deg,var(--brass),#F1D08A,var(--brass));background-size:200% 100%;animation:sh 3.5s linear infinite}
 @keyframes sh{to{background-position:-200% 0}}
-@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+.tabs{display:flex;gap:4px;background:var(--card);border:1px solid var(--line);border-radius:99px;padding:4px;margin:0 0 20px}
+.tab{flex:1;min-height:42px;background:transparent;color:var(--muted);border-radius:99px;font-size:15px;padding:8px}
+.tab.on{background:var(--green);color:var(--bg)}
+.tiles{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin:12px 0 16px}
+.tile{flex-direction:column;gap:2px;min-height:98px;background:var(--card);color:var(--ink);border:1px solid var(--line);text-align:center;padding:10px 8px;font-size:14px;line-height:1.25}
+.tile b{font-size:28px;display:block;font-weight:400}.tile small{color:var(--muted);font-weight:400}
+.tile.on{border-color:var(--brass);box-shadow:0 0 0 2px var(--brass)}.tile.off{opacity:.55}
+.big{font-size:68px;line-height:1;text-align:center;animation:br 3.2s ease-in-out infinite}
+@keyframes br{50%{transform:scale(1.1) rotate(-4deg)}}
+.cd{font:700 34px 'Courier New',monospace;letter-spacing:.14em;text-align:center;color:var(--green);margin:6px 0 14px}
+.cd span{display:inline-block;opacity:0;animation:pop .4s both}
+@keyframes pop{from{opacity:0;transform:translateY(10px) scale(.5)}to{opacity:1;transform:none}}
+.inc{display:flex;gap:8px;flex-wrap:wrap;margin:10px 0}.inc span{border:1px solid var(--line);border-radius:99px;padding:4px 12px;font-size:14px;color:var(--muted)}
+@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}.cd span{opacity:1!important}}
 @media print{button,.btn{display:none}}
 </style>
 </head>
@@ -72,6 +85,8 @@ details summary{cursor:pointer;font-weight:700;color:var(--green);min-height:32p
 <main>
 <div class="top"><button class="tg" id="tg" aria-label="Cambia tema">🌓</button></div>
 <header class="hero"><div class="fx" aria-hidden="true"><span style="left:8%;animation-delay:0.0s;animation-duration:8s">✨</span><span style="left:22%;animation-delay:2.5s;animation-duration:9s">🕯️</span><span style="left:38%;animation-delay:5.0s;animation-duration:7s">✨</span><span style="left:55%;animation-delay:1.2s;animation-duration:10s">🌸</span><span style="left:70%;animation-delay:3.8s;animation-duration:8s">✨</span><span style="left:84%;animation-delay:6.0s;animation-duration:9s">🕯️</span><span style="left:93%;animation-delay:0.8s;animation-duration:7s">🌸</span></div><div class="lion">🦁</div><h1>Eliana, riscuoti il tuo massaggio</h1><p class="sub">Inserisci il codice che trovi sul tuo buono.</p><div class="prog"><div class="bar"><i id="bar"></i></div><span id="cnt"></span></div></header>
+<div class="tabs" role="tablist"><button class="tab on" data-v="home">Riscuoti</button><button class="tab" data-v="scegli">Scegli il massaggio</button></div>
+<section id="v-home">
 <div class="ios" id="ios" hidden>📲 Per averla come app: tocca <b>Condividi</b> e poi <b>Aggiungi alla schermata Home</b>.<br><button class="ghost" id="okios" style="min-height:38px;margin-top:8px">Ho capito</button></div>
 <div class="box">
 <label for="cod">Codice</label>
@@ -84,6 +99,11 @@ details summary{cursor:pointer;font-weight:700;color:var(--green);min-height:32p
 <details><summary>Vedi tutti i tipi di massaggio</summary><div class="chips" id="chips"></div><div id="menu"></div></details>
 <h3>Area riservata</h3>
 <details><summary>Solo per Matteo</summary><div class="row" style="margin-top:10px"><input id="pin" type="password" inputmode="numeric" maxlength="4" placeholder="PIN" autocomplete="off"><button id="entra">Entra</button></div><div id="area"></div></details>
+</section>
+<section id="v-scegli" hidden>
+<p class="sub" style="text-align:center">Tocca il massaggio che ti piace: qui trovi il codice anche senza il buono stampato.</p>
+<div class="chips" id="chips2"></div><div class="tiles" id="tiles"></div><div id="det"></div>
+</section>
 </main>
 <script>
 var PINH='ef5839d610a3567ed8e2b6df29dce544e3fb9ffbaf45f507b3a69fbc5e81f507';
@@ -99,7 +119,35 @@ function oggi(){return new Date().toLocaleDateString('it-IT',{day:'numeric',mont
 function find(c){c=c.trim().toUpperCase().replace(/\s+/g,'');if(c.indexOf('-')<0&&c.indexOf('MS')===0)c='MS-'+c.slice(2);return B.filter(function(b){return b.code===c})[0]}
 function messaggio(b){var z=b.z.charAt(0).toLowerCase()+b.z.slice(1);return 'Matteoooo, è arrivato il momento del mio massaggio '+b.t+', '+b.d+', zona '+z+' (codice '+b.code+'). Daiiii su muoviti! '+String.fromCodePoint(0x1F981)}
 function href(b){return 'https://wa.me/'+NUM+'?text='+encodeURIComponent(messaggio(b))}
-var FIL='';
+var FIL='',FIL2='',SEL='';
+var INC=[[/tisana|camomilla/,'🫖','Tisana'],[/candel/,'🕯️','Candele'],[/crema|vaniglia|lavanda/,'🧴','Crema'],[/vino|calice/,'🍷','Vino'],[/impacco|borsa calda/,'🔥','Impacco caldo'],[/melatonina/,'🌙','Melatonina'],[/musica/,'🎶','Musica'],[/luce soffusa/,'💡','Luce soffusa']];
+function vista(v){$('v-home').hidden=v!=='home';$('v-scegli').hidden=v!=='scegli';
+ document.querySelectorAll('.tab').forEach(function(t){t.classList.toggle('on',t.getAttribute('data-v')===v)});
+ try{history.replaceState(null,'',v==='scegli'?'#scegli':location.pathname)}catch(e){}
+ if(v==='scegli')scegli()}
+function scegli(){
+ var ch=$('chips2');ch.textContent='';
+ ['Tutti','15 minuti','20 minuti','30 minuti'].forEach(function(t,i){var k=i?t:'';var c=el('button','chip'+(FIL2===k?' on':''),t);c.addEventListener('click',function(){FIL2=k;scegli()});ch.appendChild(c)});
+ var g=$('tiles');g.textContent='';
+ B.filter(function(b){return !FIL2||b.d===FIL2}).forEach(function(b){
+  var t=el('button','tile'+(b.code===SEL?' on':'')+(st[b.code]?' off':''));t.appendChild(el('b',null,ico(b)));t.appendChild(document.createTextNode(b.t));t.appendChild(el('br'));t.appendChild(el('small',null,b.d));
+  t.addEventListener('click',function(){SEL=b.code;scegli();dettaglio(b)});g.appendChild(t)});
+}
+function dettaglio(b){
+ var d=$('det');d.textContent='';var tk=el('div','tk');d.appendChild(tk);
+ tk.appendChild(el('div','big',ico(b)));tk.appendChild(el('h2',null,b.t));tk.appendChild(el('p','meta',b.d+' · '+b.z));tk.appendChild(el('p',null,b.x));
+ var inc=el('div','inc'),tx=b.x.toLowerCase();INC.forEach(function(k){if(k[0].test(tx))inc.appendChild(el('span',null,k[1]+' '+k[2]))});if(inc.children.length)tk.appendChild(inc);
+ tk.appendChild(el('p','meta','Il tuo codice'));
+ var cd=el('div','cd');b.code.split('').forEach(function(ch,i){var sp=el('span',null,ch);sp.style.animationDelay=(i*90)+'ms';cd.appendChild(sp)});tk.appendChild(cd);
+ var a=el('div','acts');
+ if(st[b.code]){tk.appendChild(el('p','err','Già richiesto il '+st[b.code]+'.'))}
+ else{var u=el('button',null,'Usa questo buono');u.addEventListener('click',function(){vista('home');$('cod').value=b.code;esito();window.scrollTo({top:0,behavior:'smooth'})});a.appendChild(u)}
+ var cp=el('button','ghost','Copia il codice');cp.addEventListener('click',function(){try{navigator.clipboard.writeText(b.code).then(function(){cp.textContent='Copiato ✓'})}catch(e){cp.textContent=b.code}});a.appendChild(cp);
+ tk.appendChild(a);
+ try{d.scrollIntoView({behavior:'smooth',block:'nearest'})}catch(e){}
+}
+document.querySelectorAll('.tab').forEach(function(t){t.addEventListener('click',function(){vista(t.getAttribute('data-v'))})});
+if(location.hash==='#scegli')setTimeout(function(){vista('scegli')},0);
 function ico(b){var t=(b.t+' '+b.z).toLowerCase();return /vino|calice/.test(t)?'🍷':/esame/.test(t)?'🎓':/serie/.test(t)?'📺':/jolly|scelta/.test(t)?'🎁':/piedi|gambe/.test(t)?'🦶':/mani/.test(t)?'🤲':/testa|viso|cuoio/.test(t)?'🌿':'💆'}
 function riga(b,extra,ok){var r=el('div','it'+(st[b.code]?' off':''));r.appendChild(el('div','ic',ico(b)));var d=el('div');d.appendChild(el('strong',null,b.t));d.appendChild(el('br'));d.appendChild(el('span',ok?'ok':null,extra));r.appendChild(d);return r}
 function liste(){
