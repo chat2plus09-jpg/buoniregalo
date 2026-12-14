@@ -110,8 +110,8 @@ textarea{width:100%;font:400 16px/1.4 'Nunito Sans',system-ui,sans-serif;padding
 .badge{display:inline-block;border-radius:99px;padding:2px 10px;font-size:13px;font-weight:700;border:1px solid var(--line);color:var(--muted)}
 .badge.ok2{color:var(--green);border-color:var(--green)}.badge.no{color:var(--err);border-color:var(--err)}
 .tkt{border:1px solid var(--line);border-radius:20px;background:var(--card);overflow:hidden;margin-top:16px;animation:tk .6s cubic-bezier(.2,1.3,.4,1) both;box-shadow:0 18px 40px -28px #3B3180}
-.th{display:flex;gap:14px;align-items:center;padding:16px 18px;background:linear-gradient(135deg,#5A4DA8,#3B3180);color:#FCFBFF}
-.med{flex:none;width:66px;height:66px;border-radius:50%;background:#FCFBFF;color:#4B3F8F;display:grid;place-items:center;--brass:#B98A2E;box-shadow:0 0 0 3px rgba(228,185,101,.6)}
+.th{display:flex;gap:14px;align-items:center;padding:16px 18px;background:repeating-radial-gradient(circle at 50px 50%,rgba(255,255,255,.07) 0 1px,transparent 1px 13px),linear-gradient(135deg,#5A4DA8,#3B3180);color:#FCFBFF}
+.med{flex:none;width:66px;height:66px;border-radius:50%;background:#FCFBFF;color:#4B3F8F;display:grid;place-items:center;--brass:#B98A2E;box-shadow:0 0 0 3px rgba(228,185,101,.75),0 0 0 7px rgba(228,185,101,.22)}
 .med svg{width:42px;height:42px}
 .tx small{display:block;color:#E4B965;font:800 11px 'Nunito Sans',sans-serif;letter-spacing:.14em}
 .tx strong{display:block;font:700 21px/1.15 'Cormorant Garamond',Georgia,serif;margin:2px 0}
@@ -119,7 +119,13 @@ textarea{width:100%;font:400 16px/1.4 'Nunito Sans',system-ui,sans-serif;padding
 .perf{position:relative;height:0;border-top:2px dashed var(--line)}
 .perf:before,.perf:after{content:'';position:absolute;top:-11px;width:20px;height:20px;border-radius:50%;background:var(--bg);border:1px solid var(--line)}
 .perf:before{left:-11px}.perf:after{right:-11px}
-.tbd{padding:16px 18px 18px}.tbd h2{margin:0 0 2px}
+.tkt{position:relative}
+.tkt:after{content:'';position:absolute;inset:5px;border:1px solid color-mix(in srgb,var(--brass) 38%,transparent);border-radius:15px;pointer-events:none}
+.tbd{position:relative;padding:16px 20px 20px;background:radial-gradient(circle at 100% 100%,color-mix(in srgb,var(--brass) 16%,transparent),transparent 58%)}
+.tbd h2{margin:0 0 2px;font-size:30px;line-height:1.05}
+.tbd h2:after{content:'';display:block;height:1.5px;width:64%;margin:9px 0 8px;background:linear-gradient(90deg,var(--brass),transparent)}
+.pill{margin-left:auto;align-self:flex-start;border:1px solid #E4B965;color:#E4B965;border-radius:99px;padding:3px 10px;font:800 11px 'Nunito Sans',sans-serif;letter-spacing:.08em;white-space:nowrap}
+.cd{border:1.5px dashed color-mix(in srgb,var(--green) 55%,transparent);border-radius:12px;padding:8px 6px;background:var(--bg)}
 .tkt textarea{width:100%;margin:6px 0 12px;font:400 16px/1.4 'Nunito Sans',system-ui,sans-serif;padding:12px 14px;border:1.5px solid var(--line);border-radius:12px;background:var(--bg);color:var(--ink);resize:vertical}
 .gh{font:800 12px 'Nunito Sans',sans-serif;letter-spacing:.14em;text-transform:uppercase;color:var(--muted);margin:24px 0 2px}
 .tile .tb{width:58px;height:58px;border-radius:50%;background:var(--bg);display:grid;place-items:center;margin:0 auto 8px;box-shadow:inset 0 0 0 1.5px color-mix(in srgb,var(--brass) 50%,transparent)}
@@ -206,7 +212,7 @@ function cat(b){var k=ico(b);if(k==='vino'||k==='serie'||k==='esame'||k==='jolly
  if(!r.some(function(q){return /schiena|spalle|lombari|collo/.test(q)})&&r.indexOf('braccia')>=0)return GROUPS[2];return GROUPS[0]}
 function ordinati(){if(!SORT)SORT=B.map(function(b,i){return[b,i]}).sort(function(x,y){return GROUPS.indexOf(cat(x[0]))-GROUPS.indexOf(cat(y[0]))||x[1]-y[1]}).map(function(x){return x[0]});return SORT}
 function biglietto(b){var t=el('div','tkt'),h=el('div','th'),x=el('div','tx'),n=ordinati().indexOf(b)+1;
- h.appendChild(ic('med',b));x.appendChild(el('small',null,'BUONO MASSAGGIO'));x.appendChild(el('strong',null,cat(b)));x.appendChild(el('span',null,'N. '+('0'+n).slice(-2)+' / '+B.length));h.appendChild(x);t.appendChild(h);t.appendChild(el('div','perf'));
+ h.appendChild(ic('med',b));x.appendChild(el('small',null,'BUONO MASSAGGIO'));x.appendChild(el('strong',null,cat(b)));x.appendChild(el('span',null,'N. '+('0'+n).slice(-2)+' / '+B.length));h.appendChild(x);h.appendChild(el('span','pill',b.d.replace(' minuti',' MIN')));t.appendChild(h);t.appendChild(el('div','perf'));
  var d=el('div','tbd');d.appendChild(el('h2',null,b.t));d.appendChild(el('p','meta',b.d+' · '+b.z));d.appendChild(el('p',null,b.x));t.appendChild(d);return t}
 var INC=[[/tisana|camomilla/,'Una tisana calda, per cominciare o per finire con calma.'],[/candel/,'Luce di candela e atmosfera morbida.'],[/crema|vaniglia|lavanda|arancio/,'Una crema profumata che scivola lenta sulla pelle.'],[/vino|calice/,'Un calice di vino a fare compagnia.'],[/acqua calda|impacco|borsa calda/,'La borsa dell’acqua calda, per scaldare e sciogliere la tensione.'],[/melatonina/,'Se ti va, una melatonina per dormire meglio.'],[/musica/,'Musica bassa in sottofondo.'],[/luce soffusa/,'Luce soffusa e telefono spento.']];
 function vista(v){['home','scegli','crea'].forEach(function(k){$('v-'+k).hidden=k!==v});
