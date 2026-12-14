@@ -35,7 +35,7 @@ function risp(v){
  $('ok').disabled=$('no').disabled=true;msg('Controllo…');
  var h=(typeof crypto!=='undefined'&&crypto.subtle)?sha(pin):Promise.reject();
  h.then(function(h){if(h!==PINH){msg('PIN non corretto.','no');$('ok').disabled=$('no').disabled=false;return}
-  return fetch('https://ntfy.sh/'+RESP,{method:'POST',body:v+':'+id}).then(function(r){
+  return fetch('https://ntfy.sh/'+RESP,{method:'POST',headers:{Title:v==='ok'?'Matteo ha approvato':'Risposta di Matteo'},body:v+':'+id+'|'+(v==='ok'?'Matteo ha approvato il tuo coupon: ':'Matteo non ha dato il consenso a: ')+(t||'')}).then(function(r){
    if(!r.ok)throw 0;msg(v==='ok'?'Consenso dato. Eliana lo vedrà tra poco.':'Hai rifiutato. Eliana lo vedrà tra poco.','ok');$('pin').disabled=true})
  }).catch(function(){msg('Non sono riuscita a inviare la risposta. Controlla la connessione e riprova.','no');$('ok').disabled=$('no').disabled=false})}
 $('ok').addEventListener('click',function(){risp('ok')});$('no').addEventListener('click',function(){risp('no')});
