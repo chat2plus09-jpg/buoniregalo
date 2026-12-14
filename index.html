@@ -143,6 +143,11 @@ textarea{width:100%;font:400 16px/1.4 'Nunito Sans',system-ui,sans-serif;padding
 .st{margin:0;padding-left:20px;color:var(--muted)}.st li{padding:3px 0}
 @media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}.cd span{opacity:1!important}}
 @media print{button,.btn{display:none}}
+
+:root[data-theme="sera"]{--bg:#1D1520;--card:#2A1E27;--ink:#FFEBD6;--muted:#D6B8A4;--green:#F4B772;--brass:#FFCF94;--line:#4A3440;--err:#F5A097}
+:root[data-theme="sera"] body::after{content:'';position:fixed;inset:0;pointer-events:none;z-index:200;background:rgba(255,160,70,.07)}
+.bn{background:var(--card);border:1px solid var(--brass);border-radius:14px;padding:12px 14px;margin:0 0 16px}.bn p{margin:0 0 6px}
+#impc strong{display:block;margin-top:14px}#impc .sub{margin:8px 0}
 </style>
 </head>
 <body>
@@ -152,6 +157,7 @@ textarea{width:100%;font:400 16px/1.4 'Nunito Sans',system-ui,sans-serif;padding
 <div class="top"><button class="tg" id="tg" aria-label="Cambia tema"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="9"/><path d="M12 3a9 9 0 0 0 0 18z" fill="currentColor"/></svg></button></div>
 <header class="hero"><div class="fx" aria-hidden="true"><span style="left:8%;animation-delay:0.0s;animation-duration:8s"></span><span style="left:22%;animation-delay:2.5s;animation-duration:9s"></span><span style="left:38%;animation-delay:5.0s;animation-duration:7s"></span><span style="left:55%;animation-delay:1.2s;animation-duration:10s"></span><span style="left:70%;animation-delay:3.8s;animation-duration:8s"></span><span style="left:84%;animation-delay:6.0s;animation-duration:9s"></span><span style="left:93%;animation-delay:0.8s;animation-duration:7s"></span></div><svg class="can" viewBox="0 0 80 96" width="72" height="86" aria-hidden="true"><defs><radialGradient id="gl"><stop offset="0" stop-color="#E0B65C" stop-opacity=".55"/><stop offset="1" stop-color="#E0B65C" stop-opacity="0"/></radialGradient></defs><circle class="glow" cx="40" cy="30" r="30" fill="url(#gl)"/><rect x="28" y="46" width="24" height="42" rx="4" fill="var(--card)" stroke="var(--brass)" stroke-width="2"/><path d="M40 46v-6" stroke="var(--ink)" stroke-width="2" stroke-linecap="round"/><path class="fl" d="M40 14c7 8 8 14 0 24-8-10-7-16 0-24z" fill="var(--brass)"/></svg><h1>Eliana, riscuoti il tuo massaggio</h1><p class="sub">Inserisci il codice che trovi sul tuo buono.</p><div class="prog"><div class="bar"><i id="bar"></i></div><span id="cnt"></span></div></header>
 <div class="tabs" role="tablist"><button class="tab on" data-v="home">Riscuoti</button><button class="tab" data-v="scegli">Scegli</button><button class="tab" data-v="crea">Crea il tuo</button></div>
+<div id="avvisi"></div>
 <section id="v-home">
 <div class="ios" id="ios" hidden>Per averla come app: tocca <b>Condividi</b> e poi <b>Aggiungi alla schermata Home</b>.<br><button class="ghost" id="okios" style="min-height:38px;margin-top:8px">Ho capito</button></div>
 <div class="box">
@@ -163,6 +169,8 @@ textarea{width:100%;font:400 16px/1.4 'Nunito Sans',system-ui,sans-serif;padding
 <ol class="st"><li>Scegli il massaggio che preferisci nella scheda «Scegli il massaggio», oppure inserisci il codice del tuo buono.</li><li>Tocca «Invia la richiesta a Matteo»: gli arriva subito una notifica.</li><li>Mettiti comoda: al resto pensa lui.</li></ol>
 <h3>Già richiesti</h3>
 <div id="usati"></div>
+<h3>Impostazioni</h3>
+<details id="imp"><summary>Aspetto, promemoria e avvisi</summary><div id="impc"></div></details>
 <h3>Area riservata</h3>
 <details><summary>Solo per Matteo</summary><div class="row" style="margin-top:10px"><input id="pin" type="password" inputmode="numeric" maxlength="4" placeholder="PIN" autocomplete="off"><button id="entra">Entra</button></div><div id="area"></div></details>
 </section>
@@ -249,7 +257,7 @@ function pub(o){var r=fetch('https://ntfy.sh/',{method:'POST',headers:{'Content-
  return Promise.race([r,new Promise(function(x){setTimeout(function(){x(false)},8000)})])}
 function avvisa(c){return pub({topic:TOPIC,title:'Coupon da autorizzare',message:'Eliana propone un coupon intimo: '+c.t+' — '+c.x+'\nServe il tuo consenso.',priority:4,tags:['lock'],
  click:BASE+'autorizza.html?i='+c.id+'&t='+encodeURIComponent(c.t)+'&x='+encodeURIComponent(c.x),
- actions:[{action:'http',label:'Approva',url:'https://ntfy.sh/'+RESP,method:'POST',body:'ok:'+c.id,clear:true},{action:'http',label:'Rifiuta',url:'https://ntfy.sh/'+RESP,method:'POST',body:'no:'+c.id,clear:true}]})}
+ actions:[{action:'http',label:'Approva',url:'https://ntfy.sh/'+RESP,method:'POST',headers:{Title:'Matteo ha approvato',Tags:'tada'},body:'ok:'+c.id+'|Matteo ha approvato il tuo coupon: '+c.t,clear:true},{action:'http',label:'Rifiuta',url:'https://ntfy.sh/'+RESP,method:'POST',headers:{Title:'Risposta di Matteo'},body:'no:'+c.id+'|Matteo non ha dato il consenso a: '+c.t+'. Magari ne parlate insieme.',clear:true}]})}
 function miei(){var m=$('miei');m.textContent='';
  if(!MINE.length){m.appendChild(el('p','sub','Non hai ancora creato nessun coupon.'));return}
  MINE.forEach(function(c){var r=el('div','it'),d=el('div');r.appendChild(ic('ic',{t:c.t,z:'A scelta tua',x:c.x}));
@@ -262,7 +270,7 @@ function miei(){var m=$('miei');m.textContent='';
   d.appendChild(a);d.appendChild(er);r.appendChild(d);m.appendChild(r)})}
 function poll(){if(!MINE.some(function(c){return c.stato==='attesa'}))return Promise.resolve(false);
  return fetch('https://ntfy.sh/'+RESP+'/json?poll=1&since=all').then(function(r){return r.text()}).then(function(t){var ch=false;
-  t.split('\n').forEach(function(l){if(!l)return;try{var m=JSON.parse(l);if(m.event!=='message')return;var p=m.message.split(':'),c=MINE.filter(function(q){return q.id===p[1]})[0];if(c&&c.stato==='attesa'){c.stato=p[0]==='ok'?'pronto':'rifiutato';c.ok=p[0]==='ok';ch=true}}catch(e){}});
+  t.split('\n').forEach(function(l){if(!l)return;try{var m=JSON.parse(l);if(m.event!=='message')return;var p=m.message.split('|')[0].split(':'),c=MINE.filter(function(q){return q.id===p[1]})[0];if(c&&c.stato==='attesa'){c.stato=p[0]==='ok'?'pronto':'rifiutato';c.ok=p[0]==='ok';ch=true}}catch(e){}});
   if(ch){saveM();miei()}return ch}).catch(function(){return false})}
 setInterval(function(){if(!$('v-crea').hidden)poll()},10000);
 $('cchk').addEventListener('click',function(){var b=$('cchk'),pend=MINE.some(function(c){return c.stato==='attesa'});b.disabled=true;b.textContent='Controllo…';
@@ -406,6 +414,115 @@ $('entra').addEventListener('click',function(){
  sha($('pin').value.trim()).then(function(h){if(h!==PINH){a.appendChild(el('p','err','PIN non corretto.'));return}area(a)});
 });
 
+</script>
+<script>
+/* ===== Nuove funzioni: aspetto serale, promemoria gentili, avvisi di risposta ===== */
+var LAT=40.3,LON=17.2;
+function sole(d){var R=Math.PI/180,base=Date.UTC(d.getFullYear(),d.getMonth(),d.getDate()),n=Math.round((base-Date.UTC(d.getFullYear(),0,0))/864e5),g=2*Math.PI/365*(n-1),
+ eq=229.18*(.000075+.001868*Math.cos(g)-.032077*Math.sin(g)-.014615*Math.cos(2*g)-.040849*Math.sin(2*g)),
+ de=.006918-.399912*Math.cos(g)+.070257*Math.sin(g)-.006758*Math.cos(2*g)+.000907*Math.sin(2*g)-.002697*Math.cos(3*g)+.00148*Math.sin(3*g),
+ ha=Math.acos(Math.cos(90.833*R)/(Math.cos(LAT*R)*Math.cos(de))-Math.tan(LAT*R)*Math.tan(de))/R;
+ return{alba:new Date(base+(720-4*(LON+ha)-eq)*6e4),tramonto:new Date(base+(720-4*(LON-ha)-eq)*6e4)}}
+function hhmm(d){return d.toLocaleTimeString('it-IT',{hour:'2-digit',minute:'2-digit'})}
+function getImp(){var o={};try{o=JSON.parse(localStorage.getItem('imp')||'{}')}catch(e){}if(!o.aspetto)o.aspetto='auto';if(!o.giorni)o.giorni=21;return o}
+function setImp(o){try{localStorage.setItem('imp',JSON.stringify(o))}catch(e){}}
+function isNotte(){var n=new Date(),s=sole(n);return n>=s.tramonto||n<s.alba}
+function rallenta(){var s=document.documentElement.getAttribute('data-sera')==='1';try{document.getAnimations().forEach(function(a){if(a.playbackRate!==(s?.5:1))a.playbackRate=s?.5:1})}catch(e){}}
+function applyAspetto(){
+ var R=document.documentElement,m=getImp().aspetto,s=m==='sera'||(m==='auto'&&isNotte());
+ if(s)R.setAttribute('data-theme','sera');
+ else{var t='';try{t=localStorage.getItem('tema')||''}catch(e){}if(t)R.setAttribute('data-theme',t);else R.removeAttribute('data-theme')}
+ R.setAttribute('data-sera',s?'1':'0');
+ var mt=document.querySelector('meta[name=theme-color]');if(mt)mt.setAttribute('content',s?'#1D1520':'#4B3F8F');
+ rallenta();
+}
+$('tg').addEventListener('click',function(){var o=getImp();if(o.aspetto!=='giorno'){o.aspetto='giorno';setImp(o)}applyAspetto();impostazioni()});
+setInterval(applyAspetto,60000);setInterval(rallenta,1500);
+document.addEventListener('visibilitychange',function(){if(!document.hidden){applyAspetto();promemoria();controlla()}});
+
+/* avvisi dentro l'app */
+function banner(msg,id,pulsanti){
+ var a=$('avvisi'),old=document.getElementById('bn-'+id);if(old)old.remove();
+ var b=el('div','bn');b.id='bn-'+id;b.setAttribute('role','status');b.appendChild(el('p',null,msg));
+ var r=el('div','chips');r.style.margin='4px 0 0';
+ (pulsanti||[['Ok, grazie',null]]).forEach(function(p){var x=el('button','chip',p[0]);x.addEventListener('click',function(){if(p[1])p[1]();b.remove()});r.appendChild(x)});
+ b.appendChild(r);a.appendChild(b);
+}
+function notifica(titolo,corpo,tag){
+ try{if(!('Notification' in window)||Notification.permission!=='granted')return;
+  if('serviceWorker' in navigator)navigator.serviceWorker.ready.then(function(r){return r.showNotification(titolo,{body:corpo,tag:tag,icon:'icons/icon-192.png',badge:'icons/icon-192.png'})}).catch(function(){try{new Notification(titolo,{body:corpo})}catch(e){}});
+  else new Notification(titolo,{body:corpo});
+ }catch(e){}
+}
+
+/* promemoria gentili (solo se attivati) */
+function restanti(){return B.filter(function(b){return !st[b.code]}).length}
+function baseUso(){var o=getImp();return Math.max(o.ultimo||0,o.avviso||0,o.att||0)}
+function salvaStato(){
+ try{var o=getImp();if(!window.caches)return;
+  caches.open('massaggi-stato').then(function(c){return c.put('stato.json',new Response(JSON.stringify({rem:!!o.rem,giorni:o.giorni,base:baseUso(),restanti:restanti()}),{headers:{'Content-Type':'application/json'}}))}).catch(function(){});
+ }catch(e){}
+}
+function promemoria(){
+ var o=getImp();salvaStato();
+ if(!o.rem||restanti()===0)return;
+ if(Date.now()-baseUso()<o.giorni*864e5)return;
+ var n=restanti();
+ banner('Hai ancora '+n+(n===1?' buono':' buoni')+', quando ti va. Nessuna fretta.','prom',[
+  ['Ok, grazie',function(){var q=getImp();q.avviso=Date.now();setImp(q);salvaStato()}],
+  ['Non ricordarmelo più',function(){var q=getImp();q.rem=false;setImp(q);salvaStato();impostazioni()}]]);
+}
+(function(){var _b=boom;boom=function(){var q=getImp();q.ultimo=Date.now();setImp(q);salvaStato();return _b.apply(this,arguments)}})();
+
+/* risposte di Matteo ai coupon creati da lei */
+var SNAP={};MINE.forEach(function(c){SNAP[c.id]=c.stato});
+function annuncia(){
+ MINE.forEach(function(c){
+  if(SNAP[c.id]==='attesa'&&c.stato!=='attesa'){
+   var ok=c.stato==='pronto';
+   var msg=ok?'Matteo ha approvato «'+c.t+'»: è pronto da usare.':'Matteo non ha dato il consenso a «'+c.t+'». Magari ne parlate insieme.';
+   banner(msg,'ris'+c.id);notifica(ok?'Matteo ha approvato':'Risposta di Matteo',msg,'ris'+c.id);
+  }
+  SNAP[c.id]=c.stato;
+ });
+}
+(function(){var _m=miei;miei=function(){var r=_m.apply(this,arguments);annuncia();return r}})();
+function inAttesa(){return MINE.some(function(c){return c.stato==='attesa'})}
+function controlla(){if(inAttesa())poll()}
+setInterval(function(){if(!document.hidden)controlla()},20000);
+
+/* impostazioni */
+function chipSet(lista,corrente,fn){var r=el('div','chips');lista.forEach(function(a){var b=el('button','chip'+(String(corrente)===String(a[0])?' on':''),a[1]);b.addEventListener('click',function(){fn(a[0])});r.appendChild(b)});return r}
+function permesso(){return new Promise(function(ok){try{if(!('Notification' in window)){ok('assente');return}
+ if(Notification.permission!=='default'){ok(Notification.permission);return}
+ var p=Notification.requestPermission(function(x){ok(x)});if(p&&p.then)p.then(ok)}catch(e){ok('assente')}})}
+function stPerm(){return !('Notification' in window)?'Questo browser non supporta gli avvisi.':Notification.permission==='granted'?'Avvisi attivi su questo telefono ✓':Notification.permission==='denied'?'Avvisi bloccati dal telefono: puoi riattivarli dalle impostazioni del browser.':'Avvisi non ancora attivati.'}
+function impostazioni(){
+ var c=$('impc');if(!c)return;c.textContent='';var o=getImp();
+ c.appendChild(el('strong',null,'Aspetto'));
+ c.appendChild(chipSet([['auto','Automatico'],['giorno','Sempre giorno'],['sera','Sempre sera']],o.aspetto,function(v){var q=getImp();q.aspetto=v;setImp(q);applyAspetto();impostazioni()}));
+ c.appendChild(el('p','sub','Con «Automatico», dopo il tramonto (oggi alle '+hhmm(sole(new Date()).tramonto)+') la luce diventa più calda e le animazioni più lente.'));
+ c.appendChild(el('strong',null,'Promemoria gentili'));
+ c.appendChild(chipSet([['0','Spenti'],['1','Accesi']],o.rem?1:0,function(v){var q=getImp();q.rem=v==='1';if(q.rem)q.att=Date.now();setImp(q);salvaStato();impostazioni()}));
+ c.appendChild(el('p','sub','Se per un po’ non usi i buoni, ti ricordo con calma che ne hai ancora. Di solito sono spenti, senza pressione.'));
+ if(o.rem){
+  c.appendChild(chipSet([['21','Ogni 3 settimane'],['30','Ogni mese'],['60','Ogni 2 mesi']],o.giorni,function(v){var q=getImp();q.giorni=+v;setImp(q);salvaStato();impostazioni()}));
+  var bg=el('button','ghost','Ricordamelo anche ad app chiusa');bg.style.margin='10px 0 4px';var nt=el('p','sub',stPerm());
+  bg.addEventListener('click',function(){permesso().then(function(p){if(p!=='granted'){nt.textContent=stPerm();return}
+   navigator.serviceWorker.ready.then(function(r){return r.periodicSync?r.periodicSync.register('promemoria',{minInterval:864e5}).then(function(){nt.textContent='Fatto: se il telefono lo consente, ricevi il promemoria anche ad app chiusa. Altrimenti lo vedi quando apri l’app.'}):Promise.reject()}).catch(function(){nt.textContent='Il tuo telefono non permette i promemoria ad app chiusa: lo vedrai quando apri l’app.'})})});
+  c.appendChild(bg);c.appendChild(nt);
+ }
+ c.appendChild(el('strong',null,'Risposte di Matteo'));
+ c.appendChild(el('p','sub','Quando Matteo approva o rifiuta un coupon che hai creato, lo vedi qui nell’app e ricevi un avviso.'));
+ var br=el('button','ghost','Attiva gli avvisi sul telefono'),np=el('p','sub',stPerm());br.style.marginBottom='4px';
+ br.addEventListener('click',function(){permesso().then(function(){np.textContent=stPerm()})});
+ c.appendChild(br);c.appendChild(np);
+ var nx=el('div','msg');nx.appendChild(document.createTextNode('Per ricevere le risposte anche ad app chiusa: installa l’app gratuita ntfy, tocca + e iscriviti al canale '));nx.appendChild(el('strong',null,RESP));nx.appendChild(document.createTextNode('.'));
+ var cp=el('button','ghost','Copia il nome del canale');cp.style.marginTop='8px';
+ cp.addEventListener('click',function(){try{navigator.clipboard.writeText(RESP).then(function(){cp.textContent='Copiato ✓'},function(){cp.textContent='Copia non riuscita'})}catch(e){cp.textContent='Copia non riuscita'}});
+ nx.appendChild(el('br'));nx.appendChild(cp);c.appendChild(nx);
+}
+impostazioni();applyAspetto();promemoria();controlla();
 </script>
 </body>
 </html>
