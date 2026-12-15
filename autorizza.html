@@ -1,12 +1,12 @@
 <!DOCTYPE html>
 <html lang="it"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<title>Autorizza coupon</title><meta name="theme-color" content="#4B3F8F">
+<title>Autorizza coupon</title><meta name="theme-color" content="#17573B"><link rel="icon" type="image/svg+xml" href="icons/favicon.svg?v=17">
 <style>
-:root{--bg:#EEEDF6;--card:#FCFBFF;--ink:#231F3D;--muted:#66618A;--green:#4B3F8F;--line:#D6D3EA;--err:#A12E3E}
-@media (prefers-color-scheme:dark){:root{--bg:#15122A;--card:#1E1A3A;--ink:#ECE9FF;--muted:#A9A3D4;--green:#A99CFF;--line:#342E5E;--err:#F08C9B}}
+:root{--bg:#F1F5F1;--card:#FFFFFF;--ink:#1C2A23;--muted:#55675D;--green:#17573B;--line:#CFDCD3;--err:#B3202C;--red:#B3202C}
+@media (prefers-color-scheme:dark){:root{--bg:#0C1D16;--card:#143026;--ink:#F3EFE2;--muted:#A9C2B4;--green:#93D6B1;--line:#2A4C3D;--err:#FF9C9C;--red:#D8434F}}
 *{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 system-ui,-apple-system,'Segoe UI',sans-serif;padding:24px 18px}
 main{max-width:480px;margin:0 auto}h1{font:700 30px/1.1 Georgia,serif;color:var(--green);margin:8px 0 18px}
-.box{background:var(--card);border:1px solid var(--line);border-radius:20px;padding:20px}
+.box{background:var(--card);border:1px solid var(--line);border-top:3px solid var(--red);border-radius:20px;padding:20px}
 h2{margin:0 0 6px;font-size:22px}.sub{color:var(--muted);margin:0 0 10px}p{margin:0 0 10px}
 label{display:block;font-weight:700;margin:18px 0 8px}
 input{width:100%;font:700 22px 'Courier New',monospace;letter-spacing:.3em;padding:12px 14px;border:1.5px solid var(--line);border-radius:12px;background:var(--bg);color:var(--ink)}
@@ -38,6 +38,6 @@ function risp(v){
   return fetch('https://ntfy.sh/'+RESP,{method:'POST',headers:{Title:v==='ok'?'Matteo ha approvato':'Risposta di Matteo'},body:v+':'+id+'|'+(v==='ok'?'Matteo ha approvato il tuo coupon: ':'Matteo non ha dato il consenso a: ')+(t||'')}).then(function(r){
    if(!r.ok)throw 0;msg(v==='ok'?'Consenso dato. Eliana lo vedrà tra poco.':'Hai rifiutato. Eliana lo vedrà tra poco.','ok');$('pin').disabled=true})
  }).catch(function(){msg('Non sono riuscita a inviare la risposta. Controlla la connessione e riprova.','no');$('ok').disabled=$('no').disabled=false})}
-$('ok').addEventListener('click',function(){risp('ok')});$('no').addEventListener('click',function(){risp('no')});
-$('pin').addEventListener('keydown',function(e){if(e.key==='Enter')risp('ok')});
+if(id&&t){$('ok').addEventListener('click',function(){risp('ok')});$('no').addEventListener('click',function(){risp('no')});
+$('pin').addEventListener('keydown',function(e){if(e.key==='Enter')risp('ok')})}
 </script></main></body></html>
