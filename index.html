@@ -5,20 +5,17 @@
 <title>Riscuoti il tuo massaggio</title>
 <meta name="claude:search" content="Pagina per riscuotere buoni massaggio inserendo il codice stampato sul coupon. Mostra il tipo di massaggio e la durata, poi prepara un messaggio WhatsApp con la richiesta. Stile sobrio da centro benessere, in verde e oro.">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<link rel="manifest" href="manifest.webmanifest?v=17">
-<meta name="theme-color" content="#17573B">
-<link rel="icon" href="favicon.ico?v=17" sizes="48x48">
-<link rel="icon" type="image/svg+xml" href="icons/favicon.svg?v=17">
-<link rel="apple-touch-icon" href="icons/apple-touch-icon.png?v=17">
-<meta name="apple-mobile-web-app-title" content="Massaggi">
+<link rel="manifest" href="manifest.webmanifest">
+<meta name="theme-color" content="#1F5B3F">
+<link rel="apple-touch-icon" href="icons/apple-touch-icon.png">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@600;700&family=Nunito+Sans:wght@400;700&display=swap">
 <style>
-:root{--bg:#F1F5F1;--card:#FFFFFF;--ink:#1C2A23;--muted:#55675D;--green:#17573B;--brass:#96660F;--line:#CFDCD3;--err:#B3202C;--red:#B3202C;--snow:#9DBFB0;
+:root{--bg:#F4EFE6;--card:#FFFDF9;--ink:#2A1A1A;--muted:#7A5A56;--green:#A5232B;--brass:#B8892B;--line:#E3D5C3;--err:#A12E3E;
 box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
-@media (prefers-color-scheme: dark){:root:not([data-theme="light"]){--bg:#0C1D16;--card:#143026;--ink:#F3EFE2;--muted:#A9C2B4;--green:#93D6B1;--brass:#EBC06A;--line:#2A4C3D;--err:#FF9C9C;--red:#D8434F;--snow:#FFFFFF}}
-:root[data-theme="dark"]{--bg:#0C1D16;--card:#143026;--ink:#F3EFE2;--muted:#A9C2B4;--green:#93D6B1;--brass:#EBC06A;--line:#2A4C3D;--err:#FF9C9C;--red:#D8434F;--snow:#FFFFFF}
+@media (prefers-color-scheme: dark){:root:not([data-theme="light"]){--bg:#0F1B15;--card:#172A21;--ink:#F4EEE2;--muted:#A9BDB1;--green:#E8797B;--brass:#E7BE63;--line:#2B4438;--err:#F08C9B}}
+:root[data-theme="dark"]{--bg:#0F1B15;--card:#172A21;--ink:#F4EEE2;--muted:#A9BDB1;--green:#E8797B;--brass:#E7BE63;--line:#2B4438;--err:#F08C9B}
 html{scroll-padding-top:env(safe-area-inset-top,0px)}*{box-sizing:border-box}
-body{margin:0;background:var(--bg);background:radial-gradient(900px 420px at 50% -90px,color-mix(in srgb,var(--glow,#F0C04A) 20%,transparent),transparent),var(--bg);color:var(--ink);font:400 16px/1.55 'Nunito Sans',system-ui,sans-serif;min-height:100vh}
+body{margin:0;background:var(--bg);background:radial-gradient(900px 420px at 50% -90px,color-mix(in srgb,var(--brass) 26%,transparent),transparent),var(--bg);color:var(--ink);font:400 16px/1.55 'Nunito Sans',system-ui,sans-serif;min-height:100vh}
 [hidden]{display:none!important}
 main{max-width:560px;margin:0 auto;padding:18px 18px 48px}
 .top{display:flex;justify-content:flex-end}
@@ -63,8 +60,8 @@ details summary{cursor:pointer;font-weight:700;color:var(--green);min-height:32p
 #cf{position:fixed;inset:0;width:100%;height:100%;pointer-events:none;z-index:50}
 .hero{position:relative}.hero>*:not(.fx){position:relative}
 .fx{position:absolute;inset:0;pointer-events:none;overflow:hidden}
-.fx span{position:absolute;bottom:0;width:70px;height:70px;border-radius:50%;background:radial-gradient(circle,var(--brass),transparent 70%);filter:blur(6px);opacity:0;animation:ri 10s ease-in infinite}
-@keyframes ri{12%{opacity:.2}100%{transform:translate(16px,-240px) rotate(20deg);opacity:0}}
+.fx span{position:absolute;top:-12px;width:6px;height:6px;border-radius:50%;background:var(--brass);box-shadow:0 0 7px var(--brass);opacity:0;animation:sn 9s linear infinite}.fx span:nth-child(odd){width:4px;height:4px}
+@keyframes sn{10%{opacity:.85}100%{transform:translate(26px,250px);opacity:0}}
 .bar i{background:linear-gradient(90deg,var(--brass),#F1D08A,var(--brass));background-size:200% 100%;animation:sh 3.5s linear infinite}
 @keyframes sh{to{background-position:-200% 0}}
 .tabs{display:flex;gap:4px;background:var(--card);border:1px solid var(--line);border-radius:99px;padding:4px;margin:0 0 20px}
@@ -81,7 +78,7 @@ details summary{cursor:pointer;font-weight:700;color:var(--green);min-height:32p
 @keyframes pop{from{opacity:0;transform:translateY(10px) scale(.5)}to{opacity:1;transform:none}}
 .inc{list-style:none;padding:0;margin:6px 0 14px}.inc li{padding:5px 0 5px 22px;position:relative;font-size:15px;color:var(--muted)}.inc li:before{content:'';position:absolute;left:2px;top:15px;width:11px;height:2px;border-radius:2px;background:var(--brass)}
 .can{display:block;margin:0 auto}
-.intro{position:fixed;inset:0;z-index:100;background:radial-gradient(circle at 50% 42%,#1D5A40,#0A1F16 72%);overflow:hidden;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:6px;transition:opacity .8s}
+.intro{position:fixed;inset:0;z-index:100;background:#0C1A13;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:6px;transition:opacity .8s}
 .intro.out{opacity:0;pointer-events:none}
 .lion{width:min(72vw,300px);height:auto}
 .lh{transform-origin:100px 110px;animation:shk 1.5s .8s ease-in-out}
@@ -93,7 +90,7 @@ details summary{cursor:pointer;font-weight:700;color:var(--green);min-height:32p
 .wv2{transform-box:fill-box;transform-origin:center;opacity:0;animation:w2 1.4s 1s ease-out}
 @keyframes w2{0%{transform:scale(.8);opacity:.8}100%{transform:scale(2.3);opacity:0}}
 .intro p{margin:0;color:#E4B965;font:700 22px 'Cormorant Garamond',Georgia,serif;letter-spacing:.14em;text-transform:uppercase;opacity:0;animation:pi .9s forwards}
-.intro .p1{animation-delay:.3s;font-size:15px;color:#CFE6D8}.intro .p2{animation-delay:2.4s}
+.intro .p1{animation-delay:.3s;font-size:15px;color:#BFE3CC}.intro .p2{animation-delay:2.4s}
 @keyframes pi{to{opacity:1}}
 
 .fl{transform-box:fill-box;transform-origin:50% 100%;animation:fk 1.8s ease-in-out infinite}
@@ -112,13 +109,13 @@ textarea{width:100%;font:400 16px/1.4 'Nunito Sans',system-ui,sans-serif;padding
 .ck input{flex:none;width:22px;min-width:22px;height:22px;padding:0;accent-color:var(--green)}
 .badge{display:inline-block;border-radius:99px;padding:2px 10px;font-size:13px;font-weight:700;border:1px solid var(--line);color:var(--muted)}
 .badge.ok2{color:var(--green);border-color:var(--green)}.badge.no{color:var(--err);border-color:var(--err)}
-.tkt{border:1px solid var(--line);border-radius:20px;background:var(--card);overflow:hidden;margin-top:16px;animation:tk .6s cubic-bezier(.2,1.3,.4,1) both;box-shadow:0 18px 40px -28px #5A0F19}
-.th{display:flex;gap:14px;align-items:center;padding:16px 18px;background:repeating-radial-gradient(circle at 50px 50%,rgba(255,255,255,.07) 0 1px,transparent 1px 13px),linear-gradient(135deg,#B3202C,#7A1220);color:#FCFBFF}
-.med{flex:none;width:66px;height:66px;border-radius:50%;background:#FCFBFF;color:#17573B;display:grid;place-items:center;--brass:#B3202C;box-shadow:0 0 0 3px rgba(228,185,101,.75),0 0 0 7px rgba(228,185,101,.22)}
+.tkt{border:1px solid var(--line);border-radius:20px;background:var(--card);overflow:hidden;margin-top:16px;animation:tk .6s cubic-bezier(.2,1.3,.4,1) both;box-shadow:0 18px 40px -28px #123A2A}
+.th{display:flex;gap:14px;align-items:center;padding:16px 18px;background:repeating-radial-gradient(circle at 50px 50%,rgba(255,255,255,.07) 0 1px,transparent 1px 13px),linear-gradient(135deg,#2A7A52,#123A2A);color:#FCFBFF}
+.med{flex:none;width:66px;height:66px;border-radius:50%;background:#FCFBFF;color:#1F5B3F;display:grid;place-items:center;--brass:#B98A2E;box-shadow:0 0 0 3px rgba(228,185,101,.75),0 0 0 7px rgba(228,185,101,.22)}
 .med svg{width:42px;height:42px}
-.tx small{display:block;color:#FFD98A;font:800 11px 'Nunito Sans',sans-serif;letter-spacing:.14em}
+.tx small{display:block;color:#E4B965;font:800 11px 'Nunito Sans',sans-serif;letter-spacing:.14em}
 .tx strong{display:block;font:700 21px/1.15 'Cormorant Garamond',Georgia,serif;margin:2px 0}
-.tx span{font-size:13px;color:#FFDCDC}
+.tx span{font-size:13px;color:#BFE3CC}
 .perf{position:relative;height:0;border-top:2px dashed var(--line)}
 .perf:before,.perf:after{content:'';position:absolute;top:-11px;width:20px;height:20px;border-radius:50%;background:var(--bg);border:1px solid var(--line)}
 .perf:before{left:-11px}.perf:after{right:-11px}
@@ -127,7 +124,7 @@ textarea{width:100%;font:400 16px/1.4 'Nunito Sans',system-ui,sans-serif;padding
 .tbd{position:relative;padding:16px 20px 20px;background:radial-gradient(circle at 100% 100%,color-mix(in srgb,var(--brass) 16%,transparent),transparent 58%)}
 .tbd h2{margin:0 0 2px;font-size:30px;line-height:1.05}
 .tbd h2:after{content:'';display:block;height:1.5px;width:64%;margin:9px 0 8px;background:linear-gradient(90deg,var(--brass),transparent)}
-.pill{margin-left:auto;align-self:flex-start;border:1px solid #FFD98A;color:#FFD98A;border-radius:99px;padding:3px 10px;font:800 11px 'Nunito Sans',sans-serif;letter-spacing:.08em;white-space:nowrap}
+.pill{margin-left:auto;align-self:flex-start;border:1px solid #E4B965;color:#E4B965;border-radius:99px;padding:3px 10px;font:800 11px 'Nunito Sans',sans-serif;letter-spacing:.08em;white-space:nowrap}
 .cd{border:1.5px dashed color-mix(in srgb,var(--green) 55%,transparent);border-radius:12px;padding:8px 6px;background:var(--bg)}
 .tkt textarea{width:100%;margin:6px 0 12px;font:400 16px/1.4 'Nunito Sans',system-ui,sans-serif;padding:12px 14px;border:1.5px solid var(--line);border-radius:12px;background:var(--bg);color:var(--ink);resize:vertical}
 .gh{font:800 12px 'Nunito Sans',sans-serif;letter-spacing:.14em;text-transform:uppercase;color:var(--muted);margin:24px 0 2px}
@@ -144,52 +141,26 @@ textarea{width:100%;font:400 16px/1.4 'Nunito Sans',system-ui,sans-serif;padding
 .lid{animation:lid 2.4s ease-in-out infinite}@keyframes lid{0%,60%,100%{transform:translateY(0)}75%{transform:translateY(-4px)}}
 .tp{transform-box:fill-box;transform-origin:center;animation:tp 2s ease-in-out infinite}@keyframes tp{50%{transform:scale(1.35)}}
 .st{margin:0;padding-left:20px;color:var(--muted)}.st li{padding:3px 0}
+.rem{border:1px dashed var(--brass);border-radius:14px;padding:12px 14px;margin-bottom:18px;font-size:15px}.rem p{margin:0 0 8px}
+.toast{position:fixed;left:50%;top:14px;transform:translateX(-50%);z-index:70;max-width:min(92vw,460px);background:var(--card);color:var(--ink);border:1px solid var(--brass);border-radius:16px;padding:12px 16px;box-shadow:0 14px 34px -14px #000;animation:tk .5s cubic-bezier(.2,1.3,.4,1) both;font-weight:700;cursor:pointer}
+.tab.dot:after{content:'';display:inline-block;width:8px;height:8px;border-radius:50%;background:var(--brass);margin-left:6px;vertical-align:middle}
+:root[data-sera]{--bg:#1E1521;--card:#2A1D2D;--ink:#FFF0E2;--muted:#D6B9B2;--green:#F2BD8E;--brass:#F5C56C;--line:#46313F;--err:#F29A9A}
+:root[data-sera] .th{background:repeating-radial-gradient(circle at 50px 50%,rgba(255,255,255,.06) 0 1px,transparent 1px 13px),linear-gradient(135deg,#8E2A36,#4A1620)}
+:root[data-sera] .glow{opacity:1}
+.vis{color:var(--muted);font-size:14px;margin:0 0 8px}
 @media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}.cd span{opacity:1!important}}
 @media print{button,.btn{display:none}}
-
-:root[data-theme="sera"]{--bg:#21110F;--card:#321B17;--ink:#FFEBD6;--muted:#DDBBA6;--green:#F4B772;--brass:#FFCF94;--line:#573630;--err:#FFA79C;--red:#C9433F;--snow:#FFE9D2}
-:root[data-theme="sera"] body::after{content:'';position:fixed;inset:0;pointer-events:none;z-index:200;background:rgba(255,160,70,.07)}
-.bn{background:var(--card);border:1px solid var(--brass);border-radius:14px;padding:12px 14px;margin:0 0 16px}.bn p{margin:0 0 6px}
-#impc strong{display:block;margin-top:14px}#impc .sub{margin:8px 0}
-/* ===== Tema di Natale ===== */
-.luci{position:absolute;top:env(safe-area-inset-top,0px);left:0;right:0;height:40px;pointer-events:none;overflow:hidden}
-.luci svg{position:absolute;top:0;left:50%;margin-left:-720px;width:1440px;height:40px}
-.luci .f{fill:none;stroke:var(--green);stroke-width:2;opacity:.7}
-.luci ellipse{animation:luce 2.4s ease-in-out infinite}
-.luci ellipse:nth-of-type(2n){animation-delay:.8s}.luci ellipse:nth-of-type(3n){animation-delay:1.6s}
-@keyframes luce{50%{opacity:.4}}
-.top{position:relative;padding-top:26px}.tg{background:var(--card)}
-.fx span{bottom:auto;top:-14px;width:9px;height:9px;background:var(--snow);filter:none;animation:neve 10s linear infinite}
-.fx span:nth-child(2n){width:6px;height:6px}.fx span:nth-child(3n){width:12px;height:12px}
-@keyframes neve{8%{opacity:.85}80%{opacity:.6}100%{transform:translate(22px,360px);opacity:0}}
-.bar{height:10px}
-.bar i{background:repeating-linear-gradient(-45deg,var(--red) 0 8px,#fff 8px 16px);background-size:22.63px 100%;animation:zucchero 1.6s linear infinite}
-@keyframes zucchero{to{background-position:22.63px 0}}
-.box{border-top:3px solid var(--red)}
-.perf{border-top-color:var(--brass)}
-.intro:before,.intro:after{content:'';position:absolute;inset:-200px 0 0;pointer-events:none;background-image:radial-gradient(circle,#fff 0 2.2px,transparent 2.8px),radial-gradient(circle,#fff 0 1.5px,transparent 2px),radial-gradient(circle,#fff 0 3px,transparent 3.6px);background-size:200px 200px;background-position:20px 30px,120px 90px,70px 160px;opacity:.55;animation:nevica 7s linear infinite}
-.intro:after{background-size:100px 100px;opacity:.22;animation-duration:9s}
-@keyframes nevica{to{transform:translateY(200px)}}
-.intro>*{position:relative;z-index:1}
-button:disabled{opacity:.6;cursor:default}
-#ct{width:100%}
-.hero .fl{fill:#E9A92F}
-.bar{border:1px solid var(--line)}
-#rispo{margin-top:14px}#rispo:empty{display:none}#rispo h4{margin:0 0 4px;font:700 22px 'Cormorant Garamond',Georgia,serif;color:var(--green)}
-#rispo .it:first-of-type{border-top:0}
-@media (prefers-reduced-motion:reduce){.intro p{opacity:1}.fx span{display:none}}
 </style>
 </head>
 <body>
-<div id="intro" class="intro"><svg class="lion" viewBox="-8 -8 216 216" aria-hidden="true"><circle cx="100" cy="100" r="96" fill="none" stroke="#E4B965" stroke-width="4"/><circle cx="100" cy="100" r="90" fill="none" stroke="#E4B965" stroke-width="1.2" opacity=".6"/><circle class="wv2" cx="100" cy="112" r="40" fill="none" stroke="#E4B965" stroke-width="2"/><circle class="wv2" style="animation-delay:1.15s" cx="100" cy="112" r="40" fill="none" stroke="#E4B965" stroke-width="2"/><circle class="wv2" style="animation-delay:1.4s" cx="100" cy="112" r="40" fill="none" stroke="#E4B965" stroke-width="2"/><g class="lh"><ellipse cx="100" cy="34" rx="17" ry="33" fill="#8F6A1F" transform="rotate(0.0 100 104)"/><ellipse cx="100" cy="34" rx="17" ry="33" fill="#8F6A1F" transform="rotate(25.7 100 104)"/><ellipse cx="100" cy="34" rx="17" ry="33" fill="#8F6A1F" transform="rotate(51.4 100 104)"/><ellipse cx="100" cy="34" rx="17" ry="33" fill="#8F6A1F" transform="rotate(77.1 100 104)"/><ellipse cx="100" cy="34" rx="17" ry="33" fill="#8F6A1F" transform="rotate(102.9 100 104)"/><ellipse cx="100" cy="34" rx="17" ry="33" fill="#8F6A1F" transform="rotate(128.6 100 104)"/><ellipse cx="100" cy="34" rx="17" ry="33" fill="#8F6A1F" transform="rotate(154.3 100 104)"/><ellipse cx="100" cy="34" rx="17" ry="33" fill="#8F6A1F" transform="rotate(180.0 100 104)"/><ellipse cx="100" cy="34" rx="17" ry="33" fill="#8F6A1F" transform="rotate(205.7 100 104)"/><ellipse cx="100" cy="34" rx="17" ry="33" fill="#8F6A1F" transform="rotate(231.4 100 104)"/><ellipse cx="100" cy="34" rx="17" ry="33" fill="#8F6A1F" transform="rotate(257.1 100 104)"/><ellipse cx="100" cy="34" rx="17" ry="33" fill="#8F6A1F" transform="rotate(282.9 100 104)"/><ellipse cx="100" cy="34" rx="17" ry="33" fill="#8F6A1F" transform="rotate(308.6 100 104)"/><ellipse cx="100" cy="34" rx="17" ry="33" fill="#8F6A1F" transform="rotate(334.3 100 104)"/><ellipse cx="100" cy="46" rx="15" ry="27" fill="#B98A2E" transform="rotate(12.9 100 104)"/><ellipse cx="100" cy="46" rx="15" ry="27" fill="#B98A2E" transform="rotate(38.6 100 104)"/><ellipse cx="100" cy="46" rx="15" ry="27" fill="#B98A2E" transform="rotate(64.3 100 104)"/><ellipse cx="100" cy="46" rx="15" ry="27" fill="#B98A2E" transform="rotate(90.0 100 104)"/><ellipse cx="100" cy="46" rx="15" ry="27" fill="#B98A2E" transform="rotate(115.7 100 104)"/><ellipse cx="100" cy="46" rx="15" ry="27" fill="#B98A2E" transform="rotate(141.4 100 104)"/><ellipse cx="100" cy="46" rx="15" ry="27" fill="#B98A2E" transform="rotate(167.1 100 104)"/><ellipse cx="100" cy="46" rx="15" ry="27" fill="#B98A2E" transform="rotate(192.9 100 104)"/><ellipse cx="100" cy="46" rx="15" ry="27" fill="#B98A2E" transform="rotate(218.6 100 104)"/><ellipse cx="100" cy="46" rx="15" ry="27" fill="#B98A2E" transform="rotate(244.3 100 104)"/><ellipse cx="100" cy="46" rx="15" ry="27" fill="#B98A2E" transform="rotate(270.0 100 104)"/><ellipse cx="100" cy="46" rx="15" ry="27" fill="#B98A2E" transform="rotate(295.7 100 104)"/><ellipse cx="100" cy="46" rx="15" ry="27" fill="#B98A2E" transform="rotate(321.4 100 104)"/><ellipse cx="100" cy="46" rx="15" ry="27" fill="#B98A2E" transform="rotate(347.1 100 104)"/><circle cx="64" cy="68" r="14" fill="#C98F2E"/><circle cx="64" cy="68" r="7" fill="#7A4A2A"/><circle cx="136" cy="68" r="14" fill="#C98F2E"/><circle cx="136" cy="68" r="7" fill="#7A4A2A"/><ellipse cx="100" cy="108" rx="44" ry="48" fill="#D9A441"/><ellipse cx="100" cy="126" rx="27" ry="20" fill="#F2D58E"/><ellipse cx="82" cy="95" rx="7.5" ry="4.5" fill="#fff"/><circle cx="83" cy="95" r="3" fill="#2A1A10"/><ellipse cx="118" cy="95" rx="7.5" ry="4.5" fill="#fff"/><circle cx="117" cy="95" r="3" fill="#2A1A10"/><path d="M70 84 92 93M130 84 108 93" stroke="#5A3A12" stroke-width="4" stroke-linecap="round"/><g class="mi"><path d="M80 130Q100 123 120 130Q118 156 100 160Q82 156 80 130Z" fill="#6B1620"/><ellipse cx="100" cy="151" rx="10" ry="5" fill="#D4566B"/><path d="M86 130l3 11 3-11zM108 130l3 11 3-11z" fill="#fff"/></g><path d="M92 112h16l-8 10z" fill="#4A2020"/><path d="M100 122v7M80 130Q100 123 120 130" stroke="#5A3A12" stroke-width="2.4" fill="none" stroke-linecap="round"/><g class="jw"><path d="M78 142Q100 176 122 142Q100 152 78 142Z" fill="#D9A441"/><path d="M90 146l2.5-6 2.5 6zM105 146l2.5-6 2.5 6z" fill="#fff"/></g><g class="cap"><path d="M52 52C56 18 84-4 116 0c26 3 42 20 46 40-14-8-22-6-26-2 6 6 10 10 12 16z" fill="#C62533"/><path d="M136 38c4-4 12-6 26 2-4-16-14-28-28-35 4 12 6 22 2 33z" fill="#8E1522"/><circle cx="163" cy="45" r="10" fill="#fff"/><rect x="44" y="45" width="112" height="18" rx="9" fill="#fff"/><path d="M54 59h92" stroke="#DCE6E0" stroke-width="2.4" stroke-linecap="round"/></g></g></svg><p class="p1">Matteo presenta</p><p class="p2">I buoni di Eliana</p></div>
+<div id="intro" class="intro"><svg class="lion" viewBox="-8 -22 216 230" aria-hidden="true"><circle cx="100" cy="100" r="96" fill="none" stroke="#E4B965" stroke-width="4"/><circle cx="100" cy="100" r="90" fill="none" stroke="#E4B965" stroke-width="1.2" opacity=".6"/><circle class="wv2" cx="100" cy="112" r="40" fill="none" stroke="#E4B965" stroke-width="2"/><circle class="wv2" style="animation-delay:1.15s" cx="100" cy="112" r="40" fill="none" stroke="#E4B965" stroke-width="2"/><circle class="wv2" style="animation-delay:1.4s" cx="100" cy="112" r="40" fill="none" stroke="#E4B965" stroke-width="2"/><g class="lh"><ellipse cx="100" cy="34" rx="17" ry="33" fill="#8F6A1F" transform="rotate(0.0 100 104)"/><ellipse cx="100" cy="34" rx="17" ry="33" fill="#8F6A1F" transform="rotate(25.7 100 104)"/><ellipse cx="100" cy="34" rx="17" ry="33" fill="#8F6A1F" transform="rotate(51.4 100 104)"/><ellipse cx="100" cy="34" rx="17" ry="33" fill="#8F6A1F" transform="rotate(77.1 100 104)"/><ellipse cx="100" cy="34" rx="17" ry="33" fill="#8F6A1F" transform="rotate(102.9 100 104)"/><ellipse cx="100" cy="34" rx="17" ry="33" fill="#8F6A1F" transform="rotate(128.6 100 104)"/><ellipse cx="100" cy="34" rx="17" ry="33" fill="#8F6A1F" transform="rotate(154.3 100 104)"/><ellipse cx="100" cy="34" rx="17" ry="33" fill="#8F6A1F" transform="rotate(180.0 100 104)"/><ellipse cx="100" cy="34" rx="17" ry="33" fill="#8F6A1F" transform="rotate(205.7 100 104)"/><ellipse cx="100" cy="34" rx="17" ry="33" fill="#8F6A1F" transform="rotate(231.4 100 104)"/><ellipse cx="100" cy="34" rx="17" ry="33" fill="#8F6A1F" transform="rotate(257.1 100 104)"/><ellipse cx="100" cy="34" rx="17" ry="33" fill="#8F6A1F" transform="rotate(282.9 100 104)"/><ellipse cx="100" cy="34" rx="17" ry="33" fill="#8F6A1F" transform="rotate(308.6 100 104)"/><ellipse cx="100" cy="34" rx="17" ry="33" fill="#8F6A1F" transform="rotate(334.3 100 104)"/><ellipse cx="100" cy="46" rx="15" ry="27" fill="#B98A2E" transform="rotate(12.9 100 104)"/><ellipse cx="100" cy="46" rx="15" ry="27" fill="#B98A2E" transform="rotate(38.6 100 104)"/><ellipse cx="100" cy="46" rx="15" ry="27" fill="#B98A2E" transform="rotate(64.3 100 104)"/><ellipse cx="100" cy="46" rx="15" ry="27" fill="#B98A2E" transform="rotate(90.0 100 104)"/><ellipse cx="100" cy="46" rx="15" ry="27" fill="#B98A2E" transform="rotate(115.7 100 104)"/><ellipse cx="100" cy="46" rx="15" ry="27" fill="#B98A2E" transform="rotate(141.4 100 104)"/><ellipse cx="100" cy="46" rx="15" ry="27" fill="#B98A2E" transform="rotate(167.1 100 104)"/><ellipse cx="100" cy="46" rx="15" ry="27" fill="#B98A2E" transform="rotate(192.9 100 104)"/><ellipse cx="100" cy="46" rx="15" ry="27" fill="#B98A2E" transform="rotate(218.6 100 104)"/><ellipse cx="100" cy="46" rx="15" ry="27" fill="#B98A2E" transform="rotate(244.3 100 104)"/><ellipse cx="100" cy="46" rx="15" ry="27" fill="#B98A2E" transform="rotate(270.0 100 104)"/><ellipse cx="100" cy="46" rx="15" ry="27" fill="#B98A2E" transform="rotate(295.7 100 104)"/><ellipse cx="100" cy="46" rx="15" ry="27" fill="#B98A2E" transform="rotate(321.4 100 104)"/><ellipse cx="100" cy="46" rx="15" ry="27" fill="#B98A2E" transform="rotate(347.1 100 104)"/><circle cx="64" cy="68" r="14" fill="#C98F2E"/><circle cx="64" cy="68" r="7" fill="#7A4A2A"/><circle cx="136" cy="68" r="14" fill="#C98F2E"/><circle cx="136" cy="68" r="7" fill="#7A4A2A"/><ellipse cx="100" cy="108" rx="44" ry="48" fill="#D9A441"/><ellipse cx="100" cy="126" rx="27" ry="20" fill="#F2D58E"/><ellipse cx="82" cy="95" rx="7.5" ry="4.5" fill="#fff"/><circle cx="83" cy="95" r="3" fill="#2A1A10"/><ellipse cx="118" cy="95" rx="7.5" ry="4.5" fill="#fff"/><circle cx="117" cy="95" r="3" fill="#2A1A10"/><path d="M70 84 92 93M130 84 108 93" stroke="#5A3A12" stroke-width="4" stroke-linecap="round"/><g class="mi"><path d="M80 130Q100 123 120 130Q118 156 100 160Q82 156 80 130Z" fill="#6B1620"/><ellipse cx="100" cy="151" rx="10" ry="5" fill="#D4566B"/><path d="M86 130l3 11 3-11zM108 130l3 11 3-11z" fill="#fff"/></g><path d="M92 112h16l-8 10z" fill="#4A2020"/><path d="M100 122v7M80 130Q100 123 120 130" stroke="#5A3A12" stroke-width="2.4" fill="none" stroke-linecap="round"/><g class="jw"><path d="M78 142Q100 176 122 142Q100 152 78 142Z" fill="#D9A441"/><path d="M90 146l2.5-6 2.5 6zM105 146l2.5-6 2.5 6z" fill="#fff"/></g><path d="M66 34Q84 -22 134 -4Q142 16 140 34Z" fill="#C2272D"/><path d="M88 14Q110 -8 130 -2" stroke="#E0555A" stroke-width="3" fill="none" stroke-linecap="round"/><rect x="60" y="29" width="84" height="15" rx="7.5" fill="#FFF8F0"/><circle cx="136" cy="-6" r="9" fill="#FFF8F0"/></g></svg><p class="p1">Matteo presenta</p><p class="p2">Un regalo di Natale</p></div>
 <canvas id="cf"></canvas>
-<div class="luci" aria-hidden="true"><svg viewBox="0 0 1440 40"><path class="f" d="M0 4q60.0 34 120 0q60.0 34 120 0q60.0 34 120 0q60.0 34 120 0q60.0 34 120 0q60.0 34 120 0q60.0 34 120 0q60.0 34 120 0q60.0 34 120 0q60.0 34 120 0q60.0 34 120 0q60.0 34 120 0"/><ellipse cx="24" cy="21.9" rx="4" ry="6" fill="#D8434F"/><ellipse cx="60" cy="28.0" rx="4" ry="6" fill="#EBC06A"/><ellipse cx="96" cy="21.9" rx="4" ry="6" fill="#3C9A6B"/><ellipse cx="144" cy="21.9" rx="4" ry="6" fill="#F4F7F4" stroke="var(--line)"/><ellipse cx="180" cy="28.0" rx="4" ry="6" fill="#D8434F"/><ellipse cx="216" cy="21.9" rx="4" ry="6" fill="#EBC06A"/><ellipse cx="264" cy="21.9" rx="4" ry="6" fill="#3C9A6B"/><ellipse cx="300" cy="28.0" rx="4" ry="6" fill="#F4F7F4" stroke="var(--line)"/><ellipse cx="336" cy="21.9" rx="4" ry="6" fill="#D8434F"/><ellipse cx="384" cy="21.9" rx="4" ry="6" fill="#EBC06A"/><ellipse cx="420" cy="28.0" rx="4" ry="6" fill="#3C9A6B"/><ellipse cx="456" cy="21.9" rx="4" ry="6" fill="#F4F7F4" stroke="var(--line)"/><ellipse cx="504" cy="21.9" rx="4" ry="6" fill="#D8434F"/><ellipse cx="540" cy="28.0" rx="4" ry="6" fill="#EBC06A"/><ellipse cx="576" cy="21.9" rx="4" ry="6" fill="#3C9A6B"/><ellipse cx="624" cy="21.9" rx="4" ry="6" fill="#F4F7F4" stroke="var(--line)"/><ellipse cx="660" cy="28.0" rx="4" ry="6" fill="#D8434F"/><ellipse cx="696" cy="21.9" rx="4" ry="6" fill="#EBC06A"/><ellipse cx="744" cy="21.9" rx="4" ry="6" fill="#3C9A6B"/><ellipse cx="780" cy="28.0" rx="4" ry="6" fill="#F4F7F4" stroke="var(--line)"/><ellipse cx="816" cy="21.9" rx="4" ry="6" fill="#D8434F"/><ellipse cx="864" cy="21.9" rx="4" ry="6" fill="#EBC06A"/><ellipse cx="900" cy="28.0" rx="4" ry="6" fill="#3C9A6B"/><ellipse cx="936" cy="21.9" rx="4" ry="6" fill="#F4F7F4" stroke="var(--line)"/><ellipse cx="984" cy="21.9" rx="4" ry="6" fill="#D8434F"/><ellipse cx="1020" cy="28.0" rx="4" ry="6" fill="#EBC06A"/><ellipse cx="1056" cy="21.9" rx="4" ry="6" fill="#3C9A6B"/><ellipse cx="1104" cy="21.9" rx="4" ry="6" fill="#F4F7F4" stroke="var(--line)"/><ellipse cx="1140" cy="28.0" rx="4" ry="6" fill="#D8434F"/><ellipse cx="1176" cy="21.9" rx="4" ry="6" fill="#EBC06A"/><ellipse cx="1224" cy="21.9" rx="4" ry="6" fill="#3C9A6B"/><ellipse cx="1260" cy="28.0" rx="4" ry="6" fill="#F4F7F4" stroke="var(--line)"/><ellipse cx="1296" cy="21.9" rx="4" ry="6" fill="#D8434F"/><ellipse cx="1344" cy="21.9" rx="4" ry="6" fill="#EBC06A"/><ellipse cx="1380" cy="28.0" rx="4" ry="6" fill="#3C9A6B"/><ellipse cx="1416" cy="21.9" rx="4" ry="6" fill="#F4F7F4" stroke="var(--line)"/></svg></div>
 <main>
 <div class="top"><button class="tg" id="tg" aria-label="Cambia tema"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="9"/><path d="M12 3a9 9 0 0 0 0 18z" fill="currentColor"/></svg></button></div>
-<header class="hero"><div class="fx" aria-hidden="true"><span style="left:8%;animation-delay:0.0s;animation-duration:8s"></span><span style="left:22%;animation-delay:2.5s;animation-duration:9s"></span><span style="left:38%;animation-delay:5.0s;animation-duration:7s"></span><span style="left:55%;animation-delay:1.2s;animation-duration:10s"></span><span style="left:70%;animation-delay:3.8s;animation-duration:8s"></span><span style="left:84%;animation-delay:6.0s;animation-duration:9s"></span><span style="left:93%;animation-delay:0.8s;animation-duration:7s"></span></div><svg class="can" viewBox="0 0 80 96" width="72" height="86" aria-hidden="true"><defs><radialGradient id="gl"><stop offset="0" stop-color="#E0B65C" stop-opacity=".55"/><stop offset="1" stop-color="#E0B65C" stop-opacity="0"/></radialGradient></defs><circle class="glow" cx="40" cy="30" r="30" fill="url(#gl)"/><rect x="28" y="46" width="24" height="42" rx="4" fill="var(--card)" stroke="var(--brass)" stroke-width="2"/><path d="M40 46v-6" stroke="var(--ink)" stroke-width="2" stroke-linecap="round"/><path class="fl" d="M40 14c7 8 8 14 0 24-8-10-7-16 0-24z" fill="var(--brass)"/><g transform="translate(40 80) scale(0.95)"><path d="M0 0c-4-7-9-5-11-10-5 1-9-2-14 0 2 4 0 7 3 10 1 4 6 3 9 6 4-3 9 0 13-6z" fill="#2F8A5B" stroke="#17573B" stroke-width=".8"/><path d="M0 0c4-7 9-5 11-10 5 1 9-2 14 0-2 4 0 7-3 10-1 4-6 3-9 6-4-3-9 0-13-6z" fill="#237349" stroke="#17573B" stroke-width=".8"/><circle cx="-3.6" cy="1" r="4" fill="#C62533"/><circle cx="3.8" cy="1.4" r="4" fill="#D8434F"/><circle cx="0" cy="-4.4" r="4" fill="#B3202C"/></g></svg><h1>Eliana, riscuoti il tuo massaggio</h1><p class="sub">Inserisci il codice che trovi sul tuo buono.</p><div class="prog"><div class="bar"><i id="bar"></i></div><span id="cnt"></span></div></header>
-<div class="tabs" role="tablist"><button role="tab" aria-selected="true" class="tab on" data-v="home">Riscuoti</button><button role="tab" aria-selected="false" class="tab" data-v="scegli">Scegli</button><button role="tab" aria-selected="false" class="tab" data-v="crea">Crea il tuo</button></div>
-<div id="avvisi"></div>
+<header class="hero"><div class="fx" aria-hidden="true"><span style="left:8%;animation-delay:0.0s;animation-duration:8s"></span><span style="left:22%;animation-delay:2.5s;animation-duration:9s"></span><span style="left:38%;animation-delay:5.0s;animation-duration:7s"></span><span style="left:55%;animation-delay:1.2s;animation-duration:10s"></span><span style="left:70%;animation-delay:3.8s;animation-duration:8s"></span><span style="left:84%;animation-delay:6.0s;animation-duration:9s"></span><span style="left:93%;animation-delay:0.8s;animation-duration:7s"></span></div><svg class="can" viewBox="0 0 80 96" width="72" height="86" aria-hidden="true"><defs><radialGradient id="gl"><stop offset="0" stop-color="#E0B65C" stop-opacity=".55"/><stop offset="1" stop-color="#E0B65C" stop-opacity="0"/></radialGradient></defs><circle class="glow" cx="40" cy="30" r="30" fill="url(#gl)"/><rect x="28" y="46" width="24" height="42" rx="4" fill="#B3262E" stroke="var(--brass)" stroke-width="2"/><path d="M33 50v34" stroke="#fff" stroke-opacity=".28" stroke-width="3" stroke-linecap="round"/><path d="M40 46v-6" stroke="var(--ink)" stroke-width="2" stroke-linecap="round"/><path class="fl" d="M40 14c7 8 8 14 0 24-8-10-7-16 0-24z" fill="var(--brass)"/><g transform="translate(40 87)"><ellipse cx="-10" cy="-3" rx="11" ry="4.8" fill="#2F7D4F" transform="rotate(-22 -10 -3)"/><ellipse cx="10" cy="-3" rx="11" ry="4.8" fill="#2F7D4F" transform="rotate(22 10 -3)"/><circle cx="-3" cy="-4" r="3.2" fill="#C2272D"/><circle cx="3" cy="-5" r="3.2" fill="#C2272D"/><circle cx="0" cy="-8.4" r="3.2" fill="#C2272D"/></g></svg><h1>Eliana, riscuoti il tuo massaggio</h1><p class="sub">Buon Natale! Inserisci il codice che trovi sul tuo buono.</p><div class="prog"><div class="bar"><i id="bar"></i></div><span id="cnt"></span></div></header>
+<div class="tabs" role="tablist"><button class="tab on" data-v="home">Riscuoti</button><button class="tab" data-v="scegli">Scegli</button><button class="tab" data-v="crea">Crea il tuo</button></div>
 <section id="v-home">
+<div class="rem" id="rem" hidden><p id="remt"></p><div class="acts"><button class="ghost" id="remok" style="min-height:40px">Va bene</button><button class="ghost" id="remno" style="min-height:40px">Non ricordarmelo più</button></div></div>
 <div class="ios" id="ios" hidden>Per averla come app: tocca <b>Condividi</b> e poi <b>Aggiungi alla schermata Home</b>.<br><button class="ghost" id="okios" style="min-height:38px;margin-top:8px">Ho capito</button></div>
 <div class="box">
 <label for="cod">Codice</label>
@@ -197,11 +168,17 @@ button:disabled{opacity:.6;cursor:default}
 <div id="esito"></div>
 </div>
 <h3>Come funziona</h3>
-<ol class="st"><li>Scegli il massaggio che preferisci nella scheda «Scegli», oppure inserisci il codice del tuo buono.</li><li>Tocca «Invia la richiesta a Matteo»: gli arriva subito una notifica.</li><li>Mettiti comoda: al resto pensa lui.</li></ol>
+<ol class="st"><li>Scegli il massaggio che preferisci nella scheda «Scegli il massaggio», oppure inserisci il codice del tuo buono.</li><li>Tocca «Invia la richiesta a Matteo»: gli arriva subito una notifica.</li><li>Mettiti comoda: al resto pensa lui.</li></ol>
 <h3>Già richiesti</h3>
 <div id="usati"></div>
 <h3>Impostazioni</h3>
-<details id="imp"><summary>Aspetto, promemoria e avvisi</summary><div id="impc"></div></details>
+<details><summary>Promemoria, tema e notifiche</summary>
+<label class="ck"><input type="checkbox" id="remtg" checked> Promemoria gentili, dopo qualche settimana senza buoni usati</label>
+<p class="meta" style="margin:14px 0 6px">Tema serale</p><div class="chips" id="serachips"></div>
+<p class="sub" style="font-size:14px">Dopo il tramonto la pagina si scalda e le animazioni rallentano.</p>
+<p class="meta" style="margin:14px 0 6px">Notifiche di Matteo (facoltativo)</p>
+<p class="sub" style="font-size:14px">Le risposte ai tuoi coupon le vedi qui nell’app. Se vuoi anche una notifica a app chiusa, installa l’app gratuita ntfy e iscriviti al canale <strong id="rtopic"></strong>.</p>
+</details>
 <h3>Area riservata</h3>
 <details><summary>Solo per Matteo</summary><div class="row" style="margin-top:10px"><input id="pin" type="password" inputmode="numeric" maxlength="4" placeholder="PIN" autocomplete="off"><button id="entra">Entra</button></div><div id="area"></div></details>
 </section>
@@ -218,8 +195,7 @@ button:disabled{opacity:.6;cursor:default}
 <button id="cinv">Chiedi il consenso a Matteo</button>
 </div>
 <h3>I tuoi coupon</h3><div id="miei"></div>
-<button class="ghost" id="cchk" style="margin-top:10px">Vedi risposte di Matteo</button>
-<div id="rispo"></div>
+
 </section>
 </main>
 <script>
@@ -229,12 +205,11 @@ var TOPIC='massaggi-f19342f284ff';
 var B=[{"code": "MS-J8PC", "t": "Decontratturante schiena e spalle", "d": "30 minuti", "x": "Schiena e spalle da studentessa sotto esame: si scioglie tutto, tisana inclusa.", "z": "Schiena e spalle"}, {"code": "MS-D8R3", "t": "Svedese rilassante", "d": "30 minuti", "x": "Il classico: lento, caldo e morbido, con candele, crema e una tisana.", "z": "Tutto il corpo"}, {"code": "MS-99RV", "t": "Cervicale e nuca", "d": "20 minuti", "x": "Per il collo di chi sta ore chinata sui libri, con la borsa dell’acqua calda sulla nuca dopo.", "z": "Collo e nuca"}, {"code": "MS-QYG3", "t": "Cuoio capelluto e viso", "d": "20 minuti", "x": "Pausa totale per la testa, con tisana e luce soffusa. Telefono spento, promesso.", "z": "Testa e viso"}, {"code": "MS-SD7J", "t": "Gambe e piedi", "d": "30 minuti", "x": "Per i piedi che hanno camminato troppo e le gambe che si lamentano.", "z": "Gambe e piedi"}, {"code": "MS-Y6PN", "t": "Mani e avambracci", "d": "15 minuti", "x": "Per le mani che scrivono, ripassano e sottolineano tutto il giorno.", "z": "Mani e braccia"}, {"code": "MS-3APC", "t": "Aromaterapico", "d": "30 minuti", "x": "Candele profumate, tisana e crema a scelta: lavanda, arancio dolce o vaniglia.", "z": "Schiena e braccia"}, {"code": "MS-K35T", "t": "Impacco caldo e lombare", "d": "30 minuti", "x": "La borsa dell’acqua calda e un massaggio dolce: per i giorni in cui serve.", "z": "Lombari"}, {"code": "MS-9Q89", "t": "Massaggio completo", "d": "30 minuti", "x": "Mezz’ora dalla testa ai piedi e una tisana per finire. Trattamento da vera Leone.", "z": "Dalla testa ai piedi"}, {"code": "MS-VRTJ", "t": "Dopo l’esame", "d": "30 minuti", "x": "Vale per ogni esame, qualunque voto. Prima si riposa con una tisana, poi si festeggia.", "z": "Schiena e spalle"}, {"code": "MS-UJFM", "t": "Bonus scommessa", "d": "30 minuti", "x": "Come da scommessa del 10 novembre: il bonus massaggi si riscuote quando vuoi.", "z": "A scelta tua"}, {"code": "MS-J4T2", "t": "Jolly", "d": "30 minuti", "x": "Scegli tu il tipo e il momento. Non servono spiegazioni.", "z": "A scelta tua"}, {"code": "MS-Q846", "t": "Serata serie", "d": "20 minuti", "x": "Massaggio sul divano mentre guardi la tua serie, con un calice di vino.", "z": "Spalle e schiena"}, {"code": "MS-KYCF", "t": "Schiena da studio", "d": "20 minuti", "x": "Dopo ore sui libri: schiena e spalle da rimettere in sesto, con la borsa dell’acqua calda.", "z": "Schiena e scapole"}, {"code": "MS-7Y4B", "t": "Piedi e crema", "d": "20 minuti", "x": "Massaggio ai piedi con crema, per staccare a fine giornata.", "z": "Piedi"}, {"code": "MS-7GCN", "t": "Spalle e trapezi", "d": "15 minuti", "x": "Per il punto dove si accumula tutto lo stress.", "z": "Spalle e trapezi"}, {"code": "MS-VAQE", "t": "Lombare", "d": "20 minuti", "x": "Per la schiena bassa dopo troppe ore seduta, con la borsa dell’acqua calda sui lombari.", "z": "Schiena bassa"}, {"code": "MS-REMP", "t": "Mattina pigra", "d": "15 minuti", "x": "Massaggio a letto la domenica mattina, con la borsa dell’acqua calda sotto le coperte e senza sveglia.", "z": "Schiena"}, {"code": "MS-E2K4", "t": "Buonanotte", "d": "20 minuti", "x": "Schiena e nuca prima di dormire, a luce soffusa, con la borsa dell’acqua calda ai piedi e, se ti va, una melatonina.", "z": "Schiena e nuca"}, {"code": "MS-42BW", "t": "Candele e vaniglia", "d": "30 minuti", "x": "Luce di candela, musica bassa, un calice di vino e crema alla vaniglia.", "z": "Schiena e gambe"}, {"code": "MS-97H5", "t": "Dopo l’allenamento", "d": "20 minuti", "x": "Gambe e schiena dopo la palestra: polpacci, cosce e lombari, e una tisana.", "z": "Gambe e lombari"}, {"code": "MS-K9UT", "t": "Prima dell’esame", "d": "15 minuti", "x": "Collo e spalle e una tisana alla camomilla per scaricare l’ansia prima di entrare.", "z": "Collo e spalle"}, {"code": "MS-C6XE", "t": "Calice e spalle", "d": "15 minuti", "x": "Un calice di vino e un massaggio alle spalle mentre ti rilassi.", "z": "Spalle"}, {"code": "MS-TTCW", "t": "Vino e candele", "d": "30 minuti", "x": "Un vino scelto da me, candele accese e mezz’ora di schiena.", "z": "Schiena"}];
 var KEY='riscossi-massaggi',st={};
 try{st=JSON.parse(localStorage.getItem(KEY)||'{}')}catch(e){st={}}
-if(!st||typeof st!=='object'||Array.isArray(st))st={};
-function salva(){try{localStorage.setItem(KEY,JSON.stringify(st))}catch(e){}if(window.salvaStato)salvaStato()}
+function salva(){try{localStorage.setItem(KEY,JSON.stringify(st))}catch(e){}}
 function $(i){return document.getElementById(i)}
 function el(tag,cls,txt){var e=document.createElement(tag);if(cls)e.className=cls;if(txt!==undefined)e.textContent=txt;return e}
 function oggi(){return new Date().toLocaleDateString('it-IT',{day:'numeric',month:'long'})}
-function find(c){c=c.trim().toUpperCase().replace(/[^A-Z0-9]/g,'');if(c.length===6&&c.indexOf('MS')===0)c=c.slice(2);c='MS-'+c;return B.filter(function(b){return b.code===c})[0]}
+function find(c){c=c.trim().toUpperCase().replace(/\s+/g,'');if(c.indexOf('-')<0&&c.indexOf('MS')===0)c='MS-'+c.slice(2);return B.filter(function(b){return b.code===c})[0]}
 function messaggio(b){var z=b.z.charAt(0).toLowerCase()+b.z.slice(1);return 'Matteoooo, è arrivato il momento del mio massaggio '+b.t+', '+b.d+', zona '+z+' (codice '+b.code+'). Daiiii su muoviti! '+String.fromCodePoint(0x1F981)}
 var CUSTOM='';
 function testo(b){var c=CUSTOM.trim();return c?c+'\n\n('+b.t+', '+b.d+' · codice '+b.code+')':messaggio(b)}
@@ -246,8 +221,8 @@ function roar(){try{var A=window.AudioContext||window.webkitAudioContext,c=new A
  for(i=0;i<da.length;i++)da[i]=Math.random()*2-1;n.buffer=bf;ng.gain.value=.5;n.connect(ng);ng.connect(f);o.connect(f);f.connect(g);g.connect(c.destination);
  o.start(t);lf.start(t);n.start(t);o.stop(t+1.9);lf.stop(t+1.9);n.stop(t+1.9);if(c.state==='suspended')c.resume()}catch(e){}}
 (function(){var it=$('intro');function fine(){if(!it)return;it.classList.add('out');var x=it;it=null;setTimeout(function(){x.remove()},900)}
- if(matchMedia('(prefers-reduced-motion:reduce)').matches){it.addEventListener('click',fine);setTimeout(fine,2500);return}
- setTimeout(function(){if(it)roar()},900);it.addEventListener('click',fine);setTimeout(fine,4300)})();
+ if(matchMedia('(prefers-reduced-motion:reduce)').matches){fine();return}
+ setTimeout(roar,900);it.addEventListener('click',fine);setTimeout(fine,4300)})();
 var FIL='',FIL2='',SEL='',SORT=null,GROUPS=['Schiena, spalle e collo','Testa e viso','Mani e braccia','Gambe e piedi','Tutto il corpo','Occasioni speciali'];
 function cat(b){var k=ico(b);if(k==='vino'||k==='serie'||k==='esame'||k==='jolly')return GROUPS[5];var r=reg(b);if(r[0]==='tutto')return GROUPS[4];if(k==='foglia')return GROUPS[1];if(k==='piedi')return GROUPS[3];
  if(!r.some(function(q){return /schiena|spalle|lombari|collo/.test(q)})&&r.indexOf('braccia')>=0)return GROUPS[2];return GROUPS[0]}
@@ -257,9 +232,9 @@ function biglietto(b){var t=el('div','tkt'),h=el('div','th'),x=el('div','tx'),n=
  var d=el('div','tbd');d.appendChild(el('h2',null,b.t));d.appendChild(el('p','meta',b.d+' · '+b.z));d.appendChild(el('p',null,b.x));t.appendChild(d);return t}
 var INC=[[/tisana|camomilla/,'Una tisana calda, per cominciare o per finire con calma.'],[/candel/,'Luce di candela e atmosfera morbida.'],[/crema|vaniglia|lavanda|arancio/,'Una crema profumata che scivola lenta sulla pelle.'],[/vino|calice/,'Un calice di vino a fare compagnia.'],[/acqua calda|impacco|borsa calda/,'La borsa dell’acqua calda, per scaldare e sciogliere la tensione.'],[/melatonina/,'Se ti va, una melatonina per dormire meglio.'],[/musica/,'Musica bassa in sottofondo.'],[/luce soffusa/,'Luce soffusa e telefono spento.']];
 function vista(v){['home','scegli','crea'].forEach(function(k){$('v-'+k).hidden=k!==v});
- document.querySelectorAll('.tab').forEach(function(t){var s=t.getAttribute('data-v')===v;t.classList.toggle('on',s);t.setAttribute('aria-selected',s)});
+ document.querySelectorAll('.tab').forEach(function(t){t.classList.toggle('on',t.getAttribute('data-v')===v)});
  try{history.replaceState(null,'',v==='scegli'?'#scegli':v==='crea'?'#crea':location.pathname)}catch(e){}
- if(v==='scegli'){scegli();if(SEL)dettaglio(find(SEL),true)}if(v==='crea'){miei();poll()}}
+ if(v==='scegli')scegli();if(v==='crea'){MINE.forEach(function(c){c.nuovo=false});saveM();badge();miei();poll()}}
 function scegli(){
  var ch=$('chips2');ch.textContent='';
  ['Tutti','15 minuti','20 minuti','30 minuti'].forEach(function(t,i){var k=i?t:'';var c=el('button','chip'+(FIL2===k?' on':''),t);c.addEventListener('click',function(){FIL2=k;scegli()});ch.appendChild(c)});
@@ -269,7 +244,7 @@ function scegli(){
   L.forEach(function(b){var t=el('button','tile'+(b.code===SEL?' on':'')+(st[b.code]?' off':''));t.appendChild(ic('tb',b));t.appendChild(el('span','tt',b.t));t.appendChild(el('small',null,b.d));
    t.addEventListener('click',function(){SEL=b.code;scegli();dettaglio(b)});w.appendChild(t)});g.appendChild(w)});
 }
-function dettaglio(b,fermo){
+function dettaglio(b){
  var d=$('det');d.textContent='';var t=biglietto(b);d.appendChild(t);var tk=t.querySelector('.tbd');
  var inc=el('ul','inc'),tx=b.x.toLowerCase();INC.forEach(function(k){if(k[0].test(tx))inc.appendChild(el('li',null,k[1]))});if(inc.children.length){tk.appendChild(el('p','meta','Cosa aspettarti'));tk.appendChild(inc)}
  tk.appendChild(el('p','meta','Il tuo codice'));
@@ -277,53 +252,69 @@ function dettaglio(b,fermo){
  var a=el('div','acts');
  if(st[b.code]){tk.appendChild(el('p','err','Già richiesto il '+st[b.code]+'.'))}
  else{var u=el('button',null,'Usa questo buono');u.addEventListener('click',function(){vista('home');$('cod').value=b.code;esito();window.scrollTo({top:0,behavior:'smooth'})});a.appendChild(u)}
- var cp=el('button','ghost','Copia il codice');cp.addEventListener('click',function(){try{navigator.clipboard.writeText(b.code).then(function(){cp.textContent='Copiato ✓'},function(){cp.textContent=b.code})}catch(e){cp.textContent=b.code}});a.appendChild(cp);
+ var cp=el('button','ghost','Copia il codice');cp.addEventListener('click',function(){try{navigator.clipboard.writeText(b.code).then(function(){cp.textContent='Copiato ✓'})}catch(e){cp.textContent=b.code}});a.appendChild(cp);
  tk.appendChild(a);
- if(!fermo)try{d.scrollIntoView({behavior:'smooth',block:'nearest'})}catch(e){}
+ try{d.scrollIntoView({behavior:'smooth',block:'nearest'})}catch(e){}
 }
 document.querySelectorAll('.tab').forEach(function(t){t.addEventListener('click',function(){vista(t.getAttribute('data-v'))})});
 var RESP='risposte-49ea6c8bb30a',BASE=location.origin+location.pathname.replace(/[^\/]*$/,'');
 var MINE=[];try{MINE=JSON.parse(localStorage.getItem('mine')||'[]')}catch(e){}
-if(!Array.isArray(MINE))MINE=[];MINE=MINE.filter(function(c){return c&&c.id});
 MINE.forEach(function(c){if(!c.ok&&!c.usato&&c.stato==='pronto')c.stato='attesa'});
 function saveM(){try{localStorage.setItem('mine',JSON.stringify(MINE))}catch(e){}}
 function pub(o){var r=fetch('https://ntfy.sh/',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(o)}).then(function(r){return r.ok}).catch(function(){return false});
  return Promise.race([r,new Promise(function(x){setTimeout(function(){x(false)},8000)})])}
 function avvisa(c){return pub({topic:TOPIC,title:'Coupon da autorizzare',message:'Eliana propone un coupon intimo: '+c.t+' — '+c.x+'\nServe il tuo consenso.',priority:4,tags:['lock'],
  click:BASE+'autorizza.html?i='+c.id+'&t='+encodeURIComponent(c.t)+'&x='+encodeURIComponent(c.x),
- actions:[{action:'http',label:'Approva',url:'https://ntfy.sh/'+RESP,method:'POST',headers:{Title:'Matteo ha approvato',Tags:'tada'},body:'ok:'+c.id+'|Matteo ha approvato il tuo coupon: '+c.t,clear:true},{action:'http',label:'Rifiuta',url:'https://ntfy.sh/'+RESP,method:'POST',headers:{Title:'Risposta di Matteo'},body:'no:'+c.id+'|Matteo non ha dato il consenso a: '+c.t+'. Magari ne parlate insieme.',clear:true}]})}
+ actions:[{action:'http',label:'Approva',url:'https://ntfy.sh/'+RESP,method:'POST',headers:{Title:'Matteo ha dato il consenso',Tags:'white_check_mark'},body:'Via libera al coupon «'+c.t+'» [ok:'+c.id+']',clear:true},{action:'http',label:'Rifiuta',url:'https://ntfy.sh/'+RESP,method:'POST',headers:{Title:'Matteo non ha dato il consenso',Tags:'no_entry'},body:'Coupon «'+c.t+'» non approvato [no:'+c.id+']',clear:true}]})}
 function miei(){var m=$('miei');m.textContent='';
  if(!MINE.length){m.appendChild(el('p','sub','Non hai ancora creato nessun coupon.'));return}
  MINE.forEach(function(c){var r=el('div','it'),d=el('div');r.appendChild(ic('ic',{t:c.t,z:'A scelta tua',x:c.x}));
   d.appendChild(el('strong',null,c.t));d.appendChild(el('br'));d.appendChild(el('span',null,c.x));d.appendChild(el('br'));
-  var st=c.usato?['Usato il '+c.usato,'badge']:c.stato==='attesa'?['In attesa del consenso di Matteo','badge']:c.stato==='rifiutato'?['Matteo non ha dato il consenso','badge no']:['Consenso dato: pronto da usare','badge ok2'];
+  var st=c.usato?['Usato il '+c.usato,'badge']:c.stato==='attesa'?[c.visto?'Visto da Matteo alle '+ora(c.visto)+', in attesa del consenso':'In attesa del consenso di Matteo','badge']:c.stato==='rifiutato'?['Matteo non ha dato il consenso','badge no']:['Consenso dato: pronto da usare','badge ok2'];
   d.appendChild(el('span',st[1],st[0]));var a=el('div','acts'),er=el('p','err');a.style.marginTop='8px';er.style.margin='6px 0 0';
-  if(!c.usato&&c.stato==='pronto'){var u=el('button',null,'Usa questo coupon');u.addEventListener('click',function(){u.disabled=true;u.textContent='Invio…';pub({topic:TOPIC,title:'Coupon riscosso',message:'Eliana usa il suo coupon: '+c.t+' — '+c.x,priority:4,tags:['tada']}).then(function(ok){if(ok){c.usato=oggi();saveM();boom();miei();if($('rispo').firstChild)risposte()}else{u.disabled=false;u.textContent='Usa questo coupon';er.textContent='Notifica non partita, riprova.'}})});a.appendChild(u)}
+  if(!c.usato&&c.stato==='pronto'){var u=el('button',null,'Usa questo coupon');u.addEventListener('click',function(){u.disabled=true;u.textContent='Invio…';pub({topic:TOPIC,title:'Coupon riscosso',message:'Eliana usa il suo coupon: '+c.t+' — '+c.x,priority:4,tags:['tada']}).then(function(ok){if(ok){c.usato=oggi();saveM();try{localStorage.setItem('last',Date.now())}catch(e){}boom();miei()}else{u.disabled=false;u.textContent='Usa questo coupon';er.textContent='Notifica non partita, riprova.'}})});a.appendChild(u)}
   if(c.stato==='attesa'){var ri=el('button','ghost','Riinvia a Matteo');ri.addEventListener('click',function(){ri.disabled=true;ri.textContent='Invio…';avvisa(c).then(function(ok){ri.disabled=false;ri.textContent=ok?'Inviata di nuovo':'Non partita, riprova'})});a.appendChild(ri)}
-  var x=el('button','ghost','Elimina');x.addEventListener('click',function(){MINE=MINE.filter(function(q){return q!==c});saveM();miei();if($('rispo').firstChild)risposte()});a.appendChild(x);
+  var x=el('button','ghost','Elimina');x.addEventListener('click',function(){MINE=MINE.filter(function(q){return q!==c});saveM();miei()});a.appendChild(x);
   d.appendChild(a);d.appendChild(er);r.appendChild(d);m.appendChild(r)})}
-/* legge le risposte di Matteo: true = novità, false = nessuna novità, null = connessione assente */
-function poll(tutte){if(!MINE.some(function(c){return tutte?!c.usato:c.stato==='attesa'}))return Promise.resolve(false);
- var req=fetch('https://ntfy.sh/'+RESP+'/json?poll=1&since=all',{cache:'no-store'}).then(function(r){if(!r.ok)throw 0;return r.text()}),
-  to=new Promise(function(x,no){setTimeout(no,8000)});
- return Promise.race([req,to]).then(function(t){var ch=false,sv=false,ult={};
-  t.split('\n').forEach(function(l){if(!l)return;try{var m=JSON.parse(l);if(m.event!=='message')return;var p=m.message.split('|')[0].split(':');if(p[0]!=='ok'&&p[0]!=='no')return;if(!ult[p[1]]||m.time>=ult[p[1]].q)ult[p[1]]={ok:p[0]==='ok',q:m.time}}catch(e){}});
-  MINE.forEach(function(c){var u=ult[c.id],n;if(!u||c.usato||u.q<=(c.quando||0))return;n=u.ok?'pronto':'rifiutato';c.quando=u.q;sv=true;if(c.stato!==n){c.stato=n;c.ok=u.ok;ch=true}});
-  if(sv)saveM();if(ch){miei();if($('rispo').firstChild)risposte()}return ch}).catch(function(){return null})}
-function risposte(esito){var o=$('rispo');o.textContent='';var b=el('div','box');b.setAttribute('role','status');b.appendChild(el('h4',null,'Risposte di Matteo'));o.appendChild(b);
- if(esito===null)b.appendChild(el('p','err','Non riesco a controllare adesso. Verifica la connessione e riprova.'));
- if(!MINE.length){b.appendChild(el('p','sub','Non hai ancora chiesto nessun consenso. Crea un coupon qui sopra e la risposta di Matteo comparirà qui.'));return}
- var ri=MINE.filter(function(c){return c.stato!=='attesa'}),at=MINE.length-ri.length;
- ri.forEach(function(c){var r=el('div','it'),d=el('div'),q=c.quando?new Date(c.quando*1000).toLocaleString('it-IT',{day:'numeric',month:'long',hour:'2-digit',minute:'2-digit'}):'',si=c.stato==='pronto';
-  r.appendChild(ic('ic',{t:c.t,z:'A scelta tua',x:c.x}));d.appendChild(el('strong',null,c.t));d.appendChild(el('br'));
-  d.appendChild(el('span','badge '+(si?'ok2':'no'),si?'Matteo ha detto sì':'Matteo ha detto no'));
-  var n=[q,c.usato?'usato il '+c.usato:''].filter(Boolean).join(' · ');if(n){d.appendChild(el('br'));d.appendChild(el('span',null,n))}
-  r.appendChild(d);b.appendChild(r)});
- if(!ri.length&&esito!==null)b.appendChild(el('p','sub','Matteo non ha ancora risposto.'));
- if(at)b.appendChild(el('p','sub',(at===1?'1 coupon è':at+' coupon sono')+' in attesa. Le risposte restano leggibili per circa 12 ore: se è passato più tempo, tocca «Riinvia a Matteo».'))}
-setInterval(function(){if(!document.hidden&&!$('v-crea').hidden)poll()},10000);
-$('cchk').addEventListener('click',function(){var b=$('cchk');b.disabled=true;b.textContent='Controllo…';
- poll(true).then(function(ch){b.disabled=false;b.textContent='Vedi risposte di Matteo';risposte(ch);try{$('rispo').scrollIntoView({behavior:'smooth',block:'nearest'})}catch(e){}})});
+function toast(m){var t=el('div','toast',m);t.addEventListener('click',function(){t.remove()});document.body.appendChild(t);setTimeout(function(){t.remove()},9000)}
+function badge(){var t=document.querySelector('.tab[data-v=crea]');if(t)t.classList.toggle('dot',MINE.some(function(c){return c.nuovo}))}
+var SEEN={},REQ={};try{SEEN=JSON.parse(localStorage.getItem('seen')||'{}');REQ=JSON.parse(localStorage.getItem('req')||'{}')}catch(e){}
+function ora(t){var d=new Date(t);return('0'+d.getHours()).slice(-2)+':'+('0'+d.getMinutes()).slice(-2)}
+function statoVisto(k){return SEEN[k]?'Visto da Matteo alle '+ora(SEEN[k]):'Non ancora visto'}
+function aggVisto(){document.querySelectorAll('.vis').forEach(function(e){e.textContent=statoVisto(e.getAttribute('data-c'))})}
+function daControllare(){return MINE.some(function(c){return c.stato==='attesa'})||Object.keys(REQ).some(function(k){return st[k]&&!SEEN[k]&&Date.now()-REQ[k]<432e5})}
+function poll(){if(!daControllare())return Promise.resolve(false);
+ return fetch('https://ntfy.sh/'+RESP+'/json?poll=1&since=all').then(function(r){return r.text()}).then(function(t){var ch=false,sv=false;
+  t.split('\n').forEach(function(l){if(!l)return;try{var m=JSON.parse(l);if(m.event!=='message')return;var msg=m.message||'',x=/\[(ok|no|visto):([A-Za-z0-9-]+)\]/.exec(msg)||/\b(ok|no):([a-z0-9]{6})\b/.exec(msg);if(!x)return;
+   var tt=m.time?m.time*1000:Date.now(),k=x[1],id=x[2],c=MINE.filter(function(q){return q.id===id})[0];
+   if(k==='visto'){if(c){if(!c.visto&&c.stato==='attesa'){c.visto=tt;ch=true;toast('Matteo ha visto la tua richiesta.')}}else if(!SEEN[id]&&st[id]){SEEN[id]=tt;sv=true;toast('Matteo ha visto la tua richiesta.')}}
+   else if(c&&c.stato==='attesa'){c.visto=c.visto||tt;c.stato=k==='ok'?'pronto':'rifiutato';c.ok=k==='ok';c.nuovo=true;ch=true;toast(c.ok?'Matteo ha dato il consenso: «'+c.t+'» è pronto da usare.':'Matteo non ha dato il consenso a «'+c.t+'».');if(c.ok)boom()}}catch(e){}});
+  if(sv){try{localStorage.setItem('seen',JSON.stringify(SEEN))}catch(e){}liste();aggVisto()}
+  if(ch){saveM();miei();badge()}return ch||sv}).catch(function(){return false})}
+setInterval(function(){if(!document.hidden)poll()},20000);setTimeout(poll,1200);badge();
+/* impostazioni, tema serale, promemoria */
+var SET={rem:true,sera:'auto'};try{var _s=JSON.parse(localStorage.getItem('imp')||'null');if(_s)SET=Object.assign(SET,_s)}catch(e){}
+function saveSet(){try{localStorage.setItem('imp',JSON.stringify(SET))}catch(e){}}
+try{if(!localStorage.getItem('first'))localStorage.setItem('first',Date.now())}catch(e){}
+(function(){var P={},_s=salva;Object.keys(st).forEach(function(k){P[k]=1});salva=function(){var nuovo=false;Object.keys(st).forEach(function(k){if(!P[k]){P[k]=1;REQ[k]=Date.now();delete SEEN[k];nuovo=true}});Object.keys(P).forEach(function(k){if(!st[k])delete P[k]});
+ if(nuovo){try{localStorage.setItem('last',Date.now());localStorage.setItem('req',JSON.stringify(REQ));localStorage.setItem('seen',JSON.stringify(SEEN))}catch(e){}}_s()}})();
+function sole(d){var R=Math.PI/180,lat=41*R,lon=16,N=Math.floor((d-Date.UTC(d.getUTCFullYear(),0,0))/864e5),g=2*Math.PI/365*(N-1),
+ eq=229.18*(0.000075+0.001868*Math.cos(g)-0.032077*Math.sin(g)-0.014615*Math.cos(2*g)-0.040849*Math.sin(2*g)),
+ dc=0.006918-0.399912*Math.cos(g)+0.070257*Math.sin(g)-0.006758*Math.cos(2*g)+0.000907*Math.sin(2*g)-0.002697*Math.cos(3*g)+0.00148*Math.sin(3*g),
+ ha=Math.acos(Math.cos(90.833*R)/(Math.cos(lat)*Math.cos(dc))-Math.tan(lat)*Math.tan(dc))/R,base=Date.UTC(d.getUTCFullYear(),d.getUTCMonth(),d.getUTCDate());
+ return[base+(720-4*(lon+ha)-eq)*6e4,base+(720-4*(lon-ha)-eq)*6e4]}
+function notte(){var t=Date.now(),x=sole(new Date(t));return t>x[1]||t<x[0]}
+function applicaSera(){var on=SET.sera==='on'||(SET.sera==='auto'&&notte());document.documentElement.toggleAttribute('data-sera',on)}
+function lenta(){if(!document.getAnimations)return;var on=document.documentElement.hasAttribute('data-sera');document.getAnimations().forEach(function(a){try{var tg=a.effect&&a.effect.target;if(tg&&tg.closest&&tg.closest('#intro'))return;a.playbackRate=on?.55:1}catch(e){}})}
+function promemoria(){var r=$('rem');if(!SET.rem){r.hidden=true;return}
+ var left=B.filter(function(b){return !st[b.code]}).length,last=0,sn=0;try{last=+localStorage.getItem('last')||+localStorage.getItem('first')||Date.now();sn=+localStorage.getItem('snooze')||0}catch(e){}
+ if(left&&(Date.now()-last)/864e5>=21&&Date.now()>sn){$('remt').textContent='Hai ancora '+left+(left===1?' buono':' buoni')+' da riscuotere. Quando ti va, senza fretta.';r.hidden=false}else r.hidden=true}
+function impost(){var c=$('serachips');c.textContent='';[['auto','Automatico'],['on','Sempre'],['off','Mai']].forEach(function(o){var b=el('button','chip'+(SET.sera===o[0]?' on':''),o[1]);b.addEventListener('click',function(){SET.sera=o[0];saveSet();applicaSera();impost()});c.appendChild(b)});$('remtg').checked=SET.rem;$('rtopic').textContent=RESP}
+$('remtg').addEventListener('change',function(){SET.rem=this.checked;saveSet();promemoria()});
+$('remok').addEventListener('click',function(){try{localStorage.setItem('snooze',Date.now()+14*864e5)}catch(e){}$('rem').hidden=true});
+$('remno').addEventListener('click',function(){SET.rem=false;saveSet();$('remtg').checked=false;$('rem').hidden=true});
+applicaSera();setInterval(applicaSera,6e4);setInterval(lenta,1500);impost();promemoria();
+document.addEventListener('visibilitychange',function(){if(!document.hidden){poll();promemoria();applicaSera()}});
 $('cinv').addEventListener('click',function(){var t=$('ct').value.trim(),x=$('cx').value.trim(),n=$('cnote'),b=$('cinv');
  if(!t||!x){n.textContent='Scrivi un titolo e una descrizione.';return}
  var c={id:Math.random().toString(36).slice(2,8),t:t,x:x,stato:'attesa'};MINE.unshift(c);saveM();
@@ -372,33 +363,33 @@ function ic(c,b){var d=el('div',c),k=ico(b);
 function riga(b,extra,ok){var r=el('div','it'+(st[b.code]?' off':''));r.appendChild(ic('ic',b));var d=el('div');d.appendChild(el('strong',null,b.t));d.appendChild(el('br'));d.appendChild(el('span',ok?'ok':null,extra));r.appendChild(d);return r}
 function liste(){
  var u=$('usati');u.textContent='';var n=0;
- B.forEach(function(b){if(st[b.code]){n++;u.appendChild(riga(b,'Richiesto il '+st[b.code]+' · '+b.code,true))}});
+ B.forEach(function(b){if(st[b.code]){n++;u.appendChild(riga(b,'Richiesto il '+st[b.code]+' · '+b.code+' · '+statoVisto(b.code),true))}});
  if(!n)u.appendChild(el('p','sub','Nessun buono riscosso per ora.'));
- $('cnt').textContent=(B.length-n)+(B.length-n===1?' buono':' buoni')+' ancora da riscuotere su '+B.length;$('bar').style.width=((B.length-n)/B.length*100)+'%';
+ $('cnt').textContent=(B.length-n)+' buoni ancora da riscuotere su '+B.length;$('bar').style.width=((B.length-n)/B.length*100)+'%';
 }
 function boom(){
  try{navigator.vibrate&&navigator.vibrate(60)}catch(e){}
  if(matchMedia('(prefers-reduced-motion:reduce)').matches)return;
  var c=$('cf'),x=c.getContext('2d');c.width=innerWidth;c.height=innerHeight;
- var cols=['#B3202C','#17573B','#EBC06A','#FFFFFF','#D8434F'],p=[],i;
+ var cols=['#C2272D','#2F7D4F','#E7BE63','#FFFFFF','#A5232B'],p=[],i;
  for(i=0;i<90;i++)p.push({x:innerWidth/2,y:innerHeight*.35,vx:(Math.random()-.5)*13,vy:-Math.random()*12-2,s:5+Math.random()*6,c:cols[i%5],r:Math.random()*6});
  var f=0;(function t(){x.clearRect(0,0,c.width,c.height);p.forEach(function(q){q.x+=q.vx;q.y+=q.vy;q.vy+=.35;q.r+=.2;x.fillStyle=q.c;x.save();x.translate(q.x,q.y);x.rotate(q.r);x.fillRect(-q.s/2,-q.s/2,q.s,q.s*.6);x.restore()});if(++f<110)requestAnimationFrame(t);else x.clearRect(0,0,c.width,c.height)})();
 }
 (function(){
  var R=document.documentElement;
  try{var t0=localStorage.getItem('tema');if(t0)R.setAttribute('data-theme',t0)}catch(e){}
- $('tg').addEventListener('click',function(){var d=R.getAttribute('data-theme')||(matchMedia('(prefers-color-scheme:dark)').matches?'dark':'light');var n=d==='light'?'dark':'light';R.setAttribute('data-theme',n);try{localStorage.setItem('tema',n)}catch(e){}});
- var ios=(/iphone|ipad/i.test(navigator.userAgent)||(/macintosh/i.test(navigator.userAgent)&&navigator.maxTouchPoints>1))&&!navigator.standalone,vis=false;
+ $('tg').addEventListener('click',function(){var d=R.getAttribute('data-theme')||(matchMedia('(prefers-color-scheme:dark)').matches?'dark':'light');var n=d==='dark'?'light':'dark';R.setAttribute('data-theme',n);try{localStorage.setItem('tema',n)}catch(e){}});
+ var ios=/iphone|ipad/i.test(navigator.userAgent)&&!navigator.standalone,vis=false;
  try{vis=localStorage.getItem('ios')==='1'}catch(e){}
  if(ios&&!vis)$('ios').hidden=false;
  $('okios').addEventListener('click',function(){$('ios').hidden=true;try{localStorage.setItem('ios','1')}catch(e){}});
 })();
-function invia(testo){
-  var req=fetch('https://ntfy.sh/',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({topic:TOPIC,title:'Massaggio richiesto',message:testo,priority:4,tags:['lion']})}).then(function(r){return r.ok}).catch(function(){return false});
+function invia(testo,id){
+  var req=fetch('https://ntfy.sh/',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({topic:TOPIC,title:'Massaggio richiesto',message:testo,priority:4,tags:['lion'],click:id?BASE+'visto.html?i='+encodeURIComponent(id):undefined})}).then(function(r){return r.ok}).catch(function(){return false});
   var to=new Promise(function(res){setTimeout(function(){res(false)},8000)});
   return Promise.race([req,to]);
 }
-function wa(b,onclick){var l=el('a','btn ghost','Non è arrivata? Manda il messaggio su WhatsApp');l.href=href(b);l.target='_blank';l.rel='noopener';l.style.marginTop='10px';l.addEventListener('click',function(){l.href=href(b);setTimeout(onclick,0)});return l}
+function wa(b,onclick){var l=el('a','btn ghost','Non è arrivata? Manda il messaggio su WhatsApp');l.href=href(b);l.target='_blank';l.rel='noopener';l.style.marginTop='10px';l.addEventListener('click',onclick);return l}
 function esito(){
  var o=$('esito');o.textContent='';var v=$('cod').value;if(!v.trim()){o.appendChild(el('p','err','Scrivi il codice che trovi sul buono.'));$('cod').focus();return}
  var b=find(v);
@@ -416,19 +407,19 @@ function esito(){
 var inv=el('button',null,'Invia la richiesta a Matteo');
 inv.addEventListener('click',function(){
   inv.disabled=true;inv.textContent='Invio in corso…';
-  invia(testo(b)).then(function(ok){
+  invia(testo(b),b.code).then(function(ok){
     if(ok){
       st[b.code]=oggi();salva();o.textContent='';boom();
-      o.appendChild(el('p','meta','Notifica inviata a Matteo ✓'));
+      o.appendChild(el('p','meta','Notifica inviata a Matteo ✓'));var vs=el('p','vis');vs.setAttribute('data-c',b.code);vs.textContent=statoVisto(b.code);o.appendChild(vs);
       o.appendChild(el('p',null,'Se non risponde, puoi mandargli anche il messaggio.'));
       var w=wa(b,function(){});var ac=el('div','acts');ac.appendChild(w);
       var r=el('button','ghost','Annulla richiesta');r.addEventListener('click',function(){delete st[b.code];salva();tkt.remove();liste()});ac.appendChild(r);
       o.appendChild(ac);liste();
     }else{
       inv.disabled=false;inv.textContent='Riprova';
-      o.querySelectorAll('.err,a.btn').forEach(function(q){q.remove()});
+      var e=o.querySelector('.err');if(e)e.remove();
       o.appendChild(el('p','err','La notifica non è partita. Riprova, oppure manda il messaggio su WhatsApp.'));
-      var w=wa(b,function(){segnaUso();st[b.code]=oggi();salva();o.textContent='';o.appendChild(el('p','meta','Richiesta segnata. Se WhatsApp non si è aperto, annulla e riprova.'));var r=el('button','ghost','Annulla richiesta');r.addEventListener('click',function(){delete st[b.code];salva();tkt.remove();liste()});o.appendChild(r);liste()});
+      var w=wa(b,function(){st[b.code]=oggi();salva();o.textContent='';o.appendChild(el('p','meta','Richiesta segnata. Se WhatsApp non si è aperto, annulla e riprova.'));var r=el('button','ghost','Annulla richiesta');r.addEventListener('click',function(){delete st[b.code];salva();tkt.remove();liste()});o.appendChild(r);liste()});
       o.appendChild(w);
     }
   });
@@ -457,123 +448,12 @@ function area(a){
   var s=el('button','ghost','Sblocca');s.addEventListener('click',function(){delete st[b.code];salva();liste();area(a)});r.appendChild(s);a.appendChild(r)});
  var t=el('button',null,'Sblocca tutti');t.addEventListener('click',function(){st={};salva();liste();area(a)});a.appendChild(t);
 }
-$('pin').addEventListener('keydown',function(e){if(e.key==='Enter')$('entra').click()});
 $('entra').addEventListener('click',function(){
  var a=$('area');a.textContent='';
  if(!(window.crypto&&crypto.subtle)){a.appendChild(el('p','err','Non disponibile su questo browser.'));return}
  sha($('pin').value.trim()).then(function(h){if(h!==PINH){a.appendChild(el('p','err','PIN non corretto.'));return}area(a)});
 });
 
-</script>
-<script>
-/* ===== Nuove funzioni: aspetto serale, promemoria gentili, avvisi di risposta ===== */
-var LAT=40.3,LON=17.2;
-function sole(d){var R=Math.PI/180,base=Date.UTC(d.getFullYear(),d.getMonth(),d.getDate()),n=Math.round((base-Date.UTC(d.getFullYear(),0,0))/864e5),g=2*Math.PI/365*(n-1),
- eq=229.18*(.000075+.001868*Math.cos(g)-.032077*Math.sin(g)-.014615*Math.cos(2*g)-.040849*Math.sin(2*g)),
- de=.006918-.399912*Math.cos(g)+.070257*Math.sin(g)-.006758*Math.cos(2*g)+.000907*Math.sin(2*g)-.002697*Math.cos(3*g)+.00148*Math.sin(3*g),
- ha=Math.acos(Math.cos(90.833*R)/(Math.cos(LAT*R)*Math.cos(de))-Math.tan(LAT*R)*Math.tan(de))/R;
- return{alba:new Date(base+(720-4*(LON+ha)-eq)*6e4),tramonto:new Date(base+(720-4*(LON-ha)-eq)*6e4)}}
-function hhmm(d){return d.toLocaleTimeString('it-IT',{hour:'2-digit',minute:'2-digit'})}
-function getImp(){var o={};try{o=JSON.parse(localStorage.getItem('imp')||'{}')||{}}catch(e){}if(!o.aspetto)o.aspetto='auto';if(!o.giorni)o.giorni=21;return o}
-function setImp(o){try{localStorage.setItem('imp',JSON.stringify(o))}catch(e){}}
-function isNotte(){var n=new Date(),s=sole(n);return n>=s.tramonto||n<s.alba}
-function rallenta(){var s=document.documentElement.getAttribute('data-sera')==='1';try{document.getAnimations().forEach(function(a){if(a.playbackRate!==(s?.5:1))a.playbackRate=s?.5:1})}catch(e){}}
-function applyAspetto(){
- var R=document.documentElement,m=getImp().aspetto,s=m==='sera'||(m==='auto'&&isNotte());
- if(s)R.setAttribute('data-theme','sera');
- else{var t='';try{t=localStorage.getItem('tema')||''}catch(e){}if(t)R.setAttribute('data-theme',t);else R.removeAttribute('data-theme')}
- R.setAttribute('data-sera',s?'1':'0');
- var mt=document.querySelector('meta[name=theme-color]');if(mt)mt.setAttribute('content',s?'#21110F':'#17573B');
- rallenta();
-}
-$('tg').addEventListener('click',function(){var o=getImp();if(o.aspetto!=='giorno'){o.aspetto='giorno';setImp(o)}applyAspetto();impostazioni()});
-setInterval(applyAspetto,60000);setInterval(rallenta,1500);
-document.addEventListener('visibilitychange',function(){if(!document.hidden){applyAspetto();promemoria();controlla()}});
-
-/* avvisi dentro l'app */
-function banner(msg,id,pulsanti){
- var a=$('avvisi'),old=document.getElementById('bn-'+id);if(old)old.remove();
- var b=el('div','bn');b.id='bn-'+id;b.setAttribute('role','status');b.appendChild(el('p',null,msg));
- var r=el('div','chips');r.style.margin='4px 0 0';
- (pulsanti||[['Ok, grazie',null]]).forEach(function(p){var x=el('button','chip',p[0]);x.addEventListener('click',function(){if(p[1])p[1]();b.remove()});r.appendChild(x)});
- b.appendChild(r);a.appendChild(b);
-}
-function notifica(titolo,corpo,tag){
- try{if(!('Notification' in window)||Notification.permission!=='granted')return;
-  if('serviceWorker' in navigator)navigator.serviceWorker.ready.then(function(r){return r.showNotification(titolo,{body:corpo,tag:tag,icon:'icons/icon-192.png',badge:'icons/icon-192.png'})}).catch(function(){try{new Notification(titolo,{body:corpo})}catch(e){}});
-  else new Notification(titolo,{body:corpo});
- }catch(e){}
-}
-
-/* promemoria gentili (solo se attivati) */
-function restanti(){return B.filter(function(b){return !st[b.code]}).length}
-function baseUso(){var o=getImp();return Math.max(o.ultimo||0,o.avviso||0,o.att||0)}
-function salvaStato(){
- try{var o=getImp();if(!window.caches)return;
-  caches.open('massaggi-stato').then(function(c){return c.put('stato.json',new Response(JSON.stringify({rem:!!o.rem,giorni:o.giorni,base:baseUso(),restanti:restanti()}),{headers:{'Content-Type':'application/json'}}))}).catch(function(){});
- }catch(e){}
-}
-function promemoria(){
- var o=getImp();salvaStato();
- if(!o.rem||restanti()===0)return;
- if(Date.now()-baseUso()<o.giorni*864e5)return;
- var n=restanti();
- banner('Hai ancora '+n+(n===1?' buono':' buoni')+', quando ti va. Nessuna fretta.','prom',[
-  ['Ok, grazie',function(){var q=getImp();q.avviso=Date.now();setImp(q);salvaStato()}],
-  ['Non ricordarmelo più',function(){var q=getImp();q.rem=false;setImp(q);salvaStato();impostazioni()}]]);
-}
-(function(){var _b=boom;boom=function(){segnaUso();return _b.apply(this,arguments)}})();
-function segnaUso(){var q=getImp();q.ultimo=Date.now();setImp(q);salvaStato()}
-
-/* risposte di Matteo ai coupon creati da lei */
-var SNAP={};MINE.forEach(function(c){SNAP[c.id]=c.stato});
-function annuncia(){
- MINE.forEach(function(c){
-  if(SNAP[c.id]&&SNAP[c.id]!==c.stato&&c.stato!=='attesa'){
-   var ok=c.stato==='pronto';
-   var msg=ok?'Matteo ha approvato «'+c.t+'»: è pronto da usare.':'Matteo non ha dato il consenso a «'+c.t+'». Magari ne parlate insieme.';
-   banner(msg,'ris'+c.id);notifica(ok?'Matteo ha approvato':'Risposta di Matteo',msg,'ris'+c.id);
-  }
-  SNAP[c.id]=c.stato;
- });
-}
-(function(){var _m=miei;miei=function(){var r=_m.apply(this,arguments);annuncia();return r}})();
-function inAttesa(){return MINE.some(function(c){return c.stato==='attesa'})}
-function controlla(){if(inAttesa())poll()}
-setInterval(function(){if(!document.hidden)controlla()},20000);
-
-/* impostazioni */
-function chipSet(lista,corrente,fn){var r=el('div','chips');lista.forEach(function(a){var b=el('button','chip'+(String(corrente)===String(a[0])?' on':''),a[1]);b.addEventListener('click',function(){fn(a[0])});r.appendChild(b)});return r}
-function permesso(){return new Promise(function(ok){try{if(!('Notification' in window)){ok('assente');return}
- if(Notification.permission!=='default'){ok(Notification.permission);return}
- var p=Notification.requestPermission(function(x){ok(x)});if(p&&p.then)p.then(ok)}catch(e){ok('assente')}})}
-function stPerm(){return !('Notification' in window)?'Questo browser non supporta gli avvisi.':Notification.permission==='granted'?'Avvisi attivi su questo telefono ✓':Notification.permission==='denied'?'Avvisi bloccati dal telefono: puoi riattivarli dalle impostazioni del browser.':'Avvisi non ancora attivati.'}
-function impostazioni(){
- var c=$('impc');if(!c)return;c.textContent='';var o=getImp();
- c.appendChild(el('strong',null,'Aspetto'));
- c.appendChild(chipSet([['auto','Automatico'],['giorno','Sempre giorno'],['sera','Sempre sera']],o.aspetto,function(v){var q=getImp();q.aspetto=v;setImp(q);if(v==='giorno')try{localStorage.setItem('tema','light')}catch(e){}applyAspetto();impostazioni()}));
- c.appendChild(el('p','sub','Con «Automatico», dopo il tramonto (oggi alle '+hhmm(sole(new Date()).tramonto)+') la luce diventa più calda e le animazioni più lente.'));
- c.appendChild(el('strong',null,'Promemoria gentili'));
- c.appendChild(chipSet([['0','Spenti'],['1','Accesi']],o.rem?1:0,function(v){var q=getImp();q.rem=v==='1';if(q.rem)q.att=Date.now();setImp(q);salvaStato();impostazioni()}));
- c.appendChild(el('p','sub','Se per un po’ non usi i buoni, ti ricordo con calma che ne hai ancora. Di solito sono spenti, senza pressione.'));
- if(o.rem){
-  c.appendChild(chipSet([['21','Ogni 3 settimane'],['30','Ogni mese'],['60','Ogni 2 mesi']],o.giorni,function(v){var q=getImp();q.giorni=+v;setImp(q);salvaStato();impostazioni()}));
-  var bg=el('button','ghost','Ricordamelo anche ad app chiusa');bg.style.margin='10px 0 4px';var nt=el('p','sub',stPerm());
-  bg.addEventListener('click',function(){permesso().then(function(p){if(p!=='granted'){nt.textContent=stPerm();return}
-   navigator.serviceWorker.ready.then(function(r){return r.periodicSync?r.periodicSync.register('promemoria',{minInterval:864e5}).then(function(){nt.textContent='Fatto: se il telefono lo consente, ricevi il promemoria anche ad app chiusa. Altrimenti lo vedi quando apri l’app.'}):Promise.reject()}).catch(function(){nt.textContent='Il tuo telefono non permette i promemoria ad app chiusa: lo vedrai quando apri l’app.'})})});
-  c.appendChild(bg);c.appendChild(nt);
- }
- c.appendChild(el('strong',null,'Risposte di Matteo'));
- c.appendChild(el('p','sub','Quando Matteo approva o rifiuta un coupon che hai creato, lo vedi qui nell’app e ricevi un avviso.'));
- var br=el('button','ghost','Attiva gli avvisi sul telefono'),np=el('p','sub',stPerm());br.style.marginBottom='4px';
- br.addEventListener('click',function(){permesso().then(function(){np.textContent=stPerm()})});
- c.appendChild(br);c.appendChild(np);
- var nx=el('div','msg');nx.appendChild(document.createTextNode('Per ricevere le risposte anche ad app chiusa: installa l’app gratuita ntfy, tocca + e iscriviti al canale '));nx.appendChild(el('strong',null,RESP));nx.appendChild(document.createTextNode('.'));
- var cp=el('button','ghost','Copia il nome del canale');cp.style.marginTop='8px';
- cp.addEventListener('click',function(){try{navigator.clipboard.writeText(RESP).then(function(){cp.textContent='Copiato ✓'},function(){cp.textContent='Copia non riuscita'})}catch(e){cp.textContent='Copia non riuscita'}});
- nx.appendChild(el('br'));nx.appendChild(cp);c.appendChild(nx);
-}
-impostazioni();applyAspetto();promemoria();controlla();
 </script>
 </body>
 </html>
