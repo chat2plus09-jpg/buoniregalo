@@ -1,4 +1,4 @@
-const CACHE = 'massaggi-v19';
+const CACHE = 'massaggi-v20';
 const FILES = ['./', './index.html', './autorizza.html', './visto.html', './manifest.webmanifest',
   './icons/icon-192.png', './icons/icon-512.png', './icons/icon-maskable-512.png', './icons/apple-touch-icon.png'];
 self.addEventListener('install', e => {
