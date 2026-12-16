@@ -1,4 +1,4 @@
-const CACHE = 'massaggi-v20';
+const CACHE = 'massaggi-v21';
 const FILES = ['./', './index.html', './autorizza.html', './visto.html', './manifest.webmanifest',
   './icons/icon-192.png', './icons/icon-512.png', './icons/icon-maskable-512.png', './icons/apple-touch-icon.png'];
 self.addEventListener('install', e => {
@@ -9,6 +9,7 @@ self.addEventListener('activate', e => {
 });
 self.addEventListener('fetch', e => {
   if (e.request.method !== 'GET') return;
+  if (new URL(e.request.url).origin !== self.location.origin) return;
   e.respondWith(
     fetch(e.request).then(r => {
       if (r && r.ok && new URL(e.request.url).origin === location.origin) {
