@@ -148,6 +148,7 @@ textarea{width:100%;font:400 16px/1.4 'Nunito Sans',system-ui,sans-serif;padding
 :root[data-sera] .th{background:repeating-radial-gradient(circle at 50px 50%,rgba(255,255,255,.06) 0 1px,transparent 1px 13px),linear-gradient(135deg,#8E2A36,#4A1620)}
 :root[data-sera] .glow{opacity:1}
 .vis{color:var(--muted);font-size:14px;margin:0 0 8px}
+.acc{margin:8px 0 10px;font-size:14px;color:var(--muted)}.acc strong{color:var(--brass);font-weight:800}
 @media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}.cd span{opacity:1!important}}
 @media print{button,.btn{display:none}}
 </style>
@@ -184,6 +185,7 @@ textarea{width:100%;font:400 16px/1.4 'Nunito Sans',system-ui,sans-serif;padding
 </section>
 <section id="v-scegli" hidden>
 <p class="sub" style="text-align:center">Tocca il massaggio che ti piace: qui trovi il codice anche senza il buono stampato.</p>
+<p class="sub" style="text-align:center;font-size:14px">Accessori che puoi trovare: tisana calda, candele, crema profumata (lavanda, arancio dolce, vaniglia), borsa dell’acqua calda, vino, musica soft, luce soffusa e, se ti va, melatonina.</p>
 <div class="chips" id="chips2"></div><div id="tiles"></div><div id="det"></div>
 </section>
 <section id="v-crea" hidden>
@@ -227,9 +229,11 @@ var FIL='',FIL2='',SEL='',SORT=null,GROUPS=['Schiena, spalle e collo','Testa e v
 function cat(b){var k=ico(b);if(k==='vino'||k==='serie'||k==='esame'||k==='jolly')return GROUPS[5];var r=reg(b);if(r[0]==='tutto')return GROUPS[4];if(k==='foglia')return GROUPS[1];if(k==='piedi')return GROUPS[3];
  if(!r.some(function(q){return /schiena|spalle|lombari|collo/.test(q)})&&r.indexOf('braccia')>=0)return GROUPS[2];return GROUPS[0]}
 function ordinati(){if(!SORT)SORT=B.map(function(b,i){return[b,i]}).sort(function(x,y){return GROUPS.indexOf(cat(x[0]))-GROUPS.indexOf(cat(y[0]))||x[1]-y[1]}).map(function(x){return x[0]});return SORT}
+var ACC=[[/tisana|camomilla/,'tisana calda'],[/candel/,'candele'],[/crema|vaniglia|lavanda|arancio/,'crema profumata'],[/acqua calda|impacco|borsa calda/,'borsa dell’acqua calda'],[/vino|calice/,'vino'],[/musica/,'musica soft'],[/luce soffusa/,'luce soffusa'],[/melatonina/,'melatonina (se ti va)']];
+function accessori(b){var t=b.x.toLowerCase();return ACC.filter(function(k){return k[0].test(t)}).map(function(k){return k[1]})}
 function biglietto(b){var t=el('div','tkt'),h=el('div','th'),x=el('div','tx'),n=ordinati().indexOf(b)+1;
  h.appendChild(ic('med',b));x.appendChild(el('small',null,'BUONO MASSAGGIO'));x.appendChild(el('strong',null,cat(b)));x.appendChild(el('span',null,'N. '+('0'+n).slice(-2)+' / '+B.length));h.appendChild(x);h.appendChild(el('span','pill',b.d.replace(' minuti',' MIN')));t.appendChild(h);t.appendChild(el('div','perf'));
- var d=el('div','tbd');d.appendChild(el('h2',null,b.t));d.appendChild(el('p','meta',b.d+' · '+b.z));d.appendChild(el('p',null,b.x));t.appendChild(d);return t}
+ var d=el('div','tbd');d.appendChild(el('h2',null,b.t));d.appendChild(el('p','meta',b.d+' · '+b.z));d.appendChild(el('p',null,b.x));var ac=accessori(b);if(ac.length){var q=el('p','acc');q.appendChild(el('strong',null,'Accessori: '));q.appendChild(document.createTextNode(ac.join(', ')+'.'));d.appendChild(q)}t.appendChild(d);return t}
 var INC=[[/tisana|camomilla/,'Una tisana calda, per cominciare o per finire con calma.'],[/candel/,'Luce di candela e atmosfera morbida.'],[/crema|vaniglia|lavanda|arancio/,'Una crema profumata che scivola lenta sulla pelle.'],[/vino|calice/,'Un calice di vino a fare compagnia.'],[/acqua calda|impacco|borsa calda/,'La borsa dell’acqua calda, per scaldare e sciogliere la tensione.'],[/melatonina/,'Se ti va, una melatonina per dormire meglio.'],[/musica/,'Musica bassa in sottofondo.'],[/luce soffusa/,'Luce soffusa e telefono spento.']];
 function vista(v){['home','scegli','crea'].forEach(function(k){$('v-'+k).hidden=k!==v});
  document.querySelectorAll('.tab').forEach(function(t){t.classList.toggle('on',t.getAttribute('data-v')===v)});
