@@ -18,7 +18,7 @@ button.ghost{background:transparent;color:var(--muted);border:1px solid var(--li
 <h1>Richiesta vista</h1>
 <div class="box" id="box"><h2 id="t">Un momento…</h2><p class="sub" id="x">Segno la richiesta come vista, così Eliana lo sa.</p><p id="es" role="status"></p><div class="acts"><button id="rip" hidden>Riprova</button></div></div>
 <script>
-var RESP='risposte-49ea6c8bb30a',id=new URLSearchParams(location.search).get('i'),$=function(i){return document.getElementById(i)};
+var RESP='risposte-matteo-4d81e5',id=new URLSearchParams(location.search).get('i'),$=function(i){return document.getElementById(i)};
 function invia(){$('rip').hidden=true;$('es').textContent='';
  if(!id){$('t').textContent='Link non valido';$('x').textContent='Apri di nuovo la notifica.';return}
  try{if(/^MS-[A-Z0-9]{4}$/.test(id)){var U=JSON.parse(localStorage.getItem('usatiM')||'{}');if(!U[id]){U[id]=Date.now();localStorage.setItem('usatiM',JSON.stringify(U))}}}catch(e){}
