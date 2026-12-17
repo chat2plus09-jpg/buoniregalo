@@ -177,6 +177,9 @@ textarea{width:100%;font:400 16px/1.4 'Nunito Sans',system-ui,sans-serif;padding
 <label class="ck"><input type="checkbox" id="remtg" checked> Promemoria gentili, dopo qualche settimana senza buoni usati</label>
 <p class="meta" style="margin:14px 0 6px">Tema serale</p><div class="chips" id="serachips"></div>
 <p class="sub" style="font-size:14px">Dopo il tramonto la pagina si scalda e le animazioni rallentano.</p>
+<p class="meta" style="margin:14px 0 6px">Avvisi sul telefono (facoltativo)</p>
+<div class="chips"><button class="chip" id="avvbtn">Attiva gli avvisi</button></div><p class="sub" id="avvst" style="font-size:14px"></p>
+<p class="sub" style="font-size:14px">Con gli avvisi attivi, il promemoria gentile arriva anche con l’app chiusa (su Android, con l’app installata). Su iPhone gli avvisi arrivano solo mentre l’app è aperta.</p>
 <p class="meta" style="margin:14px 0 6px">Notifiche di Matteo (facoltativo)</p>
 <p class="sub" style="font-size:14px">Le risposte ai tuoi coupon le vedi qui nell’app. Se vuoi anche una notifica a app chiusa, installa l’app gratuita ntfy e iscriviti al canale <strong id="rtopic"></strong>.</p>
 </details>
@@ -280,7 +283,7 @@ function miei(){var m=$('miei');m.textContent='';
   if(c.stato==='attesa'){var ri=el('button','ghost','Riinvia a Matteo');ri.addEventListener('click',function(){ri.disabled=true;ri.textContent='Invio…';avvisa(c).then(function(ok){ri.disabled=false;ri.textContent=ok?'Inviata di nuovo':'Non partita, riprova'})});a.appendChild(ri)}
   var x=el('button','ghost','Elimina');x.addEventListener('click',function(){MINE=MINE.filter(function(q){return q!==c});saveM();miei()});a.appendChild(x);
   d.appendChild(a);d.appendChild(er);r.appendChild(d);m.appendChild(r)})}
-function toast(m){var t=el('div','toast',m);t.addEventListener('click',function(){t.remove()});document.body.appendChild(t);setTimeout(function(){t.remove()},9000)}
+function toast(m){if(document.hidden)notifica('Massaggi',m,'toast');var t=el('div','toast',m);t.addEventListener('click',function(){t.remove()});document.body.appendChild(t);setTimeout(function(){t.remove()},9000)}
 function badge(){var t=document.querySelector('.tab[data-v=crea]');if(t)t.classList.toggle('dot',MINE.some(function(c){return c.nuovo}))}
 var SEEN={},REQ={};try{SEEN=JSON.parse(localStorage.getItem('seen')||'{}');REQ=JSON.parse(localStorage.getItem('req')||'{}')}catch(e){}
 function ora(t){var d=new Date(t);return('0'+d.getHours()).slice(-2)+':'+('0'+d.getMinutes()).slice(-2)}
@@ -301,7 +304,7 @@ var SET={rem:true,sera:'auto'};try{var _s=JSON.parse(localStorage.getItem('imp')
 function saveSet(){try{localStorage.setItem('imp',JSON.stringify(SET))}catch(e){}}
 try{if(!localStorage.getItem('first'))localStorage.setItem('first',Date.now())}catch(e){}
 (function(){var P={},_s=salva;Object.keys(st).forEach(function(k){P[k]=1});salva=function(){var nuovo=false;Object.keys(st).forEach(function(k){if(!P[k]){P[k]=1;REQ[k]=Date.now();delete SEEN[k];nuovo=true}});Object.keys(P).forEach(function(k){if(!st[k])delete P[k]});
- if(nuovo){try{localStorage.setItem('last',Date.now());localStorage.setItem('req',JSON.stringify(REQ));localStorage.setItem('seen',JSON.stringify(SEEN))}catch(e){}}_s()}})();
+ if(nuovo){try{localStorage.setItem('last',Date.now());localStorage.setItem('req',JSON.stringify(REQ));localStorage.setItem('seen',JSON.stringify(SEEN))}catch(e){}salvaStato()}_s()}})();
 function sole(d){var R=Math.PI/180,lat=41*R,lon=16,N=Math.floor((d-Date.UTC(d.getUTCFullYear(),0,0))/864e5),g=2*Math.PI/365*(N-1),
  eq=229.18*(0.000075+0.001868*Math.cos(g)-0.032077*Math.sin(g)-0.014615*Math.cos(2*g)-0.040849*Math.sin(2*g)),
  dc=0.006918-0.399912*Math.cos(g)+0.070257*Math.sin(g)-0.006758*Math.cos(2*g)+0.000907*Math.sin(2*g)-0.002697*Math.cos(3*g)+0.00148*Math.sin(3*g),
@@ -310,13 +313,22 @@ function sole(d){var R=Math.PI/180,lat=41*R,lon=16,N=Math.floor((d-Date.UTC(d.ge
 function notte(){var t=Date.now(),x=sole(new Date(t));return t>x[1]||t<x[0]}
 function applicaSera(){var on=SET.sera==='on'||(SET.sera==='auto'&&notte());document.documentElement.toggleAttribute('data-sera',on)}
 function lenta(){if(!document.getAnimations)return;var on=document.documentElement.hasAttribute('data-sera');document.getAnimations().forEach(function(a){try{var tg=a.effect&&a.effect.target;if(tg&&tg.closest&&tg.closest('#intro'))return;a.playbackRate=on?.55:1}catch(e){}})}
-function promemoria(){var r=$('rem');if(!SET.rem){r.hidden=true;return}
+function promemoria(){salvaStato();var r=$('rem');if(!SET.rem){r.hidden=true;return}
  var left=B.filter(function(b){return !st[b.code]}).length,last=0,sn=0;try{last=+localStorage.getItem('last')||+localStorage.getItem('first')||Date.now();sn=+localStorage.getItem('snooze')||0}catch(e){}
  if(left&&(Date.now()-last)/864e5>=21&&Date.now()>sn){$('remt').textContent='Hai ancora '+left+(left===1?' buono':' buoni')+' da riscuotere. Quando ti va, senza fretta.';r.hidden=false}else r.hidden=true}
 function impost(){var c=$('serachips');c.textContent='';[['auto','Automatico'],['on','Sempre'],['off','Mai']].forEach(function(o){var b=el('button','chip'+(SET.sera===o[0]?' on':''),o[1]);b.addEventListener('click',function(){SET.sera=o[0];saveSet();applicaSera();impost()});c.appendChild(b)});$('remtg').checked=SET.rem;$('rtopic').textContent=RESP}
 $('remtg').addEventListener('change',function(){SET.rem=this.checked;saveSet();promemoria()});
-$('remok').addEventListener('click',function(){try{localStorage.setItem('snooze',Date.now()+14*864e5)}catch(e){}$('rem').hidden=true});
-$('remno').addEventListener('click',function(){SET.rem=false;saveSet();$('remtg').checked=false;$('rem').hidden=true});
+$('remok').addEventListener('click',function(){try{localStorage.setItem('snooze',Date.now()+14*864e5)}catch(e){}salvaStato();$('rem').hidden=true});
+$('remno').addEventListener('click',function(){SET.rem=false;saveSet();$('remtg').checked=false;salvaStato();$('rem').hidden=true});
+function stPerm(){return !('Notification' in window)?'Questo browser non supporta gli avvisi.':Notification.permission==='granted'?'Avvisi attivi su questo telefono ✓':Notification.permission==='denied'?'Avvisi bloccati dal telefono: puoi riattivarli dalle impostazioni del browser.':'Avvisi non ancora attivati.'}
+function permesso(){return new Promise(function(ok){try{if(!('Notification' in window)){ok('assente');return}if(Notification.permission!=='default'){ok(Notification.permission);return}var p=Notification.requestPermission(function(x){ok(x)});if(p&&p.then)p.then(ok)}catch(e){ok('assente')}})}
+function notifica(titolo,corpo,tag){try{if(!('Notification' in window)||Notification.permission!=='granted')return;
+ if('serviceWorker' in navigator)navigator.serviceWorker.ready.then(function(r){return r.showNotification(titolo,{body:corpo,tag:tag,icon:'icons/icon-192.png',badge:'icons/icon-192.png'})}).catch(function(){try{new Notification(titolo,{body:corpo})}catch(e){}});else new Notification(titolo,{body:corpo})}catch(e){}}
+function baseUso(){var l=0,f=0,sn=0;try{l=+localStorage.getItem('last')||0;f=+localStorage.getItem('first')||0;sn=+localStorage.getItem('snooze')||0}catch(e){}return Math.max(l||f||Date.now(),sn?sn-21*864e5:0)}
+function salvaStato(){try{if(!window.caches)return;caches.open('massaggi-stato').then(function(c){return c.put('stato.json',new Response(JSON.stringify({rem:!!SET.rem,giorni:21,base:baseUso(),restanti:B.filter(function(b){return !st[b.code]}).length}),{headers:{'Content-Type':'application/json'}}))}).catch(function(){})}catch(e){}}
+function regPeriodic(){try{if(!('serviceWorker' in navigator))return;navigator.serviceWorker.ready.then(function(r){if(r.periodicSync&&Notification.permission==='granted')r.periodicSync.register('promemoria',{minInterval:864e5}).catch(function(){})}).catch(function(){})}catch(e){}}
+$('avvbtn').addEventListener('click',function(){permesso().then(function(x){$('avvst').textContent=stPerm();if(x==='granted'){regPeriodic();salvaStato();notifica('Avvisi attivi','Ti scrivo solo se serve, con calma.','ok')}})});
+$('avvst').textContent=stPerm();regPeriodic();
 applicaSera();setInterval(applicaSera,6e4);setInterval(lenta,1500);impost();promemoria();
 document.addEventListener('visibilitychange',function(){if(!document.hidden){poll();promemoria();applicaSera()}});
 $('cinv').addEventListener('click',function(){var t=$('ct').value.trim(),x=$('cx').value.trim(),n=$('cnote'),b=$('cinv');
