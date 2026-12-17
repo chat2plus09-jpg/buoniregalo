@@ -1,4 +1,4 @@
-const CACHE = 'massaggi-vmassaggi-v22';
+const CACHE = 'massaggi-vmassaggi-vmassaggi-v22';
 const STATO = 'massaggi-stato';
 const FILES = ['./', './index.html', './autorizza.html', './visto.html', './manifest.webmanifest',
   './icons/icon-192.png', './icons/icon-512.png', './icons/icon-maskable-512.png', './icons/apple-touch-icon.png'];
