@@ -281,6 +281,7 @@ function miei(){var m=$('miei');m.textContent='';
   d.appendChild(el('span',st[1],st[0]));var a=el('div','acts'),er=el('p','err');a.style.marginTop='8px';er.style.margin='6px 0 0';
   if(!c.usato&&c.stato==='pronto'){var u=el('button',null,'Usa questo coupon');u.addEventListener('click',function(){u.disabled=true;u.textContent='Invio…';pub({topic:TOPIC,title:'Coupon riscosso',message:'Eliana usa il suo coupon: '+c.t+' — '+c.x,priority:4,tags:['tada']}).then(function(ok){if(ok){c.usato=oggi();saveM();try{localStorage.setItem('last',Date.now())}catch(e){}boom();miei()}else{u.disabled=false;u.textContent='Usa questo coupon';er.textContent='Notifica non partita, riprova.'}})});a.appendChild(u)}
   if(c.stato==='attesa'){var ri=el('button','ghost','Riinvia a Matteo');ri.addEventListener('click',function(){ri.disabled=true;ri.textContent='Invio…';avvisa(c).then(function(ok){ri.disabled=false;ri.textContent=ok?'Inviata di nuovo':'Non partita: '+(NERR||'riprova')})});a.appendChild(ri)}
+  if(c.stato==='attesa'){var ap=el('button',null,'Matteo ha approvato');ap.addEventListener('click',function(){if(confirm('Matteo ti ha dato il consenso in chat?')){c.stato='pronto';c.ok=1;saveM();miei()}});a.appendChild(ap)}
   var x=el('button','ghost','Elimina');x.addEventListener('click',function(){MINE=MINE.filter(function(q){return q!==c});saveM();miei()});a.appendChild(x);
   d.appendChild(a);d.appendChild(er);r.appendChild(d);m.appendChild(r)})}
 function toast(m){if(document.hidden)notifica('Massaggi',m,'toast');var t=el('div','toast',m);t.addEventListener('click',function(){t.remove()});document.body.appendChild(t);setTimeout(function(){t.remove()},9000)}
@@ -404,21 +405,12 @@ function boom(){
  $('okios').addEventListener('click',function(){$('ios').hidden=true;try{localStorage.setItem('ios','1')}catch(e){}});
 })();
 var NERR='';
+// Invio tramite WhatsApp: va chiamato direttamente da un clic
 function ntfyPost(o){
- var ctrl=window.AbortController?new AbortController():null,tm=setTimeout(function(){if(ctrl)ctrl.abort()},9000);
- return fetch('https://ntfy.sh/',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(o),signal:ctrl?ctrl.signal:undefined})
-  .then(function(r){clearTimeout(tm);if(r.ok){NERR='';return true}NERR='ntfy ha risposto '+r.status;return false})
-  .catch(function(e){clearTimeout(tm);if(e&&e.name==='AbortError'){NERR='la rete non risponde (tempo scaduto)';return false}return ntfySemplice(o)})}
-// Secondo tentativo senza preflight CORS: niente header personalizzati, i dati vanno nell'indirizzo
-function ntfySemplice(o){
- var q=[];['title','priority','tags','click','actions'].forEach(function(k){var v=o[k];if(v===undefined)return;if(k==='actions')v=JSON.stringify(v);else if(k==='tags')v=v.join(',');q.push(k+'='+encodeURIComponent(v))});
- return fetch('https://ntfy.sh/'+o.topic+'?'+q.join('&'),{method:'POST',body:o.message})
-  .then(function(r){NERR=r.ok?'':'ntfy ha risposto '+r.status;return r.ok})
-  .catch(function(){NERR='la rete blocca ntfy.sh: estensione, firewall o offline';return false})}
-function invia(testo,id){
- var o={topic:TOPIC,title:'Massaggio richiesto',message:testo,priority:4,tags:['lion'],click:id&&location.protocol==='https:'?BASE+'visto.html?i='+encodeURIComponent(id):undefined};
- return ntfyPost(o).then(function(ok){if(ok||!/risposto 4/.test(NERR))return ok;return ntfyPost({topic:TOPIC,title:o.title,message:testo,priority:4})});
-}
+ var u=href({}).split('?')[0]+'?text='+encodeURIComponent(o.message);
+ var w=window.open(u,'_blank');if(!w)location.href=u;
+ return Promise.resolve(true)}
+function invia(testo){return ntfyPost({message:testo})}
 function wa(b,onclick){var l=el('a','btn ghost','Non è arrivata? Manda il messaggio su WhatsApp');l.href=href(b);l.target='_blank';l.rel='noopener';l.style.marginTop='10px';l.addEventListener('click',onclick);return l}
 function esito(){
  var o=$('esito');o.textContent='';var v=$('cod').value;if(!v.trim()){o.appendChild(el('p','err','Scrivi il codice che trovi sul buono.'));$('cod').focus();return}
@@ -440,8 +432,8 @@ inv.addEventListener('click',function(){
   invia(testo(b),b.code).then(function(ok){
     if(ok){
       st[b.code]=oggi();salva();o.textContent='';boom();
-      o.appendChild(el('p','meta','Notifica inviata a Matteo ✓'));var vs=el('p','vis');vs.setAttribute('data-c',b.code);vs.textContent=statoVisto(b.code);o.appendChild(vs);
-      o.appendChild(el('p',null,'Se non risponde, puoi mandargli anche il messaggio.'));
+      o.appendChild(el('p','meta','Si è aperto WhatsApp: premi invio per mandarlo a Matteo.'));var vs=el('p','vis');vs.setAttribute('data-c',b.code);vs.textContent=statoVisto(b.code);o.appendChild(vs);
+      o.appendChild(el('p',null,'Se non si è aperto, usa il pulsante qui sotto.'));
       var w=wa(b,function(){});var ac=el('div','acts');ac.appendChild(w);
       var r=el('button','ghost','Annulla richiesta');r.addEventListener('click',function(){delete st[b.code];salva();tkt.remove();liste()});ac.appendChild(r);
       o.appendChild(ac);liste();
