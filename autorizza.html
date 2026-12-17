@@ -25,7 +25,7 @@ button.ghost{background:transparent;color:var(--muted);border:1px solid var(--li
 <p id="es" role="status"></p>
 </div>
 <script>
-var PINH='ef5839d610a3567ed8e2b6df29dce544e3fb9ffbaf45f507b3a69fbc5e81f507',RESP='risposte-49ea6c8bb30a',P=new URLSearchParams(location.search),id=P.get('i'),t=P.get('t'),x=P.get('x'),$=function(i){return document.getElementById(i)};
+var PINH='ef5839d610a3567ed8e2b6df29dce544e3fb9ffbaf45f507b3a69fbc5e81f507',RESP='risposte-matteo-4d81e5',P=new URLSearchParams(location.search),id=P.get('i'),t=P.get('t'),x=P.get('x'),$=function(i){return document.getElementById(i)};
 function sha(s){return crypto.subtle.digest('SHA-256',new TextEncoder().encode(s)).then(function(b){return Array.from(new Uint8Array(b)).map(function(v){return v.toString(16).padStart(2,'0')}).join('')})}
 function msg(m,c){var e=$('es');e.textContent=m;e.className=c||''}
 if(!id||!t){$('box').innerHTML='<h2>Link non valido</h2><p class="sub">Apri la richiesta toccando di nuovo la notifica.</p>'}
