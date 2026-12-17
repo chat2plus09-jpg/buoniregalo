@@ -179,6 +179,7 @@ textarea{width:100%;font:400 16px/1.4 'Nunito Sans',system-ui,sans-serif;padding
 <p class="sub" style="font-size:14px">Dopo il tramonto la pagina si scalda e le animazioni rallentano.</p>
 <p class="meta" style="margin:14px 0 6px">Avvisi sul telefono (facoltativo)</p>
 <div class="chips"><button class="chip" id="avvbtn">Attiva gli avvisi</button></div><p class="sub" id="avvst" style="font-size:14px"></p>
+<p class="meta" style="margin:14px 0 6px">Se la notifica non parte</p><div class="chips"><button class="chip" id="diag">Controlla la connessione</button></div><p class="sub" id="diagt" style="font-size:14px" role="status"></p>
 <p class="sub" style="font-size:14px">Con gli avvisi attivi, il promemoria gentile arriva anche con l’app chiusa (su Android, con l’app installata). Su iPhone gli avvisi arrivano solo mentre l’app è aperta.</p>
 <p class="meta" style="margin:14px 0 6px">Notifiche di Matteo (facoltativo)</p>
 <p class="sub" style="font-size:14px">Le risposte ai tuoi coupon le vedi qui nell’app. Se vuoi anche una notifica a app chiusa, installa l’app gratuita ntfy e iscriviti al canale <strong id="rtopic"></strong>.</p>
@@ -268,8 +269,7 @@ var RESP='risposte-49ea6c8bb30a',BASE=location.origin+location.pathname.replace(
 var MINE=[];try{MINE=JSON.parse(localStorage.getItem('mine')||'[]')}catch(e){}
 MINE.forEach(function(c){if(!c.ok&&!c.usato&&c.stato==='pronto')c.stato='attesa'});
 function saveM(){try{localStorage.setItem('mine',JSON.stringify(MINE))}catch(e){}}
-function pub(o){var r=fetch('https://ntfy.sh/',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(o)}).then(function(r){return r.ok}).catch(function(){return false});
- return Promise.race([r,new Promise(function(x){setTimeout(function(){x(false)},8000)})])}
+function pub(o){return ntfyPost(o)}
 function avvisa(c){return pub({topic:TOPIC,title:'Coupon da autorizzare',message:'Eliana propone un coupon intimo: '+c.t+' — '+c.x+'\nServe il tuo consenso.',priority:4,tags:['lock'],
  click:BASE+'autorizza.html?i='+c.id+'&t='+encodeURIComponent(c.t)+'&x='+encodeURIComponent(c.x),
  actions:[{action:'http',label:'Approva',url:'https://ntfy.sh/'+RESP,method:'POST',headers:{Title:'Matteo ha dato il consenso',Tags:'white_check_mark'},body:'Via libera al coupon «'+c.t+'» [ok:'+c.id+']',clear:true},{action:'http',label:'Rifiuta',url:'https://ntfy.sh/'+RESP,method:'POST',headers:{Title:'Matteo non ha dato il consenso',Tags:'no_entry'},body:'Coupon «'+c.t+'» non approvato [no:'+c.id+']',clear:true}]})}
@@ -280,7 +280,7 @@ function miei(){var m=$('miei');m.textContent='';
   var st=c.usato?['Usato il '+c.usato,'badge']:c.stato==='attesa'?[c.visto?'Visto da Matteo alle '+ora(c.visto)+', in attesa del consenso':'In attesa del consenso di Matteo','badge']:c.stato==='rifiutato'?['Matteo non ha dato il consenso','badge no']:['Consenso dato: pronto da usare','badge ok2'];
   d.appendChild(el('span',st[1],st[0]));var a=el('div','acts'),er=el('p','err');a.style.marginTop='8px';er.style.margin='6px 0 0';
   if(!c.usato&&c.stato==='pronto'){var u=el('button',null,'Usa questo coupon');u.addEventListener('click',function(){u.disabled=true;u.textContent='Invio…';pub({topic:TOPIC,title:'Coupon riscosso',message:'Eliana usa il suo coupon: '+c.t+' — '+c.x,priority:4,tags:['tada']}).then(function(ok){if(ok){c.usato=oggi();saveM();try{localStorage.setItem('last',Date.now())}catch(e){}boom();miei()}else{u.disabled=false;u.textContent='Usa questo coupon';er.textContent='Notifica non partita, riprova.'}})});a.appendChild(u)}
-  if(c.stato==='attesa'){var ri=el('button','ghost','Riinvia a Matteo');ri.addEventListener('click',function(){ri.disabled=true;ri.textContent='Invio…';avvisa(c).then(function(ok){ri.disabled=false;ri.textContent=ok?'Inviata di nuovo':'Non partita, riprova'})});a.appendChild(ri)}
+  if(c.stato==='attesa'){var ri=el('button','ghost','Riinvia a Matteo');ri.addEventListener('click',function(){ri.disabled=true;ri.textContent='Invio…';avvisa(c).then(function(ok){ri.disabled=false;ri.textContent=ok?'Inviata di nuovo':'Non partita: '+(NERR||'riprova')})});a.appendChild(ri)}
   var x=el('button','ghost','Elimina');x.addEventListener('click',function(){MINE=MINE.filter(function(q){return q!==c});saveM();miei()});a.appendChild(x);
   d.appendChild(a);d.appendChild(er);r.appendChild(d);m.appendChild(r)})}
 function toast(m){if(document.hidden)notifica('Massaggi',m,'toast');var t=el('div','toast',m);t.addEventListener('click',function(){t.remove()});document.body.appendChild(t);setTimeout(function(){t.remove()},9000)}
@@ -317,6 +317,9 @@ function promemoria(){salvaStato();var r=$('rem');if(!SET.rem){r.hidden=true;ret
  var left=B.filter(function(b){return !st[b.code]}).length,last=0,sn=0;try{last=+localStorage.getItem('last')||+localStorage.getItem('first')||Date.now();sn=+localStorage.getItem('snooze')||0}catch(e){}
  if(left&&(Date.now()-last)/864e5>=21&&Date.now()>sn){$('remt').textContent='Hai ancora '+left+(left===1?' buono':' buoni')+' da riscuotere. Quando ti va, senza fretta.';r.hidden=false}else r.hidden=true}
 function impost(){var c=$('serachips');c.textContent='';[['auto','Automatico'],['on','Sempre'],['off','Mai']].forEach(function(o){var b=el('button','chip'+(SET.sera===o[0]?' on':''),o[1]);b.addEventListener('click',function(){SET.sera=o[0];saveSet();applicaSera();impost()});c.appendChild(b)});$('remtg').checked=SET.rem;$('rtopic').textContent=RESP}
+$('diag').addEventListener('click',function(){var t=$('diagt'),i0=Date.now();t.textContent='Controllo…';
+ fetch('https://ntfy.sh/v1/health',{cache:'no-store'}).then(function(r){return r.json()}).then(function(j){t.textContent=j&&j.healthy?'Connessione con le notifiche: ok ✓ ('+(Date.now()-i0)+' ms). Se non parte lo stesso, scrivimi cosa leggi sotto il pulsante.':'ntfy risponde ma non è in salute: riprova tra poco.'})
+ .catch(function(){t.textContent='Non riesco a raggiungere ntfy.sh: la rete, un blocco annunci o un firewall lo impedisce.'})});
 $('remtg').addEventListener('change',function(){SET.rem=this.checked;saveSet();promemoria()});
 $('remok').addEventListener('click',function(){try{localStorage.setItem('snooze',Date.now()+14*864e5)}catch(e){}salvaStato();$('rem').hidden=true});
 $('remno').addEventListener('click',function(){SET.rem=false;saveSet();$('remtg').checked=false;salvaStato();$('rem').hidden=true});
@@ -400,10 +403,15 @@ function boom(){
  if(ios&&!vis)$('ios').hidden=false;
  $('okios').addEventListener('click',function(){$('ios').hidden=true;try{localStorage.setItem('ios','1')}catch(e){}});
 })();
+var NERR='';
+function ntfyPost(o){
+ var ctrl=window.AbortController?new AbortController():null,tm=setTimeout(function(){if(ctrl)ctrl.abort()},9000);
+ return fetch('https://ntfy.sh/',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(o),signal:ctrl?ctrl.signal:undefined})
+  .then(function(r){clearTimeout(tm);if(r.ok){NERR='';return true}NERR='ntfy ha risposto '+r.status;return false})
+  .catch(function(e){clearTimeout(tm);NERR=(e&&e.name==='AbortError')?'la rete non risponde (tempo scaduto)':'la rete blocca ntfy.sh: estensione, firewall o offline';return false})}
 function invia(testo,id){
-  var req=fetch('https://ntfy.sh/',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({topic:TOPIC,title:'Massaggio richiesto',message:testo,priority:4,tags:['lion'],click:id?BASE+'visto.html?i='+encodeURIComponent(id):undefined})}).then(function(r){return r.ok}).catch(function(){return false});
-  var to=new Promise(function(res){setTimeout(function(){res(false)},8000)});
-  return Promise.race([req,to]);
+ var o={topic:TOPIC,title:'Massaggio richiesto',message:testo,priority:4,tags:['lion'],click:id&&location.protocol==='https:'?BASE+'visto.html?i='+encodeURIComponent(id):undefined};
+ return ntfyPost(o).then(function(ok){if(ok||!/risposto 4/.test(NERR))return ok;return ntfyPost({topic:TOPIC,title:o.title,message:testo,priority:4})});
 }
 function wa(b,onclick){var l=el('a','btn ghost','Non è arrivata? Manda il messaggio su WhatsApp');l.href=href(b);l.target='_blank';l.rel='noopener';l.style.marginTop='10px';l.addEventListener('click',onclick);return l}
 function esito(){
@@ -434,7 +442,7 @@ inv.addEventListener('click',function(){
     }else{
       inv.disabled=false;inv.textContent='Riprova';
       var e=o.querySelector('.err');if(e)e.remove();
-      o.appendChild(el('p','err','La notifica non è partita. Riprova, oppure manda il messaggio su WhatsApp.'));
+      o.appendChild(el('p','err','La notifica non è partita ('+(NERR||'motivo sconosciuto')+'). Riprova, oppure manda il messaggio su WhatsApp.'));
       var w=wa(b,function(){st[b.code]=oggi();salva();o.textContent='';o.appendChild(el('p','meta','Richiesta segnata. Se WhatsApp non si è aperto, annulla e riprova.'));var r=el('button','ghost','Annulla richiesta');r.addEventListener('click',function(){delete st[b.code];salva();tkt.remove();liste()});o.appendChild(r);liste()});
       o.appendChild(w);
     }
@@ -450,7 +458,7 @@ if("serviceWorker" in navigator){window.addEventListener("load",function(){navig
 function sha(s){return crypto.subtle.digest('SHA-256',new TextEncoder().encode(s)).then(function(b){return Array.from(new Uint8Array(b)).map(function(x){return x.toString(16).padStart(2,'0')}).join('')})}
 var HU={"MS-J8PC": "158f8e00276abf3987c5f82e6a76b0680f0dbac31ada5f85a18481b20158f583", "MS-D8R3": "f457c433620cb6fe3734e24a4f43cbc23e4bd3bf86148b710b2aa9e2d9864136", "MS-99RV": "8d64a6a189bb58de0b6de8a4740c53582fd878257b47c2137200fdfd95eca9c7", "MS-QYG3": "c6f5ced9f1a039ada9e30cc68f75bcfc388c06192678ca7de9c65fc6e11a40d1", "MS-SD7J": "606d86deead072a0409f4de74352963274077fffc2ef87ba21ca16a1bc291960", "MS-Y6PN": "318d25e7bdc768d35cf7e37a2dbb613bf32a558a7d22d438d3e210cdf93f2644", "MS-3APC": "e5c83fcf963a6c87be84740283bcfc9382f349da7e67622455e4e4d574900e25", "MS-K35T": "72b774c4737eff8b6fb8e5af117d7005cd4a82585b1c56d90f49112976967517", "MS-9Q89": "31d25bac678da89a2de233a19680ccbd7c73911360be1a5923ea1e8fba4ccd0f", "MS-VRTJ": "5138aef4dfb49dd10e354db048947756e2418aeb66e87cb814d6d5c2a5011cfe", "MS-UJFM": "44779e23d8000887ce7ecad1199766cf413a6c062ddd061bb86c23538e4c4f9c", "MS-J4T2": "02816428c324c526264a39b10da3b6a57224a7f782cc190bf92c94b094fda7d1", "MS-Q846": "c9054157abd783b28afcd43ffd70398d4dac6fd1aa3399c0a8a50900958008ec", "MS-KYCF": "e8e64b86d1f51d88d8a7c4a8bdb649181cbe50e4d9f16430e321badb4b692d7d", "MS-7Y4B": "8a1689082a445cc09475a1e44fba2ea129e4a204d229ff5acf1f840598495e81", "MS-7GCN": "1c4b1a4801f0141575ca9c9062f394e3eba8e6dd2a0dfd137cc7d8e45b7b325a", "MS-VAQE": "c3ce1b6ec886aec339487ef8a22eb87dad452e4de4e0d46c6bbf4336f9930523", "MS-REMP": "3541bf4ec2abe47f134a6d88dfee31fde45ec2569ab7769d98b9cbf9d53d05aa", "MS-E2K4": "f2399a4a6b704a4c8d0cf024bff428290dfa9e5652783fa453a608fe9939537b", "MS-42BW": "4727d9f0cbc3cde0ae25341e76270965f3b1c7aa9333857553687ca6b0dfd20f", "MS-97H5": "81e62b3e0cf9eb878ba6b360a49be59d690e11e02c94c3c6215225876230b7d1", "MS-K9UT": "1bfa91dea54441e647b05bee1ea65310716befb533379077124b062637679f3b", "MS-C6XE": "ddb1cc0f3122cc5202ba5f979f47be9d2403c408e3277e0189766b5bba597356", "MS-TTCW": "ff21e414f81bad526b97cbbe56b6918d5f7ebb5b0a47798ea7215a95867010e3"};
 var USM={};try{USM=JSON.parse(localStorage.getItem('usatiM')||'{}')}catch(e){}
-var SBL=null;
+var SBL=null,NOTA='';
 function saveU(){try{localStorage.setItem('usatiM',JSON.stringify(USM))}catch(e){}}
 function usato(b){return !!(st[b.code]||USM[b.code])}
 function quando(b){var t=USM[b.code];if(t)return 'richiesto il '+new Date(t).toLocaleDateString('it-IT',{day:'numeric',month:'long'})+' alle '+ora(t);return st[b.code]?'riscosso il '+st[b.code]:''}
@@ -459,7 +467,7 @@ function storico(){return fetch('https://ntfy.sh/'+TOPIC+'/json?poll=1&since=all
   if(m.event!=='message'||!/Massaggio richiesto/.test(m.title||''))return;
   var x=/(MS-[A-Z0-9]{4})/.exec((m.click||'')+' '+(m.message||''));
   if(x&&B.some(function(b){return b.code===x[1]})&&!USM[x[1]]){USM[x[1]]=(m.time?m.time*1000:Date.now());n++}});
- if(n)saveU();return n}).catch(function(){return 0})}
+ if(n)saveU();return n}).catch(function(){return -1})}
 function linkSblocco(b,pin){return sha('sblocca:'+pin+':'+b.code).then(function(h){return BASE+'?sblocca='+b.code+'.'+h.slice(0,10)})}
 function avvisaSblocco(b){return fetch('https://ntfy.sh/'+RESP,{method:'POST',headers:{Title:'Matteo ha riattivato un buono',Tags:'unlock'},body:'Matteo ha riattivato il buono «'+b.t+'» [sblocca:'+b.code+']'}).catch(function(){})}
 function sbloccaUno(b,pin,a){delete st[b.code];delete USM[b.code];salva();saveU();liste();avvisaSblocco(b);
@@ -477,12 +485,12 @@ function area(a,pin){
  a.textContent='';
  var n=el('div','msg');n.appendChild(el('strong',null,'Notifiche'));n.appendChild(el('br'));
  n.appendChild(document.createTextNode('Installa l’app gratuita ntfy, tocca + e iscriviti al canale: '));n.appendChild(el('strong',null,TOPIC));
- var pr=el('button','ghost','Invia notifica di prova');pr.style.marginTop='10px';pr.addEventListener('click',function(){pr.textContent='Invio…';invia('Prova: le notifiche funzionano ✓').then(function(ok){pr.textContent=ok?'Inviata ✓':'Non partita, riprova'})});
+ var pr=el('button','ghost','Invia notifica di prova');pr.style.marginTop='10px';pr.addEventListener('click',function(){pr.textContent='Invio…';invia('Prova: le notifiche funzionano ✓').then(function(ok){pr.textContent=ok?'Inviata ✓':'Non partita: '+(NERR||'riprova')})});
  n.appendChild(el('br'));n.appendChild(pr);a.appendChild(n);
  if(SBL){var s=el('div','msg');s.appendChild(el('strong',null,'Buono «'+SBL.b.t+'» riattivato'));s.appendChild(el('br'));s.appendChild(document.createTextNode('Eliana lo riceve appena apre l’app (entro 12 ore). Per esserne sicuro, mandale il link:'));
   var w=el('a','btn','Manda il link su WhatsApp');w.href='https://wa.me/?text='+encodeURIComponent('Ho riattivato il tuo buono «'+SBL.b.t+'». Toccando questo link torna disponibile: '+SBL.u);w.target='_blank';w.rel='noopener';w.style.marginTop='10px';s.appendChild(el('br'));s.appendChild(w);a.appendChild(s)}
  var nu=B.filter(usato).length;a.appendChild(el('p','meta','Buoni usati da Eliana: '+nu+' su '+B.length));
- var ag=el('button','ghost','Aggiorna dalle notifiche ricevute');ag.style.marginBottom='8px';ag.addEventListener('click',function(){ag.textContent='Controllo…';storico().then(function(){area(a,pin)})});a.appendChild(ag);
+ var ag=el('button','ghost','Aggiorna dalle notifiche ricevute');ag.style.marginBottom='8px';ag.addEventListener('click',function(){ag.textContent='Controllo…';storico().then(function(n){NOTA=n<0?'Non riesco a leggere le notifiche: controlla la rete.':n>0?'Trovate '+n+(n===1?' nuova richiesta':' nuove richieste')+' nelle ultime 12 ore.':'Nessuna nuova richiesta nelle ultime 12 ore (ntfy le conserva circa 12 ore).';area(a,pin)})});if(NOTA)a.appendChild(el('p','meta',NOTA));a.appendChild(ag);
  var dt=el('details');dt.appendChild(el('summary',null,'Tutti i codici'));
  B.forEach(function(b){var u=usato(b),r=el('div','it'+(u?' off':''));r.appendChild(ic('ic',b));var d=el('div');d.appendChild(el('strong',null,b.t));d.appendChild(el('br'));d.appendChild(el('span',null,b.code+(u?' · '+quando(b):'')));r.appendChild(d);
   if(!u){var sg=el('button','ghost','Segna usato');sg.style.marginLeft='auto';sg.addEventListener('click',function(){USM[b.code]=Date.now();saveU();area(a,pin)});r.appendChild(sg)}
@@ -498,7 +506,7 @@ function area(a,pin){
 $('entra').addEventListener('click',function(){
  var a=$('area');a.textContent='';
  if(!(window.crypto&&crypto.subtle)){a.appendChild(el('p','err','Non disponibile su questo browser.'));return}
- var pin=$('pin').value.trim();sha(pin).then(function(h){if(h!==PINH){a.appendChild(el('p','err','PIN non corretto.'));return}area(a,pin);storico().then(function(n){if(n)area(a,pin)})});
+ var pin=$('pin').value.trim();sha(pin).then(function(h){if(h!==PINH){a.appendChild(el('p','err','PIN non corretto.'));return}area(a,pin);storico().then(function(n){if(n>0)area(a,pin)})});
 });
 
 </script>
