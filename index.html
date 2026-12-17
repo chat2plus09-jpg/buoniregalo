@@ -405,13 +405,50 @@ function boom(){
  $('okios').addEventListener('click',function(){$('ios').hidden=true;try{localStorage.setItem('ios','1')}catch(e){}});
 })();
 var NERR='';
-// Invio tramite WhatsApp: va chiamato direttamente da un clic
+var WORKER_URL='https://notifiche-buoni.chat2plus09.workers.dev';
+var APP_KEY='chiaveBuoni2026';
+
 function ntfyPost(o){
- var u=href({}).split('?')[0]+'?text='+encodeURIComponent(o.message);
- var w=window.open(u,'_blank');if(!w)location.href=u;
- return Promise.resolve(true)}
-function invia(testo){return ntfyPost({message:testo})}
-function wa(b,onclick){var l=el('a','btn ghost','Non è arrivata? Manda il messaggio su WhatsApp');l.href=href(b);l.target='_blank';l.rel='noopener';l.style.marginTop='10px';l.addEventListener('click',onclick);return l}
+  var testoMsg=(o.title?o.title+': ':'')+(o.message||'');
+  return fetch(WORKER_URL,{
+    method:'POST',
+    headers:{
+      'Content-Type':'application/json',
+      'X-App-Key':APP_KEY
+    },
+    body:JSON.stringify({messaggio:testoMsg})
+  }).then(function(r){
+    if(!r.ok){
+      NERR='errore '+r.status;
+      return false;
+    }
+    return r.json().then(function(d){
+      if(!d||!d.ok){
+        NERR='Telegram non ha confermato';
+        return false;
+      }
+      NERR='';
+      return true;
+    });
+  }).catch(function(){
+    NERR='rete o blocco connessione';
+    return false;
+  });
+}
+
+function invia(testo){
+  return ntfyPost({title:'Richiesta massaggio',message:testo});
+}
+
+function wa(b,onclick){
+  var l=el('a','btn ghost','Non è arrivata? Manda il messaggio su WhatsApp');
+  l.href=href(b);
+  l.target='_blank';
+  l.rel='noopener';
+  l.style.marginTop='10px';
+  l.addEventListener('click',onclick);
+  return l;
+}
 function esito(){
  var o=$('esito');o.textContent='';var v=$('cod').value;if(!v.trim()){o.appendChild(el('p','err','Scrivi il codice che trovi sul buono.'));$('cod').focus();return}
  var b=find(v);
@@ -432,8 +469,8 @@ inv.addEventListener('click',function(){
   invia(testo(b),b.code).then(function(ok){
     if(ok){
       st[b.code]=oggi();salva();o.textContent='';boom();
-      o.appendChild(el('p','meta','Si è aperto WhatsApp: premi invio per mandarlo a Matteo.'));var vs=el('p','vis');vs.setAttribute('data-c',b.code);vs.textContent=statoVisto(b.code);o.appendChild(vs);
-      o.appendChild(el('p',null,'Se non si è aperto, usa il pulsante qui sotto.'));
+      o.appendChild(el('p','meta','Richiesta inviata a Matteo su Telegram!'));var vs=el('p','vis');vs.setAttribute('data-c',b.code);vs.textContent=statoVisto(b.code);o.appendChild(vs);
+      o.appendChild(el('p',null,'Se preferisci, puoi mandare il messaggio anche su WhatsApp qui sotto.'));
       var w=wa(b,function(){});var ac=el('div','acts');ac.appendChild(w);
       var r=el('button','ghost','Annulla richiesta');r.addEventListener('click',function(){delete st[b.code];salva();tkt.remove();liste()});ac.appendChild(r);
       o.appendChild(ac);liste();
