@@ -406,7 +406,8 @@ function boom(){
 var NERR='';
 function ntfyPost(o){
  var ctrl=window.AbortController?new AbortController():null,tm=setTimeout(function(){if(ctrl)ctrl.abort()},9000);
- return fetch('https://ntfy.sh/',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(o),signal:ctrl?ctrl.signal:undefined})
+ var top=o.topic||TOPIC;
+ return fetch('https://ntfy.sh/'+top,{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(o),signal:ctrl?ctrl.signal:undefined})
   .then(function(r){clearTimeout(tm);if(r.ok){NERR='';return true}NERR='ntfy ha risposto '+r.status;return false})
   .catch(function(e){clearTimeout(tm);NERR=(e&&e.name==='AbortError')?'la rete non risponde (tempo scaduto)':'la rete blocca ntfy.sh: estensione, firewall o offline';return false})}
 function invia(testo,id){
@@ -469,7 +470,7 @@ function storico(){return fetch('https://ntfy.sh/'+TOPIC+'/json?poll=1&since=all
   if(x&&B.some(function(b){return b.code===x[1]})&&!USM[x[1]]){USM[x[1]]=(m.time?m.time*1000:Date.now());n++}});
  if(n)saveU();return n}).catch(function(){return -1})}
 function linkSblocco(b,pin){return sha('sblocca:'+pin+':'+b.code).then(function(h){return BASE+'?sblocca='+b.code+'.'+h.slice(0,10)})}
-function avvisaSblocco(b){return fetch('https://ntfy.sh/'+RESP,{method:'POST',headers:{Title:'Matteo ha riattivato un buono',Tags:'unlock'},body:'Matteo ha riattivato il buono «'+b.t+'» [sblocca:'+b.code+']'}).catch(function(){})}
+function avvisaSblocco(b){return fetch('https://ntfy.sh/'+RESP,{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({topic:RESP,title:'Matteo ha riattivato un buono',tags:['unlock'],message:'Matteo ha riattivato il buono «'+b.t+'» [sblocca:'+b.code+']'})}).catch(function(){})}
 function sbloccaUno(b,pin,a){delete st[b.code];delete USM[b.code];salva();saveU();liste();avvisaSblocco(b);
  linkSblocco(b,pin).then(function(u){SBL={b:b,u:u};area(a,pin)})}
 function applicaSblocco(code){var b=B.filter(function(x){return x.code===code})[0];if(!b||!st[code])return false;delete st[code];salva();liste();toast('Matteo ha riattivato il buono «'+b.t+'»: puoi riscuoterlo di nuovo.');return true}
