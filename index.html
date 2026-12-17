@@ -211,12 +211,11 @@ var TOPIC='massaggi-f19342f284ff';
 var B=[{"code": "MS-J8PC", "t": "Decontratturante schiena e spalle", "d": "30 minuti", "x": "Schiena e spalle da studentessa sotto esame: si scioglie tutto, tisana inclusa.", "z": "Schiena e spalle"}, {"code": "MS-D8R3", "t": "Svedese rilassante", "d": "30 minuti", "x": "Il classico: lento, caldo e morbido, con candele, crema e una tisana.", "z": "Tutto il corpo"}, {"code": "MS-99RV", "t": "Cervicale e nuca", "d": "20 minuti", "x": "Per il collo di chi sta ore chinata sui libri, con la borsa dell’acqua calda sulla nuca dopo.", "z": "Collo e nuca"}, {"code": "MS-QYG3", "t": "Cuoio capelluto e viso", "d": "20 minuti", "x": "Pausa totale per la testa, con tisana e luce soffusa. Telefono spento, promesso.", "z": "Testa e viso"}, {"code": "MS-SD7J", "t": "Gambe e piedi", "d": "30 minuti", "x": "Per i piedi che hanno camminato troppo e le gambe che si lamentano.", "z": "Gambe e piedi"}, {"code": "MS-Y6PN", "t": "Mani e avambracci", "d": "15 minuti", "x": "Per le mani che scrivono, ripassano e sottolineano tutto il giorno.", "z": "Mani e braccia"}, {"code": "MS-3APC", "t": "Aromaterapico", "d": "30 minuti", "x": "Candele profumate, tisana e crema a scelta: lavanda, arancio dolce o vaniglia.", "z": "Schiena e braccia"}, {"code": "MS-K35T", "t": "Impacco caldo e lombare", "d": "30 minuti", "x": "La borsa dell’acqua calda e un massaggio dolce: per i giorni in cui serve.", "z": "Lombari"}, {"code": "MS-9Q89", "t": "Massaggio completo", "d": "30 minuti", "x": "Mezz’ora dalla testa ai piedi e una tisana per finire. Trattamento da vera Leone.", "z": "Dalla testa ai piedi"}, {"code": "MS-VRTJ", "t": "Dopo l’esame", "d": "30 minuti", "x": "Vale per ogni esame, qualunque voto. Prima si riposa con una tisana, poi si festeggia.", "z": "Schiena e spalle"}, {"code": "MS-UJFM", "t": "Bonus scommessa", "d": "30 minuti", "x": "Come da scommessa del 10 novembre: il bonus massaggi si riscuote quando vuoi.", "z": "A scelta tua"}, {"code": "MS-J4T2", "t": "Jolly", "d": "30 minuti", "x": "Scegli tu il tipo e il momento. Non servono spiegazioni.", "z": "A scelta tua"}, {"code": "MS-Q846", "t": "Serata serie", "d": "20 minuti", "x": "Massaggio sul divano mentre guardi la tua serie, con un calice di vino.", "z": "Spalle e schiena"}, {"code": "MS-KYCF", "t": "Schiena da studio", "d": "20 minuti", "x": "Dopo ore sui libri: schiena e spalle da rimettere in sesto, con la borsa dell’acqua calda.", "z": "Schiena e scapole"}, {"code": "MS-7Y4B", "t": "Piedi e crema", "d": "20 minuti", "x": "Massaggio ai piedi con crema, per staccare a fine giornata.", "z": "Piedi"}, {"code": "MS-7GCN", "t": "Spalle e trapezi", "d": "15 minuti", "x": "Per il punto dove si accumula tutto lo stress.", "z": "Spalle e trapezi"}, {"code": "MS-VAQE", "t": "Lombare", "d": "20 minuti", "x": "Per la schiena bassa dopo troppe ore seduta, con la borsa dell’acqua calda sui lombari.", "z": "Schiena bassa"}, {"code": "MS-REMP", "t": "Mattina pigra", "d": "15 minuti", "x": "Massaggio a letto la domenica mattina, con la borsa dell’acqua calda sotto le coperte e senza sveglia.", "z": "Schiena"}, {"code": "MS-E2K4", "t": "Buonanotte", "d": "20 minuti", "x": "Schiena e nuca prima di dormire, a luce soffusa, con la borsa dell’acqua calda ai piedi e, se ti va, una melatonina.", "z": "Schiena e nuca"}, {"code": "MS-42BW", "t": "Candele e vaniglia", "d": "30 minuti", "x": "Luce di candela, musica bassa, un calice di vino e crema alla vaniglia.", "z": "Schiena e gambe"}, {"code": "MS-97H5", "t": "Dopo l’allenamento", "d": "20 minuti", "x": "Gambe e schiena dopo la palestra: polpacci, cosce e lombari, e una tisana.", "z": "Gambe e lombari"}, {"code": "MS-K9UT", "t": "Prima dell’esame", "d": "15 minuti", "x": "Collo e spalle e una tisana alla camomilla per scaricare l’ansia prima di entrare.", "z": "Collo e spalle"}, {"code": "MS-C6XE", "t": "Calice e spalle", "d": "15 minuti", "x": "Un calice di vino e un massaggio alle spalle mentre ti rilassi.", "z": "Spalle"}, {"code": "MS-TTCW", "t": "Vino e candele", "d": "30 minuti", "x": "Un vino scelto da me, candele accese e mezz’ora di schiena.", "z": "Schiena"}];
 var KEY='riscossi-massaggi',st={};
 try{st=JSON.parse(localStorage.getItem(KEY)||'{}')}catch(e){st={}}
-if(!st||typeof st!=='object'||Array.isArray(st))st={};
-function salva(){try{localStorage.setItem(KEY,JSON.stringify(st))}catch(e){}if(window.salvaStato)salvaStato()}
+function salva(){try{localStorage.setItem(KEY,JSON.stringify(st))}catch(e){}}
 function $(i){return document.getElementById(i)}
 function el(tag,cls,txt){var e=document.createElement(tag);if(cls)e.className=cls;if(txt!==undefined)e.textContent=txt;return e}
 function oggi(){return new Date().toLocaleDateString('it-IT',{day:'numeric',month:'long'})}
-function find(c){c=c.trim().toUpperCase().replace(/[^A-Z0-9]/g,'');if(c.length===6&&c.indexOf('MS')===0)c=c.slice(2);c='MS-'+c;return B.filter(function(b){return b.code===c})[0]}
+function find(c){c=c.trim().toUpperCase().replace(/\s+/g,'');if(c.indexOf('-')<0&&c.indexOf('MS')===0)c='MS-'+c.slice(2);return B.filter(function(b){return b.code===c})[0]}
 function messaggio(b){var z=b.z.charAt(0).toLowerCase()+b.z.slice(1);return 'Matteoooo, è arrivato il momento del mio massaggio '+b.t+', '+b.d+', zona '+z+' (codice '+b.code+'). Daiiii su muoviti! '+String.fromCodePoint(0x1F981)}
 var CUSTOM='';
 function testo(b){var c=CUSTOM.trim();return c?c+'\n\n('+b.t+', '+b.d+' · codice '+b.code+')':messaggio(b)}
@@ -228,20 +227,22 @@ function roar(){try{var A=window.AudioContext||window.webkitAudioContext,c=new A
  for(i=0;i<da.length;i++)da[i]=Math.random()*2-1;n.buffer=bf;ng.gain.value=.5;n.connect(ng);ng.connect(f);o.connect(f);f.connect(g);g.connect(c.destination);
  o.start(t);lf.start(t);n.start(t);o.stop(t+1.9);lf.stop(t+1.9);n.stop(t+1.9);if(c.state==='suspended')c.resume()}catch(e){}}
 (function(){var it=$('intro');function fine(){if(!it)return;it.classList.add('out');var x=it;it=null;setTimeout(function(){x.remove()},900)}
- if(matchMedia('(prefers-reduced-motion:reduce)').matches){it.addEventListener('click',fine);setTimeout(fine,2500);return}
- setTimeout(function(){if(it)roar()},900);it.addEventListener('click',fine);setTimeout(fine,4300)})();
+ if(matchMedia('(prefers-reduced-motion:reduce)').matches){fine();return}
+ setTimeout(roar,900);it.addEventListener('click',fine);setTimeout(fine,4300)})();
 var FIL='',FIL2='',SEL='',SORT=null,GROUPS=['Schiena, spalle e collo','Testa e viso','Mani e braccia','Gambe e piedi','Tutto il corpo','Occasioni speciali'];
 function cat(b){var k=ico(b);if(k==='vino'||k==='serie'||k==='esame'||k==='jolly')return GROUPS[5];var r=reg(b);if(r[0]==='tutto')return GROUPS[4];if(k==='foglia')return GROUPS[1];if(k==='piedi')return GROUPS[3];
  if(!r.some(function(q){return /schiena|spalle|lombari|collo/.test(q)})&&r.indexOf('braccia')>=0)return GROUPS[2];return GROUPS[0]}
 function ordinati(){if(!SORT)SORT=B.map(function(b,i){return[b,i]}).sort(function(x,y){return GROUPS.indexOf(cat(x[0]))-GROUPS.indexOf(cat(y[0]))||x[1]-y[1]}).map(function(x){return x[0]});return SORT}
+var ACC=[[/tisana|camomilla/,'tisana calda'],[/candel/,'candele'],[/crema|vaniglia|lavanda|arancio/,'crema profumata'],[/acqua calda|impacco|borsa calda/,'borsa dell’acqua calda'],[/vino|calice/,'vino'],[/musica/,'musica soft'],[/luce soffusa/,'luce soffusa'],[/melatonina/,'melatonina (se ti va)']];
+function accessori(b){var t=b.x.toLowerCase();return ACC.filter(function(k){return k[0].test(t)}).map(function(k){return k[1]})}
 function biglietto(b){var t=el('div','tkt'),h=el('div','th'),x=el('div','tx'),n=ordinati().indexOf(b)+1;
  h.appendChild(ic('med',b));x.appendChild(el('small',null,'BUONO MASSAGGIO'));x.appendChild(el('strong',null,cat(b)));x.appendChild(el('span',null,'N. '+('0'+n).slice(-2)+' / '+B.length));h.appendChild(x);h.appendChild(el('span','pill',b.d.replace(' minuti',' MIN')));t.appendChild(h);t.appendChild(el('div','perf'));
- var d=el('div','tbd');d.appendChild(el('h2',null,b.t));d.appendChild(el('p','meta',b.d+' · '+b.z));d.appendChild(el('p',null,b.x));t.appendChild(d);return t}
+ var d=el('div','tbd');d.appendChild(el('h2',null,b.t));d.appendChild(el('p','meta',b.d+' · '+b.z));d.appendChild(el('p',null,b.x));var ac=accessori(b);if(ac.length){var q=el('p','acc');q.appendChild(el('strong',null,'Accessori: '));q.appendChild(document.createTextNode(ac.join(', ')+'.'));d.appendChild(q)}t.appendChild(d);return t}
 var INC=[[/tisana|camomilla/,'Una tisana calda, per cominciare o per finire con calma.'],[/candel/,'Luce di candela e atmosfera morbida.'],[/crema|vaniglia|lavanda|arancio/,'Una crema profumata che scivola lenta sulla pelle.'],[/vino|calice/,'Un calice di vino a fare compagnia.'],[/acqua calda|impacco|borsa calda/,'La borsa dell’acqua calda, per scaldare e sciogliere la tensione.'],[/melatonina/,'Se ti va, una melatonina per dormire meglio.'],[/musica/,'Musica bassa in sottofondo.'],[/luce soffusa/,'Luce soffusa e telefono spento.']];
 function vista(v){['home','scegli','crea'].forEach(function(k){$('v-'+k).hidden=k!==v});
- document.querySelectorAll('.tab').forEach(function(t){var s=t.getAttribute('data-v')===v;t.classList.toggle('on',s);t.setAttribute('aria-selected',s)});
+ document.querySelectorAll('.tab').forEach(function(t){t.classList.toggle('on',t.getAttribute('data-v')===v)});
  try{history.replaceState(null,'',v==='scegli'?'#scegli':v==='crea'?'#crea':location.pathname)}catch(e){}
- if(v==='scegli'){scegli();if(SEL)dettaglio(find(SEL),true)}if(v==='crea'){miei();poll()}}
+ if(v==='scegli')scegli();if(v==='crea'){MINE.forEach(function(c){c.nuovo=false});saveM();badge();miei();poll()}}
 function scegli(){
  var ch=$('chips2');ch.textContent='';
  ['Tutti','15 minuti','20 minuti','30 minuti'].forEach(function(t,i){var k=i?t:'';var c=el('button','chip'+(FIL2===k?' on':''),t);c.addEventListener('click',function(){FIL2=k;scegli()});ch.appendChild(c)});
@@ -251,7 +252,7 @@ function scegli(){
   L.forEach(function(b){var t=el('button','tile'+(b.code===SEL?' on':'')+(st[b.code]?' off':''));t.appendChild(ic('tb',b));t.appendChild(el('span','tt',b.t));t.appendChild(el('small',null,b.d));
    t.addEventListener('click',function(){SEL=b.code;scegli();dettaglio(b)});w.appendChild(t)});g.appendChild(w)});
 }
-function dettaglio(b,fermo){
+function dettaglio(b){
  var d=$('det');d.textContent='';var t=biglietto(b);d.appendChild(t);var tk=t.querySelector('.tbd');
  var inc=el('ul','inc'),tx=b.x.toLowerCase();INC.forEach(function(k){if(k[0].test(tx))inc.appendChild(el('li',null,k[1]))});if(inc.children.length){tk.appendChild(el('p','meta','Cosa aspettarti'));tk.appendChild(inc)}
  tk.appendChild(el('p','meta','Il tuo codice'));
@@ -259,53 +260,80 @@ function dettaglio(b,fermo){
  var a=el('div','acts');
  if(st[b.code]){tk.appendChild(el('p','err','Già richiesto il '+st[b.code]+'.'))}
  else{var u=el('button',null,'Usa questo buono');u.addEventListener('click',function(){vista('home');$('cod').value=b.code;esito();window.scrollTo({top:0,behavior:'smooth'})});a.appendChild(u)}
- var cp=el('button','ghost','Copia il codice');cp.addEventListener('click',function(){try{navigator.clipboard.writeText(b.code).then(function(){cp.textContent='Copiato ✓'},function(){cp.textContent=b.code})}catch(e){cp.textContent=b.code}});a.appendChild(cp);
+ var cp=el('button','ghost','Copia il codice');cp.addEventListener('click',function(){try{navigator.clipboard.writeText(b.code).then(function(){cp.textContent='Copiato ✓'})}catch(e){cp.textContent=b.code}});a.appendChild(cp);
  tk.appendChild(a);
- if(!fermo)try{d.scrollIntoView({behavior:'smooth',block:'nearest'})}catch(e){}
+ try{d.scrollIntoView({behavior:'smooth',block:'nearest'})}catch(e){}
 }
 document.querySelectorAll('.tab').forEach(function(t){t.addEventListener('click',function(){vista(t.getAttribute('data-v'))})});
 var RESP='risposte-49ea6c8bb30a',BASE=location.origin+location.pathname.replace(/[^\/]*$/,'');
 var MINE=[];try{MINE=JSON.parse(localStorage.getItem('mine')||'[]')}catch(e){}
-if(!Array.isArray(MINE))MINE=[];MINE=MINE.filter(function(c){return c&&c.id});
 MINE.forEach(function(c){if(!c.ok&&!c.usato&&c.stato==='pronto')c.stato='attesa'});
 function saveM(){try{localStorage.setItem('mine',JSON.stringify(MINE))}catch(e){}}
-function pub(o){var r=fetch('https://ntfy.sh/' + ( || ''), {method: 'POST', body: JSON.stringify(o)}).then(function(r){return r.ok}).catch(function(){return false});
- return Promise.race([r,new Promise(function(x){setTimeout(function(){x(false)},8000)})])}
+function pub(o){return ntfyPost(o)}
 function avvisa(c){return pub({topic:TOPIC,title:'Coupon da autorizzare',message:'Eliana propone un coupon intimo: '+c.t+' — '+c.x+'\nServe il tuo consenso.',priority:4,tags:['lock'],
  click:BASE+'autorizza.html?i='+c.id+'&t='+encodeURIComponent(c.t)+'&x='+encodeURIComponent(c.x),
- actions:[{action:'http',label:'Approva',url:'https://ntfy.sh/'+RESP,method:'POST',headers:{Title:'Matteo ha approvato',Tags:'tada'},body:'ok:'+c.id+'|Matteo ha approvato il tuo coupon: '+c.t,clear:true},{action:'http',label:'Rifiuta',url:'https://ntfy.sh/'+RESP,method:'POST',headers:{Title:'Risposta di Matteo'},body:'no:'+c.id+'|Matteo non ha dato il consenso a: '+c.t+'. Magari ne parlate insieme.',clear:true}]})}
+ actions:[{action:'http',label:'Approva',url:'https://ntfy.sh/'+RESP,method:'POST',headers:{Title:'Matteo ha dato il consenso',Tags:'white_check_mark'},body:'Via libera al coupon «'+c.t+'» [ok:'+c.id+']',clear:true},{action:'http',label:'Rifiuta',url:'https://ntfy.sh/'+RESP,method:'POST',headers:{Title:'Matteo non ha dato il consenso',Tags:'no_entry'},body:'Coupon «'+c.t+'» non approvato [no:'+c.id+']',clear:true}]})}
 function miei(){var m=$('miei');m.textContent='';
  if(!MINE.length){m.appendChild(el('p','sub','Non hai ancora creato nessun coupon.'));return}
  MINE.forEach(function(c){var r=el('div','it'),d=el('div');r.appendChild(ic('ic',{t:c.t,z:'A scelta tua',x:c.x}));
   d.appendChild(el('strong',null,c.t));d.appendChild(el('br'));d.appendChild(el('span',null,c.x));d.appendChild(el('br'));
-  var st=c.usato?['Usato il '+c.usato,'badge']:c.stato==='attesa'?['In attesa del consenso di Matteo','badge']:c.stato==='rifiutato'?['Matteo non ha dato il consenso','badge no']:['Consenso dato: pronto da usare','badge ok2'];
+  var st=c.usato?['Usato il '+c.usato,'badge']:c.stato==='attesa'?[c.visto?'Visto da Matteo alle '+ora(c.visto)+', in attesa del consenso':'In attesa del consenso di Matteo','badge']:c.stato==='rifiutato'?['Matteo non ha dato il consenso','badge no']:['Consenso dato: pronto da usare','badge ok2'];
   d.appendChild(el('span',st[1],st[0]));var a=el('div','acts'),er=el('p','err');a.style.marginTop='8px';er.style.margin='6px 0 0';
-  if(!c.usato&&c.stato==='pronto'){var u=el('button',null,'Usa questo coupon');u.addEventListener('click',function(){u.disabled=true;u.textContent='Invio…';pub({topic:TOPIC,title:'Coupon riscosso',message:'Eliana usa il suo coupon: '+c.t+' — '+c.x,priority:4,tags:['tada']}).then(function(ok){if(ok){c.usato=oggi();saveM();boom();miei();if($('rispo').firstChild)risposte()}else{u.disabled=false;u.textContent='Usa questo coupon';er.textContent='Notifica non partita, riprova.'}})});a.appendChild(u)}
-  if(c.stato==='attesa'){var ri=el('button','ghost','Riinvia a Matteo');ri.addEventListener('click',function(){ri.disabled=true;ri.textContent='Invio…';avvisa(c).then(function(ok){ri.disabled=false;ri.textContent=ok?'Inviata di nuovo':'Non partita, riprova'})});a.appendChild(ri)}
-  var x=el('button','ghost','Elimina');x.addEventListener('click',function(){MINE=MINE.filter(function(q){return q!==c});saveM();miei();if($('rispo').firstChild)risposte()});a.appendChild(x);
+  if(!c.usato&&c.stato==='pronto'){var u=el('button',null,'Usa questo coupon');u.addEventListener('click',function(){u.disabled=true;u.textContent='Invio…';pub({topic:TOPIC,title:'Coupon riscosso',message:'Eliana usa il suo coupon: '+c.t+' — '+c.x,priority:4,tags:['tada']}).then(function(ok){if(ok){c.usato=oggi();saveM();try{localStorage.setItem('last',Date.now())}catch(e){}boom();miei()}else{u.disabled=false;u.textContent='Usa questo coupon';er.textContent='Notifica non partita, riprova.'}})});a.appendChild(u)}
+  if(c.stato==='attesa'){var ri=el('button','ghost','Riinvia a Matteo');ri.addEventListener('click',function(){ri.disabled=true;ri.textContent='Invio…';avvisa(c).then(function(ok){ri.disabled=false;ri.textContent=ok?'Inviata di nuovo':'Non partita: '+(NERR||'riprova')})});a.appendChild(ri)}
+  var x=el('button','ghost','Elimina');x.addEventListener('click',function(){MINE=MINE.filter(function(q){return q!==c});saveM();miei()});a.appendChild(x);
   d.appendChild(a);d.appendChild(er);r.appendChild(d);m.appendChild(r)})}
-/* legge le risposte di Matteo: true = novità, false = nessuna novità, null = connessione assente */
-function poll(tutte){if(!MINE.some(function(c){return tutte?!c.usato:c.stato==='attesa'}))return Promise.resolve(false);
- var req=fetch('https://ntfy.sh/'+RESP+'/json?poll=1&since=all',{cache:'no-store'}).then(function(r){if(!r.ok)throw 0;return r.text()}),
-  to=new Promise(function(x,no){setTimeout(no,8000)});
- return Promise.race([req,to]).then(function(t){var ch=false,sv=false,ult={};
-  t.split('\n').forEach(function(l){if(!l)return;try{var m=JSON.parse(l);if(m.event!=='message')return;var p=m.message.split('|')[0].split(':');if(p[0]!=='ok'&&p[0]!=='no')return;if(!ult[p[1]]||m.time>=ult[p[1]].q)ult[p[1]]={ok:p[0]==='ok',q:m.time}}catch(e){}});
-  MINE.forEach(function(c){var u=ult[c.id],n;if(!u||c.usato||u.q<=(c.quando||0))return;n=u.ok?'pronto':'rifiutato';c.quando=u.q;sv=true;if(c.stato!==n){c.stato=n;c.ok=u.ok;ch=true}});
-  if(sv)saveM();if(ch){miei();if($('rispo').firstChild)risposte()}return ch}).catch(function(){return null})}
-function risposte(esito){var o=$('rispo');o.textContent='';var b=el('div','box');b.setAttribute('role','status');b.appendChild(el('h4',null,'Risposte di Matteo'));o.appendChild(b);
- if(esito===null)b.appendChild(el('p','err','Non riesco a controllare adesso. Verifica la connessione e riprova.'));
- if(!MINE.length){b.appendChild(el('p','sub','Non hai ancora chiesto nessun consenso. Crea un coupon qui sopra e la risposta di Matteo comparirà qui.'));return}
- var ri=MINE.filter(function(c){return c.stato!=='attesa'}),at=MINE.length-ri.length;
- ri.forEach(function(c){var r=el('div','it'),d=el('div'),q=c.quando?new Date(c.quando*1000).toLocaleString('it-IT',{day:'numeric',month:'long',hour:'2-digit',minute:'2-digit'}):'',si=c.stato==='pronto';
-  r.appendChild(ic('ic',{t:c.t,z:'A scelta tua',x:c.x}));d.appendChild(el('strong',null,c.t));d.appendChild(el('br'));
-  d.appendChild(el('span','badge '+(si?'ok2':'no'),si?'Matteo ha detto sì':'Matteo ha detto no'));
-  var n=[q,c.usato?'usato il '+c.usato:''].filter(Boolean).join(' · ');if(n){d.appendChild(el('br'));d.appendChild(el('span',null,n))}
-  r.appendChild(d);b.appendChild(r)});
- if(!ri.length&&esito!==null)b.appendChild(el('p','sub','Matteo non ha ancora risposto.'));
- if(at)b.appendChild(el('p','sub',(at===1?'1 coupon è':at+' coupon sono')+' in attesa. Le risposte restano leggibili per circa 12 ore: se è passato più tempo, tocca «Riinvia a Matteo».'))}
-setInterval(function(){if(!document.hidden&&!$('v-crea').hidden)poll()},10000);
-$('cchk').addEventListener('click',function(){var b=$('cchk');b.disabled=true;b.textContent='Controllo…';
- poll(true).then(function(ch){b.disabled=false;b.textContent='Vedi risposte di Matteo';risposte(ch);try{$('rispo').scrollIntoView({behavior:'smooth',block:'nearest'})}catch(e){}})});
+function toast(m){if(document.hidden)notifica('Massaggi',m,'toast');var t=el('div','toast',m);t.addEventListener('click',function(){t.remove()});document.body.appendChild(t);setTimeout(function(){t.remove()},9000)}
+function badge(){var t=document.querySelector('.tab[data-v=crea]');if(t)t.classList.toggle('dot',MINE.some(function(c){return c.nuovo}))}
+var SEEN={},REQ={};try{SEEN=JSON.parse(localStorage.getItem('seen')||'{}');REQ=JSON.parse(localStorage.getItem('req')||'{}')}catch(e){}
+function ora(t){var d=new Date(t);return('0'+d.getHours()).slice(-2)+':'+('0'+d.getMinutes()).slice(-2)}
+function statoVisto(k){return SEEN[k]?'Visto da Matteo alle '+ora(SEEN[k]):'Non ancora visto'}
+function aggVisto(){document.querySelectorAll('.vis').forEach(function(e){e.textContent=statoVisto(e.getAttribute('data-c'))})}
+function daControllare(){return MINE.some(function(c){return c.stato==='attesa'})||Object.keys(REQ).some(function(k){return st[k]&&!SEEN[k]&&Date.now()-REQ[k]<432e5})}
+function poll(){if(!daControllare())return Promise.resolve(false);
+ return fetch('https://ntfy.sh/'+RESP+'/json?poll=1&since=all').then(function(r){return r.text()}).then(function(t){var ch=false,sv=false;
+  t.split('\n').forEach(function(l){if(!l)return;try{var m=JSON.parse(l);if(m.event!=='message')return;var msg=m.message||'',x=/\[(ok|no|visto):([A-Za-z0-9-]+)\]/.exec(msg)||/\b(ok|no):([a-z0-9]{6})\b/.exec(msg);if(!x)return;
+   var tt=m.time?m.time*1000:Date.now(),k=x[1],id=x[2],c=MINE.filter(function(q){return q.id===id})[0];
+   if(k==='visto'){if(c){if(!c.visto&&c.stato==='attesa'){c.visto=tt;ch=true;toast('Matteo ha visto la tua richiesta.')}}else if(!SEEN[id]&&st[id]){SEEN[id]=tt;sv=true;toast('Matteo ha visto la tua richiesta.')}}
+   else if(c&&c.stato==='attesa'){c.visto=c.visto||tt;c.stato=k==='ok'?'pronto':'rifiutato';c.ok=k==='ok';c.nuovo=true;ch=true;toast(c.ok?'Matteo ha dato il consenso: «'+c.t+'» è pronto da usare.':'Matteo non ha dato il consenso a «'+c.t+'».');if(c.ok)boom()}}catch(e){}});
+  if(sv){try{localStorage.setItem('seen',JSON.stringify(SEEN))}catch(e){}liste();aggVisto()}
+  if(ch){saveM();miei();badge()}return ch||sv}).catch(function(){return false})}
+setInterval(function(){if(!document.hidden)poll()},20000);setTimeout(poll,1200);badge();
+/* impostazioni, tema serale, promemoria */
+var SET={rem:true,sera:'auto'};try{var _s=JSON.parse(localStorage.getItem('imp')||'null');if(_s)SET=Object.assign(SET,_s)}catch(e){}
+function saveSet(){try{localStorage.setItem('imp',JSON.stringify(SET))}catch(e){}}
+try{if(!localStorage.getItem('first'))localStorage.setItem('first',Date.now())}catch(e){}
+(function(){var P={},_s=salva;Object.keys(st).forEach(function(k){P[k]=1});salva=function(){var nuovo=false;Object.keys(st).forEach(function(k){if(!P[k]){P[k]=1;REQ[k]=Date.now();delete SEEN[k];nuovo=true}});Object.keys(P).forEach(function(k){if(!st[k])delete P[k]});
+ if(nuovo){try{localStorage.setItem('last',Date.now());localStorage.setItem('req',JSON.stringify(REQ));localStorage.setItem('seen',JSON.stringify(SEEN))}catch(e){}salvaStato()}_s()}})();
+function sole(d){var R=Math.PI/180,lat=41*R,lon=16,N=Math.floor((d-Date.UTC(d.getUTCFullYear(),0,0))/864e5),g=2*Math.PI/365*(N-1),
+ eq=229.18*(0.000075+0.001868*Math.cos(g)-0.032077*Math.sin(g)-0.014615*Math.cos(2*g)-0.040849*Math.sin(2*g)),
+ dc=0.006918-0.399912*Math.cos(g)+0.070257*Math.sin(g)-0.006758*Math.cos(2*g)+0.000907*Math.sin(2*g)-0.002697*Math.cos(3*g)+0.00148*Math.sin(3*g),
+ ha=Math.acos(Math.cos(90.833*R)/(Math.cos(lat)*Math.cos(dc))-Math.tan(lat)*Math.tan(dc))/R,base=Date.UTC(d.getUTCFullYear(),d.getUTCMonth(),d.getUTCDate());
+ return[base+(720-4*(lon+ha)-eq)*6e4,base+(720-4*(lon-ha)-eq)*6e4]}
+function notte(){var t=Date.now(),x=sole(new Date(t));return t>x[1]||t<x[0]}
+function applicaSera(){var on=SET.sera==='on'||(SET.sera==='auto'&&notte());document.documentElement.toggleAttribute('data-sera',on)}
+function lenta(){if(!document.getAnimations)return;var on=document.documentElement.hasAttribute('data-sera');document.getAnimations().forEach(function(a){try{var tg=a.effect&&a.effect.target;if(tg&&tg.closest&&tg.closest('#intro'))return;a.playbackRate=on?.55:1}catch(e){}})}
+function promemoria(){salvaStato();var r=$('rem');if(!SET.rem){r.hidden=true;return}
+ var left=B.filter(function(b){return !st[b.code]}).length,last=0,sn=0;try{last=+localStorage.getItem('last')||+localStorage.getItem('first')||Date.now();sn=+localStorage.getItem('snooze')||0}catch(e){}
+ if(left&&(Date.now()-last)/864e5>=21&&Date.now()>sn){$('remt').textContent='Hai ancora '+left+(left===1?' buono':' buoni')+' da riscuotere. Quando ti va, senza fretta.';r.hidden=false}else r.hidden=true}
+function impost(){var c=$('serachips');c.textContent='';[['auto','Automatico'],['on','Sempre'],['off','Mai']].forEach(function(o){var b=el('button','chip'+(SET.sera===o[0]?' on':''),o[1]);b.addEventListener('click',function(){SET.sera=o[0];saveSet();applicaSera();impost()});c.appendChild(b)});$('remtg').checked=SET.rem;$('rtopic').textContent=RESP}
+$('diag').addEventListener('click',function(){var t=$('diagt'),i0=Date.now();t.textContent='Controllo…';
+ fetch('https://ntfy.sh/v1/health',{cache:'no-store'}).then(function(r){return r.json()}).then(function(j){t.textContent=j&&j.healthy?'Connessione con le notifiche: ok ✓ ('+(Date.now()-i0)+' ms). Se non parte lo stesso, scrivimi cosa leggi sotto il pulsante.':'ntfy risponde ma non è in salute: riprova tra poco.'})
+ .catch(function(){t.textContent='Non riesco a raggiungere ntfy.sh: la rete, un blocco annunci o un firewall lo impedisce.'})});
+$('remtg').addEventListener('change',function(){SET.rem=this.checked;saveSet();promemoria()});
+$('remok').addEventListener('click',function(){try{localStorage.setItem('snooze',Date.now()+14*864e5)}catch(e){}salvaStato();$('rem').hidden=true});
+$('remno').addEventListener('click',function(){SET.rem=false;saveSet();$('remtg').checked=false;salvaStato();$('rem').hidden=true});
+function stPerm(){return !('Notification' in window)?'Questo browser non supporta gli avvisi.':Notification.permission==='granted'?'Avvisi attivi su questo telefono ✓':Notification.permission==='denied'?'Avvisi bloccati dal telefono: puoi riattivarli dalle impostazioni del browser.':'Avvisi non ancora attivati.'}
+function permesso(){return new Promise(function(ok){try{if(!('Notification' in window)){ok('assente');return}if(Notification.permission!=='default'){ok(Notification.permission);return}var p=Notification.requestPermission(function(x){ok(x)});if(p&&p.then)p.then(ok)}catch(e){ok('assente')}})}
+function notifica(titolo,corpo,tag){try{if(!('Notification' in window)||Notification.permission!=='granted')return;
+ if('serviceWorker' in navigator)navigator.serviceWorker.ready.then(function(r){return r.showNotification(titolo,{body:corpo,tag:tag,icon:'icons/icon-192.png',badge:'icons/icon-192.png'})}).catch(function(){try{new Notification(titolo,{body:corpo})}catch(e){}});else new Notification(titolo,{body:corpo})}catch(e){}}
+function baseUso(){var l=0,f=0,sn=0;try{l=+localStorage.getItem('last')||0;f=+localStorage.getItem('first')||0;sn=+localStorage.getItem('snooze')||0}catch(e){}return Math.max(l||f||Date.now(),sn?sn-21*864e5:0)}
+function salvaStato(){try{if(!window.caches)return;caches.open('massaggi-stato').then(function(c){return c.put('stato.json',new Response(JSON.stringify({rem:!!SET.rem,giorni:21,base:baseUso(),restanti:B.filter(function(b){return !st[b.code]}).length}),{headers:{'Content-Type':'application/json'}}))}).catch(function(){})}catch(e){}}
+function regPeriodic(){try{if(!('serviceWorker' in navigator))return;navigator.serviceWorker.ready.then(function(r){if(r.periodicSync&&Notification.permission==='granted')r.periodicSync.register('promemoria',{minInterval:864e5}).catch(function(){})}).catch(function(){})}catch(e){}}
+$('avvbtn').addEventListener('click',function(){permesso().then(function(x){$('avvst').textContent=stPerm();if(x==='granted'){regPeriodic();salvaStato();notifica('Avvisi attivi','Ti scrivo solo se serve, con calma.','ok')}})});
+$('avvst').textContent=stPerm();regPeriodic();
+applicaSera();setInterval(applicaSera,6e4);setInterval(lenta,1500);impost();promemoria();
+document.addEventListener('visibilitychange',function(){if(!document.hidden){poll();promemoria();applicaSera()}});
 $('cinv').addEventListener('click',function(){var t=$('ct').value.trim(),x=$('cx').value.trim(),n=$('cnote'),b=$('cinv');
  if(!t||!x){n.textContent='Scrivi un titolo e una descrizione.';return}
  var c={id:Math.random().toString(36).slice(2,8),t:t,x:x,stato:'attesa'};MINE.unshift(c);saveM();
@@ -354,33 +382,38 @@ function ic(c,b){var d=el('div',c),k=ico(b);
 function riga(b,extra,ok){var r=el('div','it'+(st[b.code]?' off':''));r.appendChild(ic('ic',b));var d=el('div');d.appendChild(el('strong',null,b.t));d.appendChild(el('br'));d.appendChild(el('span',ok?'ok':null,extra));r.appendChild(d);return r}
 function liste(){
  var u=$('usati');u.textContent='';var n=0;
- B.forEach(function(b){if(st[b.code]){n++;u.appendChild(riga(b,'Richiesto il '+st[b.code]+' · '+b.code,true))}});
+ B.forEach(function(b){if(st[b.code]){n++;u.appendChild(riga(b,'Richiesto il '+st[b.code]+' · '+b.code+' · '+statoVisto(b.code),true))}});
  if(!n)u.appendChild(el('p','sub','Nessun buono riscosso per ora.'));
- $('cnt').textContent=(B.length-n)+(B.length-n===1?' buono':' buoni')+' ancora da riscuotere su '+B.length;$('bar').style.width=((B.length-n)/B.length*100)+'%';
+ $('cnt').textContent=(B.length-n)+' buoni ancora da riscuotere su '+B.length;$('bar').style.width=((B.length-n)/B.length*100)+'%';
 }
 function boom(){
  try{navigator.vibrate&&navigator.vibrate(60)}catch(e){}
  if(matchMedia('(prefers-reduced-motion:reduce)').matches)return;
  var c=$('cf'),x=c.getContext('2d');c.width=innerWidth;c.height=innerHeight;
- var cols=['#B3202C','#17573B','#EBC06A','#FFFFFF','#D8434F'],p=[],i;
+ var cols=['#C2272D','#2F7D4F','#E7BE63','#FFFFFF','#A5232B'],p=[],i;
  for(i=0;i<90;i++)p.push({x:innerWidth/2,y:innerHeight*.35,vx:(Math.random()-.5)*13,vy:-Math.random()*12-2,s:5+Math.random()*6,c:cols[i%5],r:Math.random()*6});
  var f=0;(function t(){x.clearRect(0,0,c.width,c.height);p.forEach(function(q){q.x+=q.vx;q.y+=q.vy;q.vy+=.35;q.r+=.2;x.fillStyle=q.c;x.save();x.translate(q.x,q.y);x.rotate(q.r);x.fillRect(-q.s/2,-q.s/2,q.s,q.s*.6);x.restore()});if(++f<110)requestAnimationFrame(t);else x.clearRect(0,0,c.width,c.height)})();
 }
 (function(){
  var R=document.documentElement;
  try{var t0=localStorage.getItem('tema');if(t0)R.setAttribute('data-theme',t0)}catch(e){}
- $('tg').addEventListener('click',function(){var d=R.getAttribute('data-theme')||(matchMedia('(prefers-color-scheme:dark)').matches?'dark':'light');var n=d==='light'?'dark':'light';R.setAttribute('data-theme',n);try{localStorage.setItem('tema',n)}catch(e){}});
- var ios=(/iphone|ipad/i.test(navigator.userAgent)||(/macintosh/i.test(navigator.userAgent)&&navigator.maxTouchPoints>1))&&!navigator.standalone,vis=false;
+ $('tg').addEventListener('click',function(){var d=R.getAttribute('data-theme')||(matchMedia('(prefers-color-scheme:dark)').matches?'dark':'light');var n=d==='dark'?'light':'dark';R.setAttribute('data-theme',n);try{localStorage.setItem('tema',n)}catch(e){}});
+ var ios=/iphone|ipad/i.test(navigator.userAgent)&&!navigator.standalone,vis=false;
  try{vis=localStorage.getItem('ios')==='1'}catch(e){}
  if(ios&&!vis)$('ios').hidden=false;
  $('okios').addEventListener('click',function(){$('ios').hidden=true;try{localStorage.setItem('ios','1')}catch(e){}});
 })();
-function invia(testo){
-  var req=fetch('https://ntfy.sh/' + ( || ''), {method: 'POST', body: JSON.stringify({topic:TOPIC,title:'Massaggio richiesto',message:testo,priority:4,tags:['lion']})}).then(function(r){return r.ok}).catch(function(){return false});
-  var to=new Promise(function(res){setTimeout(function(){res(false)},8000)});
-  return Promise.race([req,to]);
+var NERR='';
+function ntfyPost(o){
+ var ctrl=window.AbortController?new AbortController():null,tm=setTimeout(function(){if(ctrl)ctrl.abort()},9000);
+ return fetch('https://ntfy.sh/',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(o),signal:ctrl?ctrl.signal:undefined})
+  .then(function(r){clearTimeout(tm);if(r.ok){NERR='';return true}NERR='ntfy ha risposto '+r.status;return false})
+  .catch(function(e){clearTimeout(tm);NERR=(e&&e.name==='AbortError')?'la rete non risponde (tempo scaduto)':'la rete blocca ntfy.sh: estensione, firewall o offline';return false})}
+function invia(testo,id){
+ var o={topic:TOPIC,title:'Massaggio richiesto',message:testo,priority:4,tags:['lion'],click:id&&location.protocol==='https:'?BASE+'visto.html?i='+encodeURIComponent(id):undefined};
+ return ntfyPost(o).then(function(ok){if(ok||!/risposto 4/.test(NERR))return ok;return ntfyPost({topic:TOPIC,title:o.title,message:testo,priority:4})});
 }
-function wa(b,onclick){var l=el('a','btn ghost','Non è arrivata? Manda il messaggio su WhatsApp');l.href=href(b);l.target='_blank';l.rel='noopener';l.style.marginTop='10px';l.addEventListener('click',function(){l.href=href(b);setTimeout(onclick,0)});return l}
+function wa(b,onclick){var l=el('a','btn ghost','Non è arrivata? Manda il messaggio su WhatsApp');l.href=href(b);l.target='_blank';l.rel='noopener';l.style.marginTop='10px';l.addEventListener('click',onclick);return l}
 function esito(){
  var o=$('esito');o.textContent='';var v=$('cod').value;if(!v.trim()){o.appendChild(el('p','err','Scrivi il codice che trovi sul buono.'));$('cod').focus();return}
  var b=find(v);
@@ -398,19 +431,19 @@ function esito(){
 var inv=el('button',null,'Invia la richiesta a Matteo');
 inv.addEventListener('click',function(){
   inv.disabled=true;inv.textContent='Invio in corso…';
-  invia(testo(b)).then(function(ok){
+  invia(testo(b),b.code).then(function(ok){
     if(ok){
       st[b.code]=oggi();salva();o.textContent='';boom();
-      o.appendChild(el('p','meta','Notifica inviata a Matteo ✓'));
+      o.appendChild(el('p','meta','Notifica inviata a Matteo ✓'));var vs=el('p','vis');vs.setAttribute('data-c',b.code);vs.textContent=statoVisto(b.code);o.appendChild(vs);
       o.appendChild(el('p',null,'Se non risponde, puoi mandargli anche il messaggio.'));
       var w=wa(b,function(){});var ac=el('div','acts');ac.appendChild(w);
       var r=el('button','ghost','Annulla richiesta');r.addEventListener('click',function(){delete st[b.code];salva();tkt.remove();liste()});ac.appendChild(r);
       o.appendChild(ac);liste();
     }else{
       inv.disabled=false;inv.textContent='Riprova';
-      o.querySelectorAll('.err,a.btn').forEach(function(q){q.remove()});
-      o.appendChild(el('p','err','La notifica non è partita. Riprova, oppure manda il messaggio su WhatsApp.'));
-      var w=wa(b,function(){segnaUso();st[b.code]=oggi();salva();o.textContent='';o.appendChild(el('p','meta','Richiesta segnata. Se WhatsApp non si è aperto, annulla e riprova.'));var r=el('button','ghost','Annulla richiesta');r.addEventListener('click',function(){delete st[b.code];salva();tkt.remove();liste()});o.appendChild(r);liste()});
+      var e=o.querySelector('.err');if(e)e.remove();
+      o.appendChild(el('p','err','La notifica non è partita ('+(NERR||'motivo sconosciuto')+'). Riprova, oppure manda il messaggio su WhatsApp.'));
+      var w=wa(b,function(){st[b.code]=oggi();salva();o.textContent='';o.appendChild(el('p','meta','Richiesta segnata. Se WhatsApp non si è aperto, annulla e riprova.'));var r=el('button','ghost','Annulla richiesta');r.addEventListener('click',function(){delete st[b.code];salva();tkt.remove();liste()});o.appendChild(r);liste()});
       o.appendChild(w);
     }
   });
@@ -423,27 +456,57 @@ liste();
 if("serviceWorker" in navigator){window.addEventListener("load",function(){navigator.serviceWorker.register("sw.js").catch(function(){})})}
 
 function sha(s){return crypto.subtle.digest('SHA-256',new TextEncoder().encode(s)).then(function(b){return Array.from(new Uint8Array(b)).map(function(x){return x.toString(16).padStart(2,'0')}).join('')})}
-function area(a){
+var HU={"MS-J8PC": "158f8e00276abf3987c5f82e6a76b0680f0dbac31ada5f85a18481b20158f583", "MS-D8R3": "f457c433620cb6fe3734e24a4f43cbc23e4bd3bf86148b710b2aa9e2d9864136", "MS-99RV": "8d64a6a189bb58de0b6de8a4740c53582fd878257b47c2137200fdfd95eca9c7", "MS-QYG3": "c6f5ced9f1a039ada9e30cc68f75bcfc388c06192678ca7de9c65fc6e11a40d1", "MS-SD7J": "606d86deead072a0409f4de74352963274077fffc2ef87ba21ca16a1bc291960", "MS-Y6PN": "318d25e7bdc768d35cf7e37a2dbb613bf32a558a7d22d438d3e210cdf93f2644", "MS-3APC": "e5c83fcf963a6c87be84740283bcfc9382f349da7e67622455e4e4d574900e25", "MS-K35T": "72b774c4737eff8b6fb8e5af117d7005cd4a82585b1c56d90f49112976967517", "MS-9Q89": "31d25bac678da89a2de233a19680ccbd7c73911360be1a5923ea1e8fba4ccd0f", "MS-VRTJ": "5138aef4dfb49dd10e354db048947756e2418aeb66e87cb814d6d5c2a5011cfe", "MS-UJFM": "44779e23d8000887ce7ecad1199766cf413a6c062ddd061bb86c23538e4c4f9c", "MS-J4T2": "02816428c324c526264a39b10da3b6a57224a7f782cc190bf92c94b094fda7d1", "MS-Q846": "c9054157abd783b28afcd43ffd70398d4dac6fd1aa3399c0a8a50900958008ec", "MS-KYCF": "e8e64b86d1f51d88d8a7c4a8bdb649181cbe50e4d9f16430e321badb4b692d7d", "MS-7Y4B": "8a1689082a445cc09475a1e44fba2ea129e4a204d229ff5acf1f840598495e81", "MS-7GCN": "1c4b1a4801f0141575ca9c9062f394e3eba8e6dd2a0dfd137cc7d8e45b7b325a", "MS-VAQE": "c3ce1b6ec886aec339487ef8a22eb87dad452e4de4e0d46c6bbf4336f9930523", "MS-REMP": "3541bf4ec2abe47f134a6d88dfee31fde45ec2569ab7769d98b9cbf9d53d05aa", "MS-E2K4": "f2399a4a6b704a4c8d0cf024bff428290dfa9e5652783fa453a608fe9939537b", "MS-42BW": "4727d9f0cbc3cde0ae25341e76270965f3b1c7aa9333857553687ca6b0dfd20f", "MS-97H5": "81e62b3e0cf9eb878ba6b360a49be59d690e11e02c94c3c6215225876230b7d1", "MS-K9UT": "1bfa91dea54441e647b05bee1ea65310716befb533379077124b062637679f3b", "MS-C6XE": "ddb1cc0f3122cc5202ba5f979f47be9d2403c408e3277e0189766b5bba597356", "MS-TTCW": "ff21e414f81bad526b97cbbe56b6918d5f7ebb5b0a47798ea7215a95867010e3"};
+var USM={};try{USM=JSON.parse(localStorage.getItem('usatiM')||'{}')}catch(e){}
+var SBL=null,NOTA='';
+function saveU(){try{localStorage.setItem('usatiM',JSON.stringify(USM))}catch(e){}}
+function usato(b){return !!(st[b.code]||USM[b.code])}
+function quando(b){var t=USM[b.code];if(t)return 'richiesto il '+new Date(t).toLocaleDateString('it-IT',{day:'numeric',month:'long'})+' alle '+ora(t);return st[b.code]?'riscosso il '+st[b.code]:''}
+function storico(){return fetch('https://ntfy.sh/'+TOPIC+'/json?poll=1&since=all').then(function(r){return r.text()}).then(function(t){var n=0;
+ t.split('\n').forEach(function(l){if(!l)return;var m;try{m=JSON.parse(l)}catch(e){return}
+  if(m.event!=='message'||!/Massaggio richiesto/.test(m.title||''))return;
+  var x=/(MS-[A-Z0-9]{4})/.exec((m.click||'')+' '+(m.message||''));
+  if(x&&B.some(function(b){return b.code===x[1]})&&!USM[x[1]]){USM[x[1]]=(m.time?m.time*1000:Date.now());n++}});
+ if(n)saveU();return n}).catch(function(){return -1})}
+function linkSblocco(b,pin){return sha('sblocca:'+pin+':'+b.code).then(function(h){return BASE+'?sblocca='+b.code+'.'+h.slice(0,10)})}
+function avvisaSblocco(b){return fetch('https://ntfy.sh/'+RESP,{method:'POST',headers:{Title:'Matteo ha riattivato un buono',Tags:'unlock'},body:'Matteo ha riattivato il buono «'+b.t+'» [sblocca:'+b.code+']'}).catch(function(){})}
+function sbloccaUno(b,pin,a){delete st[b.code];delete USM[b.code];salva();saveU();liste();avvisaSblocco(b);
+ linkSblocco(b,pin).then(function(u){SBL={b:b,u:u};area(a,pin)})}
+function applicaSblocco(code){var b=B.filter(function(x){return x.code===code})[0];if(!b||!st[code])return false;delete st[code];salva();liste();toast('Matteo ha riattivato il buono «'+b.t+'»: puoi riscuoterlo di nuovo.');return true}
+(function(){var q=new URLSearchParams(location.search).get('sblocca');if(!q)return;var p=q.split('.'),code=p[0],tok=p[1]||'';
+ try{history.replaceState(null,'',location.pathname)}catch(e){}
+ if(!(window.crypto&&crypto.subtle)||!HU[code]){toast('Link di sblocco non valido.');return}
+ sha(tok).then(function(h){if(h===HU[code]){if(!applicaSblocco(code))toast('Questo buono è già disponibile.')}else toast('Link di sblocco non valido.')})})();
+function ctrlSblocchi(){return fetch('https://ntfy.sh/'+RESP+'/json?poll=1&since=all').then(function(r){return r.text()}).then(function(t){var done={};try{done=JSON.parse(localStorage.getItem('sbl')||'{}')}catch(e){}
+ t.split('\n').forEach(function(l){if(!l)return;var m;try{m=JSON.parse(l)}catch(e){return}if(m.event!=='message'||!m.id||done[m.id])return;var x=/\[sblocca:(MS-[A-Z0-9]{4})\]/.exec(m.message||'');if(x){done[m.id]=1;applicaSblocco(x[1])}});
+ try{localStorage.setItem('sbl',JSON.stringify(done))}catch(e){}}).catch(function(){})}
+setTimeout(ctrlSblocchi,1500);document.addEventListener('visibilitychange',function(){if(!document.hidden)ctrlSblocchi()});
+function area(a,pin){
  a.textContent='';
  var n=el('div','msg');n.appendChild(el('strong',null,'Notifiche'));n.appendChild(el('br'));
  n.appendChild(document.createTextNode('Installa l’app gratuita ntfy, tocca + e iscriviti al canale: '));n.appendChild(el('strong',null,TOPIC));
- var pr=el('button','ghost','Invia notifica di prova');pr.style.marginTop='10px';pr.addEventListener('click',function(){pr.textContent='Invio…';invia('Prova: le notifiche funzionano ✓').then(function(ok){pr.textContent=ok?'Inviata ✓':'Non partita, riprova'})});
+ var pr=el('button','ghost','Invia notifica di prova');pr.style.marginTop='10px';pr.addEventListener('click',function(){pr.textContent='Invio…';invia('Prova: le notifiche funzionano ✓').then(function(ok){pr.textContent=ok?'Inviata ✓':'Non partita: '+(NERR||'riprova')})});
  n.appendChild(el('br'));n.appendChild(pr);a.appendChild(n);
+ if(SBL){var s=el('div','msg');s.appendChild(el('strong',null,'Buono «'+SBL.b.t+'» riattivato'));s.appendChild(el('br'));s.appendChild(document.createTextNode('Eliana lo riceve appena apre l’app (entro 12 ore). Per esserne sicuro, mandale il link:'));
+  var w=el('a','btn','Manda il link su WhatsApp');w.href='https://wa.me/?text='+encodeURIComponent('Ho riattivato il tuo buono «'+SBL.b.t+'». Toccando questo link torna disponibile: '+SBL.u);w.target='_blank';w.rel='noopener';w.style.marginTop='10px';s.appendChild(el('br'));s.appendChild(w);a.appendChild(s)}
+ var nu=B.filter(usato).length;a.appendChild(el('p','meta','Buoni usati da Eliana: '+nu+' su '+B.length));
+ var ag=el('button','ghost','Aggiorna dalle notifiche ricevute');ag.style.marginBottom='8px';ag.addEventListener('click',function(){ag.textContent='Controllo…';storico().then(function(n){NOTA=n<0?'Non riesco a leggere le notifiche: controlla la rete.':n>0?'Trovate '+n+(n===1?' nuova richiesta':' nuove richieste')+' nelle ultime 12 ore.':'Nessuna nuova richiesta nelle ultime 12 ore (ntfy le conserva circa 12 ore).';area(a,pin)})});if(NOTA)a.appendChild(el('p','meta',NOTA));a.appendChild(ag);
  var dt=el('details');dt.appendChild(el('summary',null,'Tutti i codici'));
- B.forEach(function(b){var r=el('div','it'+(st[b.code]?' off':''));r.appendChild(ic('ic',b));var d=el('div');d.appendChild(el('strong',null,b.t));d.appendChild(el('br'));d.appendChild(el('span',null,b.code+(st[b.code]?' · riscosso il '+st[b.code]:'')));r.appendChild(d);dt.appendChild(r)});
+ B.forEach(function(b){var u=usato(b),r=el('div','it'+(u?' off':''));r.appendChild(ic('ic',b));var d=el('div');d.appendChild(el('strong',null,b.t));d.appendChild(el('br'));d.appendChild(el('span',null,b.code+(u?' · '+quando(b):'')));r.appendChild(d);
+  if(!u){var sg=el('button','ghost','Segna usato');sg.style.marginLeft='auto';sg.addEventListener('click',function(){USM[b.code]=Date.now();saveU();area(a,pin)});r.appendChild(sg)}
+  dt.appendChild(r)});
  a.appendChild(dt);
- var u=B.filter(function(b){return st[b.code]});
- if(!u.length){a.appendChild(el('p','meta','Nessun buono da sbloccare.'));return}
- u.forEach(function(b){var r=el('div','row');r.style.margin='8px 0';r.style.alignItems='center';
+ var us=B.filter(usato);
+ if(!us.length){a.appendChild(el('p','meta','Nessun buono da sbloccare.'));return}
+ us.forEach(function(b){var r=el('div','row');r.style.margin='8px 0';r.style.alignItems='center';
   r.appendChild(el('span',null,b.code+' · '+b.t));
-  var s=el('button','ghost','Sblocca');s.addEventListener('click',function(){delete st[b.code];salva();liste();area(a)});r.appendChild(s);a.appendChild(r)});
- var t=el('button',null,'Sblocca tutti');t.addEventListener('click',function(){st={};salva();liste();area(a)});a.appendChild(t);
+  var s=el('button','ghost','Sblocca');s.addEventListener('click',function(){sbloccaUno(b,pin,a)});r.appendChild(s);a.appendChild(r)});
+ var t=el('button',null,'Sblocca tutti');t.addEventListener('click',function(){us.forEach(function(b){avvisaSblocco(b)});st={};USM={};salva();saveU();liste();area(a,pin)});a.appendChild(t);
 }
-$('pin').addEventListener('keydown',function(e){if(e.key==='Enter')$('entra').click()});
 $('entra').addEventListener('click',function(){
  var a=$('area');a.textContent='';
  if(!(window.crypto&&crypto.subtle)){a.appendChild(el('p','err','Non disponibile su questo browser.'));return}
- sha($('pin').value.trim()).then(function(h){if(h!==PINH){a.appendChild(el('p','err','PIN non corretto.'));return}area(a)});
+ var pin=$('pin').value.trim();sha(pin).then(function(h){if(h!==PINH){a.appendChild(el('p','err','PIN non corretto.'));return}area(a,pin);storico().then(function(n){if(n>0)area(a,pin)})});
 });
 
 </script>
