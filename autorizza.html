@@ -32,14 +32,14 @@ if(!id||!t){$('box').innerHTML='<h2>Link non valido</h2><p class="sub">Apri la r
 else{$('t').textContent=t;$('x').textContent=x||'';$('pin').focus()}
 
 function visto(){if(!id)return;try{if(sessionStorage.getItem('v'+id))return;sessionStorage.setItem('v'+id,'1')}catch(e){}
- fetch('https://ntfy.sh/'+RESP,{method:'POST',headers:{'Title':'Matteo ha visto la richiesta','Tags':'eyes'},body:'Matteo ha visto la tua richiesta [visto:'+id+']'}).catch(function(){})}
+ fetch('https://ntfy.sh/'+RESP,{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({topic:RESP,title:'Matteo ha visto la richiesta',tags:['eyes'],message:'Matteo ha visto la tua richiesta [visto:'+id+']'})}).catch(function(){})}
 visto();
 function risp(v){
  var pin=$('pin').value.trim();if(pin.length<4){msg('Inserisci il PIN di 4 cifre.','no');return}
  $('ok').disabled=$('no').disabled=true;msg('Controllo…');
  var h=(typeof crypto!=='undefined'&&crypto.subtle)?sha(pin):Promise.reject();
  h.then(function(h){if(h!==PINH){msg('PIN non corretto.','no');$('ok').disabled=$('no').disabled=false;return}
-  return fetch('https://ntfy.sh/'+RESP,{method:'POST',headers:{'Title':v==='ok'?'Matteo ha dato il consenso':'Matteo non ha dato il consenso','Tags':v==='ok'?'white_check_mark':'no_entry'},body:(v==='ok'?'Via libera al coupon «'+t+'»':'Coupon «'+t+'» non approvato')+' ['+v+':'+id+']'}).then(function(r){
+  return fetch('https://ntfy.sh/'+RESP,{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({topic:RESP,title:v==='ok'?'Matteo ha dato il consenso':'Matteo non ha dato il consenso',tags:[v==='ok'?'white_check_mark':'no_entry'],message:(v==='ok'?'Via libera al coupon «'+t+'»':'Coupon «'+t+'» non approvato')+' ['+v+':'+id+']'})}).then(function(r){
    if(!r.ok)throw 0;msg(v==='ok'?'Consenso dato. Eliana lo vedrà tra poco.':'Hai rifiutato. Eliana lo vedrà tra poco.','ok');$('pin').disabled=true})
  }).catch(function(){msg('Non sono riuscita a inviare la risposta. Controlla la connessione e riprova.','no');$('ok').disabled=$('no').disabled=false})}
 $('ok').addEventListener('click',function(){risp('ok')});$('no').addEventListener('click',function(){risp('no')});
