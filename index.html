@@ -406,10 +406,18 @@ function boom(){
 var NERR='';
 function ntfyPost(o){
  var top=o.topic||TOPIC;
- var ctrl=window.AbortController?new AbortController():null,tm=setTimeout(function(){if(ctrl)ctrl.abort()},9000);
+ var ctrl=window.AbortController?new AbortController():null,tm=setTimeout(function(){if(ctrl)ctrl.abort()},15000);
  return fetch('https://ntfy.sh/'+top,{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(o),signal:ctrl?ctrl.signal:undefined})
-  .then(function(r){clearTimeout(tm);if(r.ok){NERR='';return true}NERR='ntfy ha risposto '+r.status;return false})
-  .catch(function(e){clearTimeout(tm);NERR=(e&&e.name==='AbortError')?'la rete non risponde (tempo scaduto)':'la rete blocca ntfy.sh: estensione, firewall o offline';return false})}
+  .then(function(r){clearTimeout(tm);if(r.ok){NERR='';return true}NERR='ntfy ha risposto '+r.status;return fetch('https://ntfy.sh/'+top,{method:'POST',body:o.message||JSON.stringify(o)}).then(function(r2){return r2.ok}).catch(function(){return false})})
+  .catch(function(e){clearTimeout(tm);
+   return fetch('https://ntfy.sh/'+top,{method:'POST',body:o.message||JSON.stringify(o)})
+    .then(function(r2){if(r2.ok){NERR='';return true}return false})
+    .catch(function(){
+     NERR=(e&&e.name==='AbortError')?'la rete non risponde (tempo scaduto)':'la rete blocca ntfy.sh (estensione, firewall o offline)';
+     return false;
+    });
+  });
+}
 function invia(testo,id){
  var o={topic:TOPIC,title:'Massaggio richiesto',message:testo,priority:4,tags:['lion'],click:id&&location.protocol==='https:'?BASE+'visto.html?i='+encodeURIComponent(id):undefined};
  return ntfyPost(o).then(function(ok){if(ok||!/risposto 4/.test(NERR))return ok;return ntfyPost({topic:TOPIC,title:o.title,message:testo,priority:4})});
