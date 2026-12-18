@@ -541,7 +541,22 @@ function applicaSblocco(code){var b=B.filter(function(x){return x.code===code})[
  try{history.replaceState(null,'',location.pathname)}catch(e){}
  if(!(window.crypto&&crypto.subtle)||!HU[code]){toast('Link di sblocco non valido.');return}
  sha(tok).then(function(h){if(h===HU[code]){if(!applicaSblocco(code))toast('Questo buono è già disponibile.')}else toast('Link di sblocco non valido.')})})();
-function ctrlSblocchi(){return Promise.resolve()}
+// Sincronizzazione tra dispositivi: il Worker è la fonte dei buoni usati
+var WS={};try{WS=JSON.parse(localStorage.getItem('wseen')||'{}')}catch(e){}
+function sincUsati(){
+ return fetch(WORKER_URL+'/usati',{headers:{'X-App-Key':APP_KEY}}).then(function(r){return r.json()}).then(function(d){
+  if(!d||!d.ok||!Array.isArray(d.usati))return;
+  var now={},ch=false,sb=[];
+  d.usati.forEach(function(u){
+   if(!u||!/^MS-[A-Z0-9]{4}$/.test(u.id))return;now[u.id]=1;
+   if(!st[u.id]){st[u.id]=new Date(u.ts||u.visto||Date.now()).toLocaleDateString('it-IT',{day:'numeric',month:'long'});ch=true}});
+  Object.keys(WS).forEach(function(k){if(!now[k]&&st[k]){delete st[k];ch=true;sb.push(k)}});
+  WS=now;try{localStorage.setItem('wseen',JSON.stringify(WS))}catch(e){}
+  if(ch){salva();liste()}
+  if(sb.length)toast(sb.length===1?'Matteo ha riattivato un buono: puoi riscuoterlo di nuovo.':'Matteo ha riattivato '+sb.length+' buoni.')
+ }).catch(function(){})}
+sincUsati();setInterval(function(){if(!document.hidden)sincUsati()},20000);
+function ctrlSblocchi(){return sincUsati()}
 setTimeout(ctrlSblocchi,1500);document.addEventListener('visibilitychange',function(){if(!document.hidden)ctrlSblocchi()});
 function area(a,pin){
  a.textContent='';
