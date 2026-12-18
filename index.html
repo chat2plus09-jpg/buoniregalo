@@ -182,7 +182,7 @@ textarea{width:100%;font:400 16px/1.4 'Nunito Sans',system-ui,sans-serif;padding
 <p class="meta" style="margin:14px 0 6px">Se la notifica non parte</p><div class="chips"><button class="chip" id="diag">Controlla la connessione</button></div><p class="sub" id="diagt" style="font-size:14px" role="status"></p>
 <p class="sub" style="font-size:14px">Con gli avvisi attivi, il promemoria gentile arriva anche con l’app chiusa (su Android, con l’app installata). Su iPhone gli avvisi arrivano solo mentre l’app è aperta.</p>
 <p class="meta" style="margin:14px 0 6px">Notifiche di Matteo (facoltativo)</p>
-<p class="sub" style="font-size:14px">Le risposte ai tuoi coupon le vedi qui nell’app. Se vuoi anche una notifica a app chiusa, installa l’app gratuita ntfy e iscriviti al canale <strong id="rtopic"></strong>.</p>
+<p class="sub" style="font-size:14px">Le risposte di Matteo ai tuoi coupon le vedi qui nell’app.</p>
 </details>
 <h3>Area riservata</h3>
 <details><summary>Solo per Matteo</summary><div class="row" style="margin-top:10px"><input id="pin" type="password" inputmode="numeric" maxlength="4" placeholder="PIN" autocomplete="off"><button id="entra">Entra</button></div><div id="area"></div></details>
@@ -293,11 +293,12 @@ function statoVisto(k){
   return SEEN[k]?'Visto da Matteo alle '+ora(SEEN[k]):'In attesa di riscontro'
 }
 function aggVisto(){document.querySelectorAll('.vis').forEach(function(e){e.textContent=statoVisto(e.getAttribute('data-c'))})}
-function daControllare(){return MINE.some(function(c){return c.stato==='attesa'})||Object.keys(REQ).some(function(k){return st[k]&&(!ESITI[k]||ESITI[k].stato==='attesa')})}
+function inSospeso(k){return st[k]&&!SEEN[k]&&!ESITI[k]&&Date.now()-REQ[k]<7*864e5}
+function daControllare(){return MINE.some(function(c){return c.stato==='attesa'})||Object.keys(REQ).some(inSospeso)}
 function poll(){if(!daControllare())return Promise.resolve(false);
  var ids=[];
  MINE.forEach(function(c){if(c.stato==='attesa'&&ids.indexOf(c.id)<0)ids.push(c.id)});
- Object.keys(REQ).forEach(function(k){if(st[k]&&ids.indexOf(k)<0)ids.push(k)});
+ Object.keys(REQ).forEach(function(k){if(inSospeso(k)&&ids.indexOf(k)<0)ids.push(k)});
  return Promise.all(ids.map(function(id){
   return fetch(WORKER_URL+'/stato?id='+encodeURIComponent(id)).then(function(r){return r.json()}).catch(function(){return null});
  })).then(function(risultati){
@@ -348,7 +349,7 @@ function lenta(){if(!document.animations)return;var on=document.documentElement.
 function promemoria(){salvaStato();var r=$('rem');if(!SET.rem){r.hidden=true;return}
  var left=B.filter(function(b){return !st[b.code]}).length,last=0,sn=0;try{last=+localStorage.getItem('last')||+localStorage.getItem('first')||Date.now();sn=+localStorage.getItem('snooze')||0}catch(e){}
  if(left&&(Date.now()-last)/864e5>=21&&Date.now()>sn){$('remt').textContent='Hai ancora '+left+(left===1?' buono':' buoni')+' da riscuotere. Quando ti va, senza fretta.';r.hidden=false}else r.hidden=true}
-function impost(){var c=$('serachips');c.textContent='';[['auto','Automatico'],['on','Sempre'],['off','Mai']].forEach(function(o){var b=el('button','chip'+(SET.sera===o[0]?' on':''),o[1]);b.addEventListener('click',function(){SET.sera=o[0];saveSet();applicaSera();impost()});c.appendChild(b)});$('remtg').checked=SET.rem;$('rtopic').textContent=RESP}
+function impost(){var c=$('serachips');c.textContent='';[['auto','Automatico'],['on','Sempre'],['off','Mai']].forEach(function(o){var b=el('button','chip'+(SET.sera===o[0]?' on':''),o[1]);b.addEventListener('click',function(){SET.sera=o[0];saveSet();applicaSera();impost()});c.appendChild(b)});$('remtg').checked=SET.rem}
 $('diag').addEventListener('click',function(){var t=$('diagt'),i0=Date.now();t.textContent='Controllo…';
  fetch(WORKER_URL,{cache:'no-store'}).then(function(r){return r.text()}).then(function(txt){t.textContent='Connessione con il Worker: ok ✓ ('+(Date.now()-i0)+' ms — '+txt+').'})
  .catch(function(){t.textContent='Non riesco a raggiungere il Worker: controlla la rete o il blocco annunci.'})});
@@ -529,9 +530,10 @@ var SBL=null,NOTA='';
 function saveU(){try{localStorage.setItem('usatiM',JSON.stringify(USM))}catch(e){}}
 function usato(b){return !!(st[b.code]||USM[b.code])}
 function quando(b){var t=USM[b.code];if(t)return 'richiesto il '+new Date(t).toLocaleDateString('it-IT',{day:'numeric',month:'long'})+' alle '+ora(t);return st[b.code]?'riscosso il '+st[b.code]:''}
-function storico(){return Promise.resolve(0)}
+function storico(){return fetch(WORKER_URL+'/usati',{headers:{'X-App-Key':APP_KEY}}).then(function(r){return r.json()}).then(function(d){if(!d||!d.ok||!d.usati)return 0;var n=0;
+ d.usati.forEach(function(u){if(/^MS-[A-Z0-9]{4}$/.test(u.id)&&!USM[u.id]){USM[u.id]=u.ts||u.visto||Date.now();n++}});if(n)saveU();return n}).catch(function(){return 0})}
 function linkSblocco(b,pin){return sha('sblocca:'+pin+':'+b.code).then(function(h){return BASE+'?sblocca='+b.code+'.'+h.slice(0,10)})}
-function avvisaSblocco(b){return Promise.resolve()}
+function avvisaSblocco(b){return fetch(WORKER_URL+'/sblocca',{method:'POST',headers:{'Content-Type':'application/json','X-App-Key':APP_KEY},body:JSON.stringify({id:b.code})}).catch(function(){})}
 function sbloccaUno(b,pin,a){delete st[b.code];delete USM[b.code];salva();saveU();liste();avvisaSblocco(b);
  linkSblocco(b,pin).then(function(u){SBL={b:b,u:u};area(a,pin)})}
 function applicaSblocco(code){var b=B.filter(function(x){return x.code===code})[0];if(!b||!st[code])return false;delete st[code];salva();liste();toast('Matteo ha riattivato il buono «'+b.t+'»: puoi riscuoterlo di nuovo.');return true}
@@ -544,7 +546,7 @@ setTimeout(ctrlSblocchi,1500);document.addEventListener('visibilitychange',funct
 function area(a,pin){
  a.textContent='';
  var n=el('div','msg');n.appendChild(el('strong',null,'Notifiche Telegram'));n.appendChild(el('br'));
- n.appendChild(document.createTextNode('Le richieste arrivano sul bot Telegram collegato a notifiche-buoni.'));
+ n.appendChild(document.createTextNode('Le richieste arrivano sul bot Telegram. Tocca «Visto ✓» sui buoni e «Approva» o «Rifiuta» sui coupon di Eliana.'));
  var pr=el('button','ghost','Invia notifica di prova');pr.style.marginTop='10px';pr.addEventListener('click',function(){pr.textContent='Invio…';invia('Prova: le notifiche funzionano ✓','PROVA').then(function(ok){pr.textContent=ok?'Inviata ✓':'Non partita: '+(NERR||'riprova')})});
  n.appendChild(el('br'));n.appendChild(pr);a.appendChild(n);
  if(SBL){var s=el('div','msg');s.appendChild(el('strong',null,'Buono «'+SBL.b.t+'» riattivato'));s.appendChild(el('br'));s.appendChild(document.createTextNode('Eliana lo riceve appena apre l’app (entro 12 ore). Per esserne sicuro, mandale il link:'));
@@ -563,10 +565,11 @@ function area(a,pin){
   var s=el('button','ghost','Sblocca');s.addEventListener('click',function(){sbloccaUno(b,pin,a)});r.appendChild(s);a.appendChild(r)});
  var t=el('button',null,'Sblocca tutti');t.addEventListener('click',function(){us.forEach(function(b){avvisaSblocco(b)});st={};USM={};salva();saveU();liste();area(a,pin)});a.appendChild(t);
 }
+setInterval(function(){var a=$('area');if(document.hidden||!window.__apin||!a||!a.textContent)return;storico().then(function(n){if(n>0)area(a,window.__apin)})},15000);
 $('entra').addEventListener('click',function(){
  var a=$('area');a.textContent='';
  if(!(window.crypto&&crypto.subtle)){a.appendChild(el('p','err','Non disponibile su questo browser.'));return}
- var pin=$('pin').value.trim();sha(pin).then(function(h){if(h!==PINH){a.appendChild(el('p','err','PIN non corretto.'));return}area(a,pin);storico().then(function(n){if(n>0)area(a,pin)})});
+ var pin=$('pin').value.trim();sha(pin).then(function(h){if(h!==PINH){a.appendChild(el('p','err','PIN non corretto.'));return}window.__apin=pin;area(a,pin);storico().then(function(n){if(n>0)area(a,pin)})});
 });
 
 </script>
