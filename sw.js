@@ -1,6 +1,6 @@
-const CACHE = 'massaggi-v23';
+const CACHE = 'massaggi-v24';
 const STATO = 'massaggi-stato';
-const FILES = ['./', './index.html', './manifest.webmanifest',
+const FILES = ['./', './index.html', './manifest.webmanifest', './foto-crea.jpg',
   './icons/icon-192.png', './icons/icon-512.png', './icons/icon-maskable-512.png', './icons/apple-touch-icon.png'];
 self.addEventListener('install', e => {
   e.waitUntil(caches.open(CACHE).then(c => c.addAll(FILES)).then(() => self.skipWaiting()));
