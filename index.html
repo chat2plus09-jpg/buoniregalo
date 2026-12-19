@@ -156,6 +156,7 @@ textarea{width:100%;font:400 16px/1.4 'Nunito Sans',system-ui,sans-serif;padding
 @media print{button,.btn{display:none}}
 
 /* ===== Natale elegante e dinamico ===== */
+section>h3{margin:34px 0 10px;padding-top:24px;background:linear-gradient(90deg,transparent,var(--brass) 18%,var(--brass) 82%,transparent) top/100% 1px no-repeat}
 :root{--flake:rgba(190,140,50,.6)}
 @media (prefers-color-scheme: dark){:root:not([data-theme="light"]){--flake:rgba(255,255,255,.85)}}
 :root[data-theme="dark"],:root[data-sera]{--flake:rgba(255,255,255,.85)}
@@ -222,6 +223,7 @@ input:focus,textarea:focus{border-color:var(--brass);box-shadow:0 0 0 3px color-
 <label class="ck"><input type="checkbox" id="remtg" checked> Promemoria gentili, dopo qualche settimana senza buoni usati</label>
 <p class="meta" style="margin:14px 0 6px">Tema serale</p><div class="chips" id="serachips"></div>
 <p class="sub" style="font-size:14px">Dopo il tramonto la pagina si scalda e le animazioni rallentano.</p>
+<p class="meta" style="margin:14px 0 6px">Neve</p><div class="chips"><button class="chip" id="nevebtn">Rimuovi la neve</button></div>
 <p class="meta" style="margin:14px 0 6px">Avvisi sul telefono (facoltativo)</p>
 <div class="chips"><button class="chip" id="avvbtn">Attiva gli avvisi</button></div><p class="sub" id="avvst" style="font-size:14px"></p>
 <p class="meta" style="margin:14px 0 6px">Se la notifica non parte</p><div class="chips"><button class="chip" id="diag">Controlla la connessione</button></div><p class="sub" id="diagt" style="font-size:14px" role="status"></p>
@@ -398,6 +400,8 @@ function impost(){var c=$('serachips');c.textContent='';[['auto','Automatico'],[
 $('diag').addEventListener('click',function(){var t=$('diagt'),i0=Date.now();t.textContent='Controllo…';
  fetch(WORKER_URL,{cache:'no-store'}).then(function(r){return r.text()}).then(function(txt){t.textContent='Connessione con il Worker: ok ✓ ('+(Date.now()-i0)+' ms — '+txt+').'})
  .catch(function(){t.textContent='Non riesco a raggiungere il Worker: controlla la rete o il blocco annunci.'})});
+function neveUI(){var b=$('nevebtn');if(b)b.textContent=SET.neve==='off'?'Rimetti la neve':'Rimuovi la neve'}neveUI();
+$('nevebtn').addEventListener('click',function(){SET.neve=SET.neve==='off'?'on':'off';saveSet();neveUI()});
 $('remtg').addEventListener('change',function(){SET.rem=this.checked;saveSet();promemoria()});
 $('remok').addEventListener('click',function(){try{localStorage.setItem('snooze',Date.now()+14*864e5)}catch(e){}salvaStato();$('rem').hidden=true});
 $('remno').addEventListener('click',function(){SET.rem=false;saveSet();$('remtg').checked=false;salvaStato();$('rem').hidden=true});
@@ -637,13 +641,14 @@ $('entra').addEventListener('click',function(){
 (function(){
  var rm=matchMedia('(prefers-reduced-motion:reduce)').matches,c=document.getElementById('snow');
  if(rm){if(c)c.remove();return}
- var x=c.getContext('2d'),W,H,P=[],dpr=Math.min(window.devicePixelRatio||1,2),col='rgba(255,255,255,.85)',f=0;
+ var x=c.getContext('2d'),W,H,P=[],dpr=Math.min(window.devicePixelRatio||1,2),col='rgba(255,255,255,.85)',f=0,off=false;
  function rs(){W=innerWidth;H=innerHeight;c.width=W*dpr;c.height=H*dpr;x.setTransform(dpr,0,0,dpr,0,0);
   var n=Math.round(Math.min(80,W/8));P=[];
   for(var i=0;i<n;i++)P.push({x:Math.random()*W,y:Math.random()*H,r:.8+Math.random()*2.6,v:.3+Math.random()*.8,s:Math.random()*6.28,d:.4+Math.random()*.9})}
  function cl(){var v=getComputedStyle(document.documentElement).getPropertyValue('--flake').trim();if(v)col=v}
  function t(){
-  if(!document.hidden){
+  if(window.SET&&window.SET.neve==='off'){if(!off){x.clearRect(0,0,W,H);off=true}}
+  else if(!document.hidden){off=false;
    if(f++%90===0)cl();
    x.clearRect(0,0,W,H);x.fillStyle=col;
    for(var i=0;i<P.length;i++){var p=P[i];
