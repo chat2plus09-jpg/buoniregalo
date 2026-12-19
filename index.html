@@ -2,8 +2,9 @@
 <html lang="it">
 <head>
 <meta charset="utf-8">
+<meta name="robots" content="noindex, nofollow">
 <title>Riscuoti il tuo massaggio</title>
-<meta name="claude:search" content="Pagina per riscuotere buoni massaggio inserendo il codice stampato sul coupon. Mostra il tipo di massaggio e la durata, poi prepara un messaggio WhatsApp con la richiesta. Stile sobrio da centro benessere, in verde e oro.">
+<meta name="claude:search" content="Pagina per riscuotere buoni massaggio inserendo il codice stampato sul coupon. Mostra il tipo di massaggio e la durata, poi prepara un messaggio WhatsApp con la richiesta. Stile natalizio ed elegante in rosso, oro e verde, con neve che cade e una foto in bianco e nero.">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <link rel="manifest" href="manifest.webmanifest">
 <meta name="theme-color" content="#1F5B3F">
@@ -153,14 +154,56 @@ textarea{width:100%;font:400 16px/1.4 'Nunito Sans',system-ui,sans-serif;padding
 .acc{margin:8px 0 10px;font-size:14px;color:var(--muted)}.acc strong{color:var(--brass);font-weight:800}
 @media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}.cd span{opacity:1!important}}
 @media print{button,.btn{display:none}}
+
+/* ===== Natale elegante e dinamico ===== */
+:root{--flake:rgba(190,140,50,.6)}
+@media (prefers-color-scheme: dark){:root:not([data-theme="light"]){--flake:rgba(255,255,255,.85)}}
+:root[data-theme="dark"],:root[data-sera]{--flake:rgba(255,255,255,.85)}
+body{background:radial-gradient(820px 380px at 50% -80px,color-mix(in srgb,var(--brass) 30%,transparent),transparent),radial-gradient(520px 420px at -8% 38%,color-mix(in srgb,var(--green) 11%,transparent),transparent),radial-gradient(520px 420px at 108% 70%,color-mix(in srgb,#2F7D4F 14%,transparent),transparent),var(--bg)}
+#snow{position:fixed;inset:0;width:100%;height:100%;pointer-events:none;z-index:40}
+.hero{margin-bottom:30px}
+.frame{position:relative;width:min(74vw,290px);margin:14px auto 30px;will-change:transform}
+.ph{position:relative;aspect-ratio:4/5;border-radius:999px 999px 26px 26px;overflow:hidden;background:#111;box-shadow:0 0 0 6px var(--bg),0 0 0 7.5px color-mix(in srgb,var(--brass) 75%,transparent),0 34px 54px -26px rgba(40,6,12,.65);animation:rise 1.1s .15s cubic-bezier(.2,.8,.2,1) both}
+.ph img{display:block;width:100%;height:100%;object-fit:cover;transform-origin:35% 55%;animation:kb 22s ease-in-out infinite alternate}
+@keyframes kb{from{transform:scale(1.02)}to{transform:scale(1.16) translate(-2.5%,-1.5%)}}
+.ph:after{content:'';position:absolute;inset:0;pointer-events:none;background:linear-gradient(180deg,rgba(0,0,0,0) 42%,rgba(130,14,28,.58)),radial-gradient(120% 85% at 50% 30%,transparent 52%,rgba(0,0,0,.38))}
+@keyframes rise{from{opacity:0;transform:translateY(22px) scale(.96)}}
+.gar{position:absolute;left:-17%;width:134%;top:-20px;height:auto;z-index:3;overflow:visible;pointer-events:none;filter:drop-shadow(0 5px 5px rgba(0,0,0,.28))}
+.bl{animation:tw 2.4s ease-in-out infinite}
+@keyframes tw{0%,100%{opacity:1}50%{opacity:.42}}
+.plq{position:absolute;left:50%;bottom:-15px;transform:translateX(-50%);z-index:4;white-space:nowrap;padding:6px 20px;border-radius:99px;background:var(--card);border:1px solid var(--brass);color:var(--green);font:800 11px 'Nunito Sans',sans-serif;letter-spacing:.26em;text-transform:uppercase;box-shadow:0 10px 20px -10px rgba(0,0,0,.5)}
+.sp i{position:absolute;z-index:4;font-style:normal;font-size:18px;color:var(--brass);text-shadow:0 0 10px var(--brass);animation:sp 3s ease-in-out infinite}
+@keyframes sp{0%,100%{opacity:.15;transform:scale(.6) rotate(0)}50%{opacity:1;transform:scale(1.25) rotate(25deg)}}
+h1{font-size:40px;letter-spacing:-.01em;animation:up .9s .35s cubic-bezier(.2,.8,.2,1) both}
+.hero .sub{animation:up .9s .5s cubic-bezier(.2,.8,.2,1) both}
+.hero .prog{animation:up .9s .65s cubic-bezier(.2,.8,.2,1) both}
+h1:after{content:'✦';display:block;margin:10px auto 0;font:400 16px/1 'Nunito Sans',sans-serif;color:var(--brass);letter-spacing:.9em;text-indent:.9em;text-shadow:0 0 12px var(--brass)}
+@keyframes up{from{opacity:0;transform:translateY(16px)}}
+.box,.tile,.it,.rem,.ios{animation:up .65s cubic-bezier(.2,.8,.2,1) both}
+.tile:nth-child(2){animation-delay:.05s}.tile:nth-child(3){animation-delay:.1s}.tile:nth-child(4){animation-delay:.15s}.tile:nth-child(5){animation-delay:.2s}.tile:nth-child(6){animation-delay:.25s}
+.box{position:relative;border-color:color-mix(in srgb,var(--brass) 38%,var(--line));box-shadow:0 22px 44px -32px rgba(60,10,20,.55)}
+.box:before{content:'';position:absolute;left:22px;right:22px;top:-1px;height:2px;background:linear-gradient(90deg,transparent,var(--brass),transparent);opacity:.85}
+h3:before{content:'✦';color:var(--brass);font:400 .6em 'Nunito Sans',sans-serif;margin-right:9px;vertical-align:.18em}
+.tabs{position:sticky;top:calc(env(safe-area-inset-top,0px) + 8px);z-index:30;background:color-mix(in srgb,var(--card) 76%,transparent);-webkit-backdrop-filter:blur(16px) saturate(1.4);backdrop-filter:blur(16px) saturate(1.4);box-shadow:0 14px 30px -20px rgba(0,0,0,.6)}
+.tab{transition:background .35s,color .35s,transform .15s}
+.tab.on{background:linear-gradient(135deg,var(--green),color-mix(in srgb,var(--green) 66%,#30000a));box-shadow:0 8px 18px -10px var(--green)}
+button:not(.ghost):not(.tab):not(.chip):not(.tile):not(.tg){position:relative;overflow:hidden;background:linear-gradient(135deg,var(--green),color-mix(in srgb,var(--green) 68%,#30000a));box-shadow:0 10px 22px -12px var(--green)}
+button:not(.ghost):not(.tab):not(.chip):not(.tile):not(.tg):after{content:'';position:absolute;top:0;bottom:0;left:-70%;width:45%;background:linear-gradient(100deg,transparent,rgba(255,255,255,.35),transparent);transform:skewX(-18deg);animation:sh2 5s 1.5s ease-in-out infinite}
+@keyframes sh2{0%,70%{left:-70%}100%{left:140%}}
+.tile{transition:transform .25s,box-shadow .25s,border-color .25s}
+.tile:hover{transform:translateY(-4px);border-color:var(--brass);box-shadow:0 16px 26px -18px rgba(0,0,0,.6)}
+.tkt{box-shadow:0 26px 50px -30px rgba(60,10,20,.7)}
+input:focus,textarea:focus{border-color:var(--brass);box-shadow:0 0 0 3px color-mix(in srgb,var(--brass) 28%,transparent);outline:0}
+@media (max-width:380px){h1{font-size:34px}}
+@media (prefers-reduced-motion:reduce){.ph img{transform:none!important}.frame{transform:none!important}#snow{display:none}}
 </style>
 </head>
 <body>
 <div id="intro" class="intro"><svg class="lion" viewBox="-4 -4 208 208" aria-hidden="true"><circle cx="100" cy="100" r="96" fill="none" stroke="#E4B965" stroke-width="4"/><circle cx="100" cy="100" r="90" fill="none" stroke="#E4B965" stroke-width="1.2" opacity=".6"/><circle class="wv2" cx="100" cy="112" r="40" fill="none" stroke="#E4B965" stroke-width="2"/><circle class="wv2" style="animation-delay:.5s" cx="100" cy="112" r="40" fill="none" stroke="#E4B965" stroke-width="2"/><circle class="wv2" style="animation-delay:.8s" cx="100" cy="112" r="40" fill="none" stroke="#E4B965" stroke-width="2"/><g class="lh"><g transform="translate(100 106) scale(.8) translate(-100 -104)"><ellipse cx="100" cy="34" rx="17" ry="33" fill="#8F6A1F" transform="rotate(0.0 100 104)"/><ellipse cx="100" cy="34" rx="17" ry="33" fill="#8F6A1F" transform="rotate(25.7 100 104)"/><ellipse cx="100" cy="34" rx="17" ry="33" fill="#8F6A1F" transform="rotate(51.4 100 104)"/><ellipse cx="100" cy="34" rx="17" ry="33" fill="#8F6A1F" transform="rotate(77.1 100 104)"/><ellipse cx="100" cy="34" rx="17" ry="33" fill="#8F6A1F" transform="rotate(102.9 100 104)"/><ellipse cx="100" cy="34" rx="17" ry="33" fill="#8F6A1F" transform="rotate(128.6 100 104)"/><ellipse cx="100" cy="34" rx="17" ry="33" fill="#8F6A1F" transform="rotate(154.3 100 104)"/><ellipse cx="100" cy="34" rx="17" ry="33" fill="#8F6A1F" transform="rotate(180.0 100 104)"/><ellipse cx="100" cy="34" rx="17" ry="33" fill="#8F6A1F" transform="rotate(205.7 100 104)"/><ellipse cx="100" cy="34" rx="17" ry="33" fill="#8F6A1F" transform="rotate(231.4 100 104)"/><ellipse cx="100" cy="34" rx="17" ry="33" fill="#8F6A1F" transform="rotate(257.1 100 104)"/><ellipse cx="100" cy="34" rx="17" ry="33" fill="#8F6A1F" transform="rotate(282.9 100 104)"/><ellipse cx="100" cy="34" rx="17" ry="33" fill="#8F6A1F" transform="rotate(308.6 100 104)"/><ellipse cx="100" cy="34" rx="17" ry="33" fill="#8F6A1F" transform="rotate(334.3 100 104)"/><ellipse cx="100" cy="46" rx="15" ry="27" fill="#B98A2E" transform="rotate(12.9 100 104)"/><ellipse cx="100" cy="46" rx="15" ry="27" fill="#B98A2E" transform="rotate(38.6 100 104)"/><ellipse cx="100" cy="46" rx="15" ry="27" fill="#B98A2E" transform="rotate(64.3 100 104)"/><ellipse cx="100" cy="46" rx="15" ry="27" fill="#B98A2E" transform="rotate(90.0 100 104)"/><ellipse cx="100" cy="46" rx="15" ry="27" fill="#B98A2E" transform="rotate(115.7 100 104)"/><ellipse cx="100" cy="46" rx="15" ry="27" fill="#B98A2E" transform="rotate(141.4 100 104)"/><ellipse cx="100" cy="46" rx="15" ry="27" fill="#B98A2E" transform="rotate(167.1 100 104)"/><ellipse cx="100" cy="46" rx="15" ry="27" fill="#B98A2E" transform="rotate(192.9 100 104)"/><ellipse cx="100" cy="46" rx="15" ry="27" fill="#B98A2E" transform="rotate(218.6 100 104)"/><ellipse cx="100" cy="46" rx="15" ry="27" fill="#B98A2E" transform="rotate(244.3 100 104)"/><ellipse cx="100" cy="46" rx="15" ry="27" fill="#B98A2E" transform="rotate(270.0 100 104)"/><ellipse cx="100" cy="46" rx="15" ry="27" fill="#B98A2E" transform="rotate(295.7 100 104)"/><ellipse cx="100" cy="46" rx="15" ry="27" fill="#B98A2E" transform="rotate(321.4 100 104)"/><ellipse cx="100" cy="46" rx="15" ry="27" fill="#B98A2E" transform="rotate(347.1 100 104)"/><circle cx="64" cy="68" r="14" fill="#C98F2E"/><circle cx="64" cy="68" r="7" fill="#7A4A2A"/><circle cx="136" cy="68" r="14" fill="#C98F2E"/><circle cx="136" cy="68" r="7" fill="#7A4A2A"/><ellipse cx="100" cy="108" rx="44" ry="48" fill="#D9A441"/><ellipse cx="100" cy="126" rx="27" ry="20" fill="#F2D58E"/><ellipse cx="82" cy="95" rx="7.5" ry="4.5" fill="#fff"/><circle cx="83" cy="95" r="3" fill="#2A1A10"/><ellipse cx="118" cy="95" rx="7.5" ry="4.5" fill="#fff"/><circle cx="117" cy="95" r="3" fill="#2A1A10"/><path d="M70 84 92 93M130 84 108 93" stroke="#5A3A12" stroke-width="4" stroke-linecap="round"/><g class="mi"><path d="M80 130Q100 123 120 130Q118 156 100 160Q82 156 80 130Z" fill="#6B1620"/><ellipse cx="100" cy="151" rx="10" ry="5" fill="#D4566B"/><path d="M86 130l3 11 3-11zM108 130l3 11 3-11z" fill="#fff"/></g><path d="M92 112h16l-8 10z" fill="#4A2020"/><path d="M80 130Q100 123 120 130" stroke="#5A3A12" stroke-width="2.4" fill="none" stroke-linecap="round"/><g class="jw"><path d="M78 142Q100 176 122 142Q100 152 78 142Z" fill="#D9A441"/><path d="M90 146l2.5-6 2.5 6zM105 146l2.5-6 2.5 6z" fill="#fff"/></g><path d="M66 34Q84 -22 134 -4Q142 16 140 34Z" fill="#C2272D"/><path d="M88 14Q110 -8 130 -2" stroke="#E0555A" stroke-width="3" fill="none" stroke-linecap="round"/><rect x="60" y="29" width="84" height="15" rx="7.5" fill="#FFF8F0"/><circle cx="136" cy="-6" r="9" fill="#FFF8F0"/></g></g></svg><p class="p1">Matteo presenta</p><p class="p2">I buoni di Eliana</p><div class="rughint" id="rughint" hidden>Tocca per sentire il ruggito</div></div>
-<canvas id="cf"></canvas>
+<canvas id="cf"></canvas><canvas id="snow" aria-hidden="true"></canvas>
 <main>
 <div class="top"><button class="tg" id="tg" aria-label="Cambia tema"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="9"/><path d="M12 3a9 9 0 0 0 0 18z" fill="currentColor"/></svg></button></div>
-<header class="hero"><div class="fx" aria-hidden="true"><span style="left:8%;animation-delay:0.0s;animation-duration:8s"></span><span style="left:22%;animation-delay:2.5s;animation-duration:9s"></span><span style="left:38%;animation-delay:5.0s;animation-duration:7s"></span><span style="left:55%;animation-delay:1.2s;animation-duration:10s"></span><span style="left:70%;animation-delay:3.8s;animation-duration:8s"></span><span style="left:84%;animation-delay:6.0s;animation-duration:9s"></span><span style="left:93%;animation-delay:0.8s;animation-duration:7s"></span></div><svg class="can" viewBox="0 0 80 96" width="72" height="86" aria-hidden="true"><defs><radialGradient id="gl"><stop offset="0" stop-color="#E0B65C" stop-opacity=".55"/><stop offset="1" stop-color="#E0B65C" stop-opacity="0"/></radialGradient></defs><circle class="glow" cx="40" cy="30" r="30" fill="url(#gl)"/><rect x="28" y="46" width="24" height="42" rx="4" fill="#B3262E" stroke="var(--brass)" stroke-width="2"/><path d="M33 50v34" stroke="#fff" stroke-opacity=".28" stroke-width="3" stroke-linecap="round"/><path d="M40 46v-6" stroke="var(--ink)" stroke-width="2" stroke-linecap="round"/><path class="fl" d="M40 14c7 8 8 14 0 24-8-10-7-16 0-24z" fill="var(--brass)"/><g transform="translate(40 87)"><ellipse cx="-10" cy="-3" rx="11" ry="4.8" fill="#2F7D4F" transform="rotate(-22 -10 -3)"/><ellipse cx="10" cy="-3" rx="11" ry="4.8" fill="#2F7D4F" transform="rotate(22 10 -3)"/><circle cx="-3" cy="-4" r="3.2" fill="#C2272D"/><circle cx="3" cy="-5" r="3.2" fill="#C2272D"/><circle cx="0" cy="-8.4" r="3.2" fill="#C2272D"/></g></svg><h1>Eliana, riscuoti il tuo massaggio</h1><p class="sub">Buon Natale! Inserisci il codice che trovi sul tuo buono.</p><div class="prog"><div class="bar"><i id="bar"></i></div><span id="cnt"></span></div></header>
+<header class="hero"><div class="fx" aria-hidden="true"><span style="left:8%;animation-delay:0.0s;animation-duration:8s"></span><span style="left:22%;animation-delay:2.5s;animation-duration:9s"></span><span style="left:38%;animation-delay:5.0s;animation-duration:7s"></span><span style="left:55%;animation-delay:1.2s;animation-duration:10s"></span><span style="left:70%;animation-delay:3.8s;animation-duration:8s"></span><span style="left:84%;animation-delay:6.0s;animation-duration:9s"></span><span style="left:93%;animation-delay:0.8s;animation-duration:7s"></span></div><div class="frame"><div class="sp" aria-hidden="true"><i style="left:-6%;top:34%;animation-delay:.2s">✦</i><i style="right:-7%;top:52%;animation-delay:1.1s">✦</i><i style="left:6%;top:86%;animation-delay:1.9s;font-size:12px">✦</i></div><svg class="gar" viewBox="0 0 400 84" aria-hidden="true"><path d="M-10 12 Q100 70 200 16 Q300 70 410 12" fill="none" stroke="#1d3b2a" stroke-width="2.2"/><g class="bl" style="animation-delay:0.00s"><path d="M16.3 24.3v5" stroke="#1d3b2a" stroke-width="1.4"/><circle cx="16.3" cy="35.3" r="10" fill="#E8383D" opacity=".28"/><ellipse cx="16.3" cy="34.3" rx="3.6" ry="5" fill="#E8383D"/><ellipse cx="15.3" cy="32.8" rx="1" ry="1.6" fill="#fff" opacity=".7"/></g><g class="bl" style="animation-delay:0.37s"><path d="M59.4 37.7v5" stroke="#1d3b2a" stroke-width="1.4"/><circle cx="59.4" cy="48.7" r="10" fill="#F5C56C" opacity=".28"/><ellipse cx="59.4" cy="47.7" rx="3.6" ry="5" fill="#F5C56C"/><ellipse cx="58.4" cy="46.2" rx="1" ry="1.6" fill="#fff" opacity=".7"/></g><g class="bl" style="animation-delay:0.74s"><path d="M101.7 42.0v5" stroke="#1d3b2a" stroke-width="1.4"/><circle cx="101.7" cy="53.0" r="10" fill="#46B574" opacity=".28"/><ellipse cx="101.7" cy="52.0" rx="3.6" ry="5" fill="#46B574"/><ellipse cx="100.7" cy="50.5" rx="1" ry="1.6" fill="#fff" opacity=".7"/></g><g class="bl" style="animation-delay:1.11s"><path d="M143.2 37.5v5" stroke="#1d3b2a" stroke-width="1.4"/><circle cx="143.2" cy="48.5" r="10" fill="#FFF6E0" opacity=".28"/><ellipse cx="143.2" cy="47.5" rx="3.6" ry="5" fill="#FFF6E0"/><ellipse cx="142.2" cy="46.0" rx="1" ry="1.6" fill="#fff" opacity=".7"/></g><g class="bl" style="animation-delay:1.48s"><path d="M183.9 23.9v5" stroke="#1d3b2a" stroke-width="1.4"/><circle cx="183.9" cy="34.9" r="10" fill="#E8383D" opacity=".28"/><ellipse cx="183.9" cy="33.9" rx="3.6" ry="5" fill="#E8383D"/><ellipse cx="182.9" cy="32.4" rx="1" ry="1.6" fill="#fff" opacity=".7"/></g><g class="bl" style="animation-delay:1.85s"><path d="M224.1 27.3v5" stroke="#1d3b2a" stroke-width="1.4"/><circle cx="224.1" cy="38.3" r="10" fill="#F5C56C" opacity=".28"/><ellipse cx="224.1" cy="37.3" rx="3.6" ry="5" fill="#F5C56C"/><ellipse cx="223.1" cy="35.8" rx="1" ry="1.6" fill="#fff" opacity=".7"/></g><g class="bl" style="animation-delay:2.22s"><path d="M265.0 39.1v5" stroke="#1d3b2a" stroke-width="1.4"/><circle cx="265.0" cy="50.1" r="10" fill="#46B574" opacity=".28"/><ellipse cx="265.0" cy="49.1" rx="3.6" ry="5" fill="#46B574"/><ellipse cx="264.0" cy="47.6" rx="1" ry="1.6" fill="#fff" opacity=".7"/></g><g class="bl" style="animation-delay:0.19s"><path d="M306.7 41.9v5" stroke="#1d3b2a" stroke-width="1.4"/><circle cx="306.7" cy="52.9" r="10" fill="#FFF6E0" opacity=".28"/><ellipse cx="306.7" cy="51.9" rx="3.6" ry="5" fill="#FFF6E0"/><ellipse cx="305.7" cy="50.4" rx="1" ry="1.6" fill="#fff" opacity=".7"/></g><g class="bl" style="animation-delay:0.56s"><path d="M349.2 35.7v5" stroke="#1d3b2a" stroke-width="1.4"/><circle cx="349.2" cy="46.7" r="10" fill="#E8383D" opacity=".28"/><ellipse cx="349.2" cy="45.7" rx="3.6" ry="5" fill="#E8383D"/><ellipse cx="348.2" cy="44.2" rx="1" ry="1.6" fill="#fff" opacity=".7"/></g><g class="bl" style="animation-delay:0.93s"><path d="M392.5 20.6v5" stroke="#1d3b2a" stroke-width="1.4"/><circle cx="392.5" cy="31.6" r="10" fill="#F5C56C" opacity=".28"/><ellipse cx="392.5" cy="30.6" rx="3.6" ry="5" fill="#F5C56C"/><ellipse cx="391.5" cy="29.1" rx="1" ry="1.6" fill="#fff" opacity=".7"/></g></svg><div class="ph"><img src="foto-hero.jpg" alt="Matteo ed Eliana, in bianco e nero" width="760" height="950" fetchpriority="high"></div><span class="plq">Natale 2026</span></div><h1>Eliana, riscuoti il tuo massaggio</h1><p class="sub">Buon Natale! Inserisci il codice che trovi sul tuo buono.</p><div class="prog"><div class="bar"><i id="bar"></i></div><span id="cnt"></span></div></header>
 <div class="tabs" role="tablist"><button class="tab on" data-v="home">Riscuoti</button><button class="tab" data-v="scegli">Scegli</button><button class="tab" data-v="crea">Crea il tuo</button></div>
 <section id="v-home">
 <div class="rem" id="rem" hidden><p id="remt"></p><div class="acts"><button class="ghost" id="remok" style="min-height:40px">Va bene</button><button class="ghost" id="remno" style="min-height:40px">Non ricordarmelo più</button></div></div>
@@ -590,6 +633,30 @@ $('entra').addEventListener('click',function(){
  var pin=$('pin').value.trim();sha(pin).then(function(h){if(h!==PINH){a.appendChild(el('p','err','PIN non corretto.'));return}window.__apin=pin;area(a,pin);storico().then(function(n){if(n>0)area(a,pin)})});
 });
 
+</script>
+<script>
+(function(){
+ var rm=matchMedia('(prefers-reduced-motion:reduce)').matches,c=document.getElementById('snow');
+ if(rm){if(c)c.remove();return}
+ var x=c.getContext('2d'),W,H,P=[],dpr=Math.min(window.devicePixelRatio||1,2),col='rgba(255,255,255,.85)',f=0;
+ function rs(){W=innerWidth;H=innerHeight;c.width=W*dpr;c.height=H*dpr;x.setTransform(dpr,0,0,dpr,0,0);
+  var n=Math.round(Math.min(80,W/8));P=[];
+  for(var i=0;i<n;i++)P.push({x:Math.random()*W,y:Math.random()*H,r:.8+Math.random()*2.6,v:.3+Math.random()*.8,s:Math.random()*6.28,d:.4+Math.random()*.9})}
+ function cl(){var v=getComputedStyle(document.documentElement).getPropertyValue('--flake').trim();if(v)col=v}
+ function t(){
+  if(!document.hidden){
+   if(f++%90===0)cl();
+   x.clearRect(0,0,W,H);x.fillStyle=col;
+   for(var i=0;i<P.length;i++){var p=P[i];
+    p.y+=p.v*(.6+p.r/3);p.s+=.012;p.x+=Math.sin(p.s)*p.d*.5;
+    if(p.y>H+6){p.y=-6;p.x=Math.random()*W}
+    x.beginPath();x.arc(p.x,p.y,p.r,0,6.283);x.fill()}
+  }
+  requestAnimationFrame(t)}
+ addEventListener('resize',rs);rs();t();
+ var fr=document.querySelector('.frame'),tk=false;
+ if(fr)addEventListener('scroll',function(){if(tk)return;tk=true;requestAnimationFrame(function(){fr.style.transform='translateY('+Math.min(scrollY,600)*-.08+'px)';tk=false})},{passive:true});
+})();
 </script>
 </body>
 </html>
