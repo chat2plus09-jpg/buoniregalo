@@ -1,4 +1,4 @@
-const CACHE = 'massaggi-v25';
+const CACHE = 'massaggi-v24';
 const STATO = 'massaggi-stato';
 const FILES = ['./', './index.html', './manifest.webmanifest', './foto-crea.jpg',
   './icons/icon-192.png', './icons/icon-512.png', './icons/icon-maskable-512.png', './icons/apple-touch-icon.png'];
@@ -11,6 +11,7 @@ self.addEventListener('activate', e => {
 self.addEventListener('fetch', e => {
   if (e.request.method !== 'GET') return;
   if (new URL(e.request.url).origin !== self.location.origin) return;
+  if (e.request.headers.has('range')) return;
   e.respondWith(
     fetch(e.request).then(r => {
       if (r && r.ok && new URL(e.request.url).origin === location.origin) {
