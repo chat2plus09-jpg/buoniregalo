@@ -259,7 +259,7 @@ main{padding-top:46px}.top{gap:10px}
 .luci-top svg{display:block}
 .luci-top .bl circle:first-of-type{opacity:calc(var(--lux)*.4)}
 .gar,.arc{opacity:calc(.22 + var(--lux)*.78)}
-.gar{filter:drop-shadow(0 5px 5px rgba(0,0,0,.28)) drop-shadow(0 0 calc(var(--lux)*8px) rgba(255,205,110,.6))}
+.gar{filter:drop-shadow(0 5px 5px rgba(0,0,0,.28))}
 .gar .bl circle:first-of-type{opacity:calc(var(--lux)*.4)}
 :root.flash{--lux:1!important}
 .arc{position:absolute;inset:0;z-index:5;pointer-events:none}
@@ -339,18 +339,16 @@ h1{touch-action:pan-y;-webkit-user-select:none;user-select:none;-webkit-tap-high
 @keyframes pop{40%{transform:scale(1.16)}}
 /* lucine: effetti */
 .bu{animation:none}
-[data-lm="chase"] .bu,[data-lm="chase"] .lb{animation:lmc 2.8s linear infinite;animation-delay:calc(var(--i)*-.2s)}
+[data-lm="chase"] .bu .li,[data-lm="chase"] .lb{animation:lmc 2.8s linear infinite;animation-delay:calc(var(--i)*-.2s)}
 @keyframes lmc{0%{opacity:.3}8%,30%{opacity:1}46%,100%{opacity:.3}}
-[data-lm="fade"] .bu,[data-lm="fade"] .lb{animation:lmf 3.4s ease-in-out infinite}
-[data-lm="fade"] .bu.o,[data-lm="fade"] .lb.o{animation-delay:-1.7s}
+[data-lm="fade"] .bu .li,[data-lm="fade"] .lb{animation:lmf 3.4s ease-in-out infinite}
+[data-lm="fade"] .bu.o .li,[data-lm="fade"] .lb.o{animation-delay:-1.7s}
 @keyframes lmf{0%,100%{opacity:1}50%{opacity:.28}}
-[data-lm="twinkle"] .bu,[data-lm="twinkle"] .lb{animation:lmt 2.4s ease-in-out infinite;animation-delay:calc(var(--i)*-.37s)}
-[data-lm="twinkle"] .bu.o,[data-lm="twinkle"] .lb.o{animation-duration:3.1s}
+[data-lm="twinkle"] .bu .li,[data-lm="twinkle"] .lb{animation:lmt 2.4s ease-in-out infinite;animation-delay:calc(var(--i)*-.37s)}
+[data-lm="twinkle"] .bu.o .li,[data-lm="twinkle"] .lb.o{animation-duration:3.1s}
 @keyframes lmt{0%,100%{opacity:1}40%{opacity:.35}60%{opacity:.9}}
-[data-lm="steady"] .bu,[data-lm="steady"] .lb{animation:none;opacity:1}
-.bu .hl{opacity:calc(var(--lux)*.95)}
+[data-lm="steady"] .bu .li,[data-lm="steady"] .lb{animation:none;opacity:1}
 .lb{animation:lmt 2.4s ease-in-out infinite}
-.luci-top .bu .hl,.gar .bu .hl{opacity:calc(var(--lux)*.95)}
 .gar .bl,.luci-top .bl{animation:none}
 
 /* ===== Palline 1-2-3 di "Come funziona" ===== */
@@ -390,6 +388,7 @@ ol.st li{padding-left:74px;min-height:76px}
 .hz i.pp{animation:hpop .6s cubic-bezier(.3,1.6,.5,1),hz 7.5s ease-in-out infinite}
 @keyframes hpop{40%{scale:1.7}}
 @media (prefers-reduced-motion:reduce){.cs span{animation:none}.cpv{transform:none!important}}
+.bu .li{transition:opacity .3s}
 </style>
 </head>
 <body>
@@ -439,7 +438,7 @@ ol.st li{padding-left:74px;min-height:76px}
 <p class="sub" style="text-align:center">Qui inventi un coupon intimo, solo per voi due. Non vale finché Matteo non dà il suo consenso.</p>
 <p class="sub" style="text-align:center;font-size:14px">Sono validi solo i coupon di coppia in ambito sessuale, sensuale o intimo: coccole spinte, giochi a due, una serata speciale e simili. Per tutto il resto usa i buoni massaggio.</p>
 <div class="box">
-<p class="meta" style="margin:0 0 8px">Idee al volo</p><div class="chips" id="idee"><button class="chip" data-t="Serata solo noi" data-x="Una serata tutta per noi: cena, candele e niente telefoni.">Serata solo noi</button><button class="chip" data-t="Bagno a due" data-x="Un bagno caldo insieme, con musica soffusa e candele.">Bagno a due</button><button class="chip" data-t="Massaggio lento" data-x="Un massaggio lungo e lento, senza fretta, quando lo chiedo io.">Massaggio lento</button><button class="chip" data-t="Colazione a letto" data-x="Colazione a letto, con tutte le coccole del caso.">Colazione a letto</button><button class="chip" data-t="Notte senza orari" data-x="Una notte in cui nessuno guarda l'orologio.">Notte senza orari</button><button class="chip" data-t="Appuntamento al buio" data-x="Mi organizzi una sorpresa e io mi lascio guidare.">Appuntamento al buio</button></div>
+<p class="meta" style="margin:0 0 8px">Idee al volo</p><div class="chips" id="idee"><button class="chip" data-t="Serata solo noi" data-x="Una serata tutta per noi: cena, candele e niente telefoni.">Serata solo noi</button><button class="chip" data-t="Bagno a due" data-x="Un bagno caldo insieme, con musica soffusa e candele.">Bagno a due</button><button class="chip" data-t="Colazione a letto" data-x="Colazione a letto, con tutte le coccole del caso.">Colazione a letto</button><button class="chip" data-t="Notte senza orari" data-x="Una notte in cui nessuno guarda l'orologio.">Notte senza orari</button><button class="chip" data-t="Appuntamento al buio" data-x="Mi organizzi una sorpresa e io mi lascio guidare.">Appuntamento al buio</button></div>
 <label for="ct" style="margin-top:18px">Titolo</label><input id="ct" class="txt" maxlength="40" placeholder="Dai un nome al tuo coupon">
 <label for="cx" style="margin-top:14px">Cosa vorresti?</label><textarea id="cx" rows="3" maxlength="200" placeholder="Descrivi cosa vorresti…"></textarea>
 <div class="cm" aria-hidden="true"><i id="cmf"></i></div><p class="cc" id="ccn">0 / 200</p>
@@ -919,13 +918,19 @@ $('entra').addEventListener('click',function(){
 <script>
 (function(){
  var R=document.documentElement,rm=matchMedia('(prefers-reduced-motion:reduce)').matches,
-     COLS=['#FF4D4D','#FFC24D','#42D17A','#FFE9B8'],DARK=['#8a1020','#a86b0e','#14663a','#c9a06a'];
+     COLS=['#FF4D4D','#FFC24D','#42D17A','#FFE9B8'],DARK=['#4a0a12','#5e3d06','#0b3a21','#6b5538'];
  /* gradienti condivisi */
  var d=document.createElement('div');d.style.cssText='position:absolute;width:0;height:0;overflow:hidden';d.setAttribute('aria-hidden','true');
- d.innerHTML='<svg width="0" height="0"><defs>'+COLS.map(function(c,i){return '<radialGradient id="hg'+i+'"><stop offset="0" stop-color="'+c+'" stop-opacity=".8"/><stop offset=".42" stop-color="'+c+'" stop-opacity=".28"/><stop offset="1" stop-color="'+c+'" stop-opacity="0"/></radialGradient><radialGradient id="bg'+i+'" cx=".34" cy=".3" r=".85"><stop offset="0" stop-color="#fff"/><stop offset=".32" stop-color="'+c+'"/><stop offset="1" stop-color="'+DARK[i]+'"/></radialGradient>'}).join('')+'</defs></svg>';
+ d.innerHTML='<svg width="0" height="0"><defs>'+COLS.map(function(c,i){return '<radialGradient id="gd'+i+'" cx=".4" cy=".38" r=".75"><stop offset="0" stop-color="'+c+'" stop-opacity=".5"/><stop offset="1" stop-color="'+DARK[i]+'"/></radialGradient><radialGradient id="gl'+i+'" cx=".5" cy=".58" r=".62"><stop offset="0" stop-color="#fff"/><stop offset=".28" stop-color="#fff" stop-opacity=".9"/><stop offset=".64" stop-color="'+c+'"/><stop offset="1" stop-color="'+c+'" stop-opacity=".92"/></radialGradient>'}).join('')+'</defs></svg>';
  document.body.appendChild(d);
- function bulb(x,y,i,rot,sc){var k=i%4;
-  return '<g class="bu'+(i%2?' o':'')+'" style="--i:'+i+'" transform="translate('+x.toFixed(1)+' '+y.toFixed(1)+') rotate('+rot.toFixed(0)+') scale('+sc+')"><circle class="hl" cy="10" r="19" fill="url(#hg'+k+')"/><rect x="-2.6" y="-1" width="5.2" height="5" rx="1" fill="#2e4d39"/><rect x="-3.2" y="1.8" width="6.4" height="1.3" fill="#C9A24A"/><path d="M0 3C-4.8 3-6 8-6 11C-6 15.5-3.2 18 0 18C3.2 18 6 15.5 6 11C6 8 4.8 3 0 3Z" fill="url(#bg'+k+')" stroke="rgba(0,0,0,.28)" stroke-width=".5"/><path d="M-3.4 8C-3.6 11-2.6 13.4-1 14.6" stroke="#fff" stroke-opacity=".8" stroke-width="1.2" fill="none" stroke-linecap="round"/></g>'}
+ var BP='M0 3C-4.4 3-5.9 8-5.9 12.5C-5.9 17.5-3 21.5 0 22.4C3 21.5 5.9 17.5 5.9 12.5C5.9 8 4.4 3 0 3Z';
+ function bulb(x,y,i,rot,sc){var k=i%4,c=COLS[k];
+  return '<g class="bu'+(i%2?' o':'')+'" style="--i:'+i+'" transform="translate('+x.toFixed(1)+' '+y.toFixed(1)+') rotate('+rot.toFixed(0)+') scale('+sc+')">'
+   +'<rect x="-.9" y="-4" width="1.8" height="5" fill="#173d29"/>'
+   +'<path d="'+BP+'" fill="url(#gd'+k+')" stroke="rgba(0,0,0,.4)" stroke-width=".6"/>'
+   +'<g class="li"><path d="'+BP+'" fill="none" stroke="'+c+'" stroke-width="8" stroke-opacity=".07" stroke-linejoin="round"/><path d="'+BP+'" fill="none" stroke="'+c+'" stroke-width="5" stroke-opacity=".14" stroke-linejoin="round"/><path d="'+BP+'" fill="none" stroke="'+c+'" stroke-width="2.6" stroke-opacity=".28" stroke-linejoin="round"/><path d="'+BP+'" fill="url(#gl'+k+')"/><ellipse cx="0" cy="12.5" rx="1.4" ry="4.4" fill="#fff" opacity=".92"/></g>'
+   +'<path d="M-3.4 8.4C-3.7 11.4-2.7 14.2-1 15.8" stroke="#fff" stroke-opacity=".7" stroke-width="1.1" fill="none" stroke-linecap="round"/><circle cx="2.7" cy="9.4" r=".65" fill="#fff" opacity=".55"/>'
+   +'<rect x="-3.5" y="-1.2" width="7" height="5.6" rx="1.2" fill="#2e4d39" stroke="#173d29" stroke-width=".5"/><path d="M-3.5 .8H3.5M-3.5 2.6H3.5" stroke="#C9A24A" stroke-width=".7"/></g>'}
  function q(p0,c,p1,t){return[(1-t)*(1-t)*p0[0]+2*(1-t)*t*c[0]+t*t*p1[0],(1-t)*(1-t)*p0[1]+2*(1-t)*t*c[1]+t*t*p1[1]]}
  function wire(path){return '<path d="'+path+'" fill="none" stroke="#173d29" stroke-width="2.4"/><path d="'+path+'" fill="none" stroke="#2c7a4b" stroke-width="6" stroke-linecap="round" stroke-dasharray="1.2 3.4" opacity=".85"/><path d="'+path+'" fill="none" stroke="#1d5a38" stroke-width="4" stroke-linecap="round" stroke-dasharray="1 5" stroke-dashoffset="2"/>'}
  /* festone in cima + due diagonali (ipotenusa) che tagliano gli angoli */
@@ -946,13 +951,16 @@ $('entra').addEventListener('click',function(){
   e.innerHTML=wire('M-10 12 Q100 70 200 16 Q300 70 410 12');
   sg.forEach(function(s){[.12,.32,.52,.72,.92].forEach(function(t){var p=q(s[0],s[1],s[2],t);g+=bulb(p[0],p[1],i,i%2?8:-8,.95);i++})});
   e.insertAdjacentHTML('beforeend',g)}
- /* lucine lungo il bordo della cornice */
+ /* lucine lungo il bordo della cornice, rivolte verso l'esterno */
  function arc(){var fr=document.querySelector('.frame'),ph=fr&&fr.querySelector('.ph');if(!ph)return;var a=fr.querySelector('.arc');
-  if(!a){a=document.createElement('div');a.className='arc';a.setAttribute('aria-hidden','true');fr.appendChild(a)}a.textContent='';
-  var w=ph.offsetWidth,h=ph.offsetHeight,r=w/2,o=19,i=0,k,y;
-  function add(x,yy){var b=document.createElement('i');b.className='lb'+(i%2?' o':'');b.style.left=x.toFixed(1)+'px';b.style.top=yy.toFixed(1)+'px';b.style.setProperty('--c',COLS[i%4]);b.style.setProperty('--i',i);a.appendChild(b);i++}
-  for(k=0;k<=15;k++){var an=Math.PI+Math.PI*k/15;add(r+(r+o)*Math.cos(an),r+(r+o)*Math.sin(an))}
-  for(y=r+36;y<h-30;y+=36){add(-o,y);add(w+o,y)}}
+  if(!a){a=document.createElement('div');a.className='arc';a.setAttribute('aria-hidden','true');fr.appendChild(a)}
+  var w=ph.offsetWidth,h=ph.offsetHeight,r=w/2,o=15,P=44,yb=h-34,y,k,pts=[],g='';
+  var path='M'+(P-o)+' '+(P+yb)+' L'+(P-o)+' '+(P+r)+' A'+(r+o)+' '+(r+o)+' 0 0 1 '+(P+w+o)+' '+(P+r)+' L'+(P+w+o)+' '+(P+yb);
+  for(y=yb-10;y>r+12;y-=36)pts.push([-o,y,90]);
+  for(k=0;k<=12;k++){var an=Math.PI+Math.PI*k/12;pts.push([r+(r+o)*Math.cos(an),r+(r+o)*Math.sin(an),(an-Math.PI/2)*57.3])}
+  for(y=r+36;y<yb;y+=36)pts.push([w+o,y,-90]);
+  pts.forEach(function(p,n){g+=bulb(P+p[0],P+p[1],n,p[2],.72)});
+  a.innerHTML='<svg width="'+(w+2*P)+'" height="'+(h+2*P)+'" viewBox="0 0 '+(w+2*P)+' '+(h+2*P)+'" style="position:absolute;left:-'+P+'px;top:-'+P+'px;overflow:visible"><path d="'+path+'" fill="none" stroke="#173d29" stroke-width="1.8"/>'+g+'</svg>'}
  var rt;function build(){top();gar();arc()}build();
  addEventListener('resize',function(){clearTimeout(rt);rt=setTimeout(build,150)});
  /* effetto delle lucine */
