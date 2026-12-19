@@ -223,6 +223,34 @@ button:not(.ghost):not(.tab):not(.chip):not(.tile):not(.tg){box-shadow:0 1px 0 r
 button:not(.ghost):not(.tab):not(.chip):not(.tile):not(.tg):active{transform:translateY(2px) scale(.98);box-shadow:0 1px 0 rgba(255,255,255,.25) inset,0 -1px 0 rgba(0,0,0,.24) inset,0 6px 10px -8px var(--green)}
 .tab.on{box-shadow:0 1px 0 rgba(255,255,255,.4) inset,0 -2px 0 rgba(0,0,0,.25) inset,0 10px 16px -10px var(--green)}
 @media (prefers-reduced-motion:reduce){.bb3 b{animation:none}.frame{transform:none!important}.tile,.tkt{transform:none!important}}
+
+/* ===== Parte sotto le schede ===== */
+#v-home>.box{padding:24px 20px 22px;background:linear-gradient(180deg,color-mix(in srgb,var(--card) 92%,#fff),var(--card))}
+#v-home>.box label{text-align:center;font:800 12px 'Nunito Sans',sans-serif;letter-spacing:.3em;text-transform:uppercase;color:var(--brass);margin-bottom:12px}
+#cod{text-align:center;font-size:25px;letter-spacing:.2em;padding:14px 10px;border-radius:14px;background:color-mix(in srgb,var(--bg) 88%,#000);border:1.5px solid color-mix(in srgb,var(--brass) 40%,var(--line));box-shadow:inset 0 3px 8px rgba(0,0,0,.2),0 1px 0 rgba(255,255,255,.55)}
+#cod::placeholder{opacity:.4}
+.prog{max-width:320px}
+.bar{height:13px;box-shadow:inset 0 2px 5px rgba(0,0,0,.32),0 1px 0 rgba(255,255,255,.45);border:1px solid color-mix(in srgb,var(--brass) 28%,var(--line))}
+.bar i{position:relative;box-shadow:0 0 12px color-mix(in srgb,var(--brass) 70%,transparent)}
+.bar i:after{content:'';position:absolute;left:8px;right:8px;top:2px;height:3px;border-radius:3px;background:rgba(255,255,255,.6)}
+#cnt{font:800 12px 'Nunito Sans',sans-serif;letter-spacing:.14em;text-transform:uppercase;margin-top:10px;color:var(--brass)}
+ol.st{list-style:none;counter-reset:st;padding:0;margin:0}
+ol.st li{counter-increment:st;position:relative;margin:12px 0;padding:16px 16px 16px 64px;background:var(--card);border:1px solid color-mix(in srgb,var(--brass) 30%,var(--line));border-radius:18px;box-shadow:0 1px 0 rgba(255,255,255,.5) inset,0 20px 30px -24px rgba(60,10,20,.6);transform-style:preserve-3d}
+ol.st li:before{content:counter(st);position:absolute;left:14px;top:50%;margin-top:-20px;width:40px;height:40px;border-radius:50%;display:grid;place-items:center;font:700 22px 'Cormorant Garamond',Georgia,serif;color:#3a2606;background:radial-gradient(circle at 32% 26%,#fff3c9 0 8%,#f1cf80 30%,#c0902f 100%);box-shadow:inset -3px -4px 8px rgba(90,55,5,.4),0 8px 10px -4px rgba(0,0,0,.45);transform:translateZ(18px)}
+.it{border:1px solid var(--line);border-radius:16px;background:var(--card);padding:12px 14px;margin:10px 0;box-shadow:0 1px 0 rgba(255,255,255,.5) inset,0 16px 24px -20px rgba(60,10,20,.55)}
+.ic{background:radial-gradient(circle at 32% 26%,color-mix(in srgb,var(--card) 70%,#fff),color-mix(in srgb,var(--brass) 22%,var(--card)));box-shadow:inset -2px -3px 6px rgba(0,0,0,.18),0 6px 8px -4px rgba(0,0,0,.4)}
+.chip{box-shadow:0 1px 0 rgba(255,255,255,.4) inset,0 8px 10px -8px rgba(0,0,0,.55)}
+.chip.on{box-shadow:0 1px 0 rgba(255,255,255,.4) inset,0 -2px 0 rgba(0,0,0,.25) inset,0 10px 14px -8px var(--green)}
+details{background:var(--card);border:1px solid color-mix(in srgb,var(--brass) 28%,var(--line));border-radius:18px;padding:4px 18px 8px;margin:10px 0;box-shadow:0 1px 0 rgba(255,255,255,.5) inset,0 20px 30px -24px rgba(60,10,20,.6)}
+details summary{list-style:none;display:flex;align-items:center;justify-content:space-between;gap:10px;min-height:46px}
+details summary::-webkit-details-marker{display:none}
+details summary:after{content:'';flex:none;width:9px;height:9px;border-right:2px solid var(--brass);border-bottom:2px solid var(--brass);transform:rotate(45deg);transition:transform .35s}
+details[open] summary:after{transform:rotate(-135deg)}
+details[open]>*:not(summary){animation:up .5s cubic-bezier(.2,.8,.2,1) both}
+.rv{opacity:0;transform:perspective(700px) translateY(28px) rotateX(-14deg);transform-origin:50% 100%;transition:opacity .7s cubic-bezier(.2,.8,.2,1),transform .7s cubic-bezier(.2,.8,.2,1)}
+.rv.in{opacity:1;transform:none}
+main:after{content:'✦   Buone feste   ✦';display:block;text-align:center;margin-top:46px;color:var(--brass);font:800 12px 'Nunito Sans',sans-serif;letter-spacing:.34em;text-transform:uppercase;text-shadow:0 0 14px color-mix(in srgb,var(--brass) 60%,transparent)}
+@media (prefers-reduced-motion:reduce){.rv{opacity:1!important;transform:none!important}}
 </style>
 </head>
 <body>
@@ -702,6 +730,13 @@ $('entra').addEventListener('click',function(){
    x.globalAlpha=1;x.shadowBlur=0}
   requestAnimationFrame(t)}
  addEventListener('resize',rs);rs();requestAnimationFrame(t);
+})();
+</script>
+<script>
+(function(){
+ if(matchMedia('(prefers-reduced-motion:reduce)').matches||!('IntersectionObserver' in window))return;
+ var io=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target)}})},{threshold:.12});
+ var n=0;document.querySelectorAll('ol.st li,details,section>h3').forEach(function(el){el.classList.add('rv');el.style.transitionDelay=(n++%4)*70+'ms';io.observe(el)});
 })();
 </script>
 </body>
