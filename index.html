@@ -364,6 +364,32 @@ ol.st li{padding-left:74px;min-height:76px}
 .np u.kn2:after{display:block;content:'';background:repeating-linear-gradient(58deg,rgba(255,255,255,.38) 0 2px,transparent 2px 8px),radial-gradient(circle at 24% 66%,#fff 0 1px,transparent 2px),radial-gradient(circle at 74% 40%,#fff 0 1px,transparent 2px)}
 .np u.kn3:after{display:block;content:'';background:linear-gradient(180deg,transparent 18%,rgba(255,255,255,.8) 18% 23%,transparent 23% 74%,rgba(255,255,255,.8) 74% 79%,transparent 79%)}
 .np u.kn1:after{display:block;content:'';inset:6px;border:1.5px solid rgba(248,226,160,.7)}
+
+/* ===== Festone ad arcate + Crea il tuo interattivo ===== */
+.luci-top{height:auto;overflow:visible}
+.cm{height:6px;margin:10px 2px 0;border-radius:99px;background:color-mix(in srgb,var(--line) 85%,#000);box-shadow:inset 0 1px 2px rgba(0,0,0,.3);overflow:hidden}
+.cm i{display:block;height:100%;width:0;border-radius:99px;background:linear-gradient(90deg,#7A0F1A,#D93A44,#FF8A80);transition:width .25s}
+.cc{margin:6px 2px 14px;text-align:right;font:700 12px 'Nunito Sans',sans-serif;letter-spacing:.1em;color:var(--brass)}
+.cpv{position:relative;display:flex;margin:6px 0 16px;border-radius:18px;overflow:hidden;border:1px solid color-mix(in srgb,var(--brass) 55%,var(--line));background:linear-gradient(160deg,color-mix(in srgb,var(--card) 88%,#fff),var(--card));box-shadow:0 1px 0 rgba(255,255,255,.55) inset,0 24px 34px -24px rgba(60,10,20,.7);transform:perspective(800px) rotateX(var(--tx,0deg)) rotateY(var(--ty,0deg));transition:transform .22s ease-out;-webkit-mask:radial-gradient(circle 9px at 92px 0,transparent 98%,#000) top/100% 51% no-repeat,radial-gradient(circle 9px at 92px 100%,transparent 98%,#000) bottom/100% 51% no-repeat;mask:radial-gradient(circle 9px at 92px 0,transparent 98%,#000) top/100% 51% no-repeat,radial-gradient(circle 9px at 92px 100%,transparent 98%,#000) bottom/100% 51% no-repeat}
+.cs{flex:none;width:132px;display:grid;place-items:center;background:linear-gradient(150deg,#C2272D,#7A0F1A);position:relative}
+.cs:after{content:'';position:absolute;right:-1px;top:8px;bottom:8px;border-right:2px dashed rgba(255,255,255,.5)}
+.cs span{font-size:44px;line-height:1;color:#FFE6A8;text-shadow:0 2px 0 rgba(0,0,0,.3),0 0 18px rgba(255,200,120,.6);animation:hb 1.6s ease-in-out infinite}
+@keyframes hb{0%,100%{transform:scale(1)}14%{transform:scale(1.18)}28%{transform:scale(1)}42%{transform:scale(1.12)}}
+.cs{width:92px}
+.cb{flex:1;min-width:0;padding:14px 16px 14px 18px;display:flex;flex-direction:column;gap:3px}
+.cb small{font:800 10.5px 'Nunito Sans',sans-serif;letter-spacing:.26em;text-transform:uppercase;color:var(--brass)}
+.cb strong{font:700 22px/1.15 'Cormorant Garamond',Georgia,serif;color:var(--green);word-break:break-word}
+.cb span{font-size:14px;line-height:1.35;color:var(--ink,inherit);word-break:break-word}
+.cb em{margin-top:4px;font:italic 600 12px 'Nunito Sans',sans-serif;color:var(--muted,#8a7a6a)}
+.ph0{opacity:.45;font-style:italic}
+.cpv.pop{animation:cpop .5s cubic-bezier(.3,1.5,.5,1)}
+@keyframes cpop{40%{scale:1.04}}
+.cpv.sent{animation:csent 1s cubic-bezier(.5,0,.8,.4) forwards}
+@keyframes csent{20%{scale:.94}100%{translate:0 -90px;scale:.7;rotate:-7deg;opacity:0}}
+.hz i{pointer-events:auto;cursor:pointer;-webkit-tap-highlight-color:transparent}
+.hz i.pp{animation:hpop .6s cubic-bezier(.3,1.6,.5,1),hz 7.5s ease-in-out infinite}
+@keyframes hpop{40%{scale:1.7}}
+@media (prefers-reduced-motion:reduce){.cs span{animation:none}.cpv{transform:none!important}}
 </style>
 </head>
 <body>
@@ -413,8 +439,11 @@ ol.st li{padding-left:74px;min-height:76px}
 <p class="sub" style="text-align:center">Qui inventi un coupon intimo, solo per voi due. Non vale finché Matteo non dà il suo consenso.</p>
 <p class="sub" style="text-align:center;font-size:14px">Sono validi solo i coupon di coppia in ambito sessuale, sensuale o intimo: coccole spinte, giochi a due, una serata speciale e simili. Per tutto il resto usa i buoni massaggio.</p>
 <div class="box">
-<label for="ct">Titolo</label><input id="ct" class="txt" maxlength="40" placeholder="Dai un nome al tuo coupon">
+<p class="meta" style="margin:0 0 8px">Idee al volo</p><div class="chips" id="idee"><button class="chip" data-t="Serata solo noi" data-x="Una serata tutta per noi: cena, candele e niente telefoni.">Serata solo noi</button><button class="chip" data-t="Bagno a due" data-x="Un bagno caldo insieme, con musica soffusa e candele.">Bagno a due</button><button class="chip" data-t="Massaggio lento" data-x="Un massaggio lungo e lento, senza fretta, quando lo chiedo io.">Massaggio lento</button><button class="chip" data-t="Colazione a letto" data-x="Colazione a letto, con tutte le coccole del caso.">Colazione a letto</button><button class="chip" data-t="Notte senza orari" data-x="Una notte in cui nessuno guarda l'orologio.">Notte senza orari</button><button class="chip" data-t="Appuntamento al buio" data-x="Mi organizzi una sorpresa e io mi lascio guidare.">Appuntamento al buio</button></div>
+<label for="ct" style="margin-top:18px">Titolo</label><input id="ct" class="txt" maxlength="40" placeholder="Dai un nome al tuo coupon">
 <label for="cx" style="margin-top:14px">Cosa vorresti?</label><textarea id="cx" rows="3" maxlength="200" placeholder="Descrivi cosa vorresti…"></textarea>
+<div class="cm" aria-hidden="true"><i id="cmf"></i></div><p class="cc" id="ccn">0 / 200</p>
+<div class="cpv" id="cpv" aria-live="polite"><div class="cs"><span>♥</span></div><div class="cb"><small>Coupon intimo</small><strong id="cpt" class="ph0">Il titolo del tuo coupon</strong><span id="cpx" class="ph0">Qui compare quello che scrivi.</span><em>In attesa del consenso di Matteo</em></div></div>
 <p class="sub" id="cnote" style="min-height:22px;margin:10px 0"></p>
 <button id="cinv">Chiedi il consenso a Matteo</button>
 </div>
@@ -822,7 +851,7 @@ $('entra').addEventListener('click',function(){
  addEventListener('touchmove',function(e){var t=e.touches[0];if(t)pt(t.clientX,t.clientY)},{passive:true});
  addEventListener('deviceorientation',function(e){if(e.gamma==null||e.beta==null)return;tx=Math.max(-.5,Math.min(.5,e.gamma/50));ty=Math.max(-.5,Math.min(.5,(e.beta-50)/90));last=Date.now()},{passive:true});
  function rest(el){if(el){el.style.setProperty('--tx','0deg');el.style.setProperty('--ty','0deg');el.style.setProperty('--tn','0')}}
- function tl(e){var el=e.target.closest?e.target.closest('.tile,.tkt,.it'):null;
+ function tl(e){var el=e.target.closest?e.target.closest('.tile,.tkt,.it,.cpv'):null;
   if(cur&&cur!==el){rest(cur);cur=null}
   if(!el)return;cur=el;var r=el.getBoundingClientRect(),a=(e.clientX-r.left)/r.width-.5,b=(e.clientY-r.top)/r.height-.5;
   el.style.setProperty('--tx',(-b*14).toFixed(1)+'deg');el.style.setProperty('--ty',(a*16).toFixed(1)+'deg');el.style.setProperty('--tn',(a*2).toFixed(2))}
@@ -899,11 +928,17 @@ $('entra').addEventListener('click',function(){
   return '<g class="bu'+(i%2?' o':'')+'" style="--i:'+i+'" transform="translate('+x.toFixed(1)+' '+y.toFixed(1)+') rotate('+rot.toFixed(0)+') scale('+sc+')"><circle class="hl" cy="10" r="19" fill="url(#hg'+k+')"/><rect x="-2.6" y="-1" width="5.2" height="5" rx="1" fill="#2e4d39"/><rect x="-3.2" y="1.8" width="6.4" height="1.3" fill="#C9A24A"/><path d="M0 3C-4.8 3-6 8-6 11C-6 15.5-3.2 18 0 18C3.2 18 6 15.5 6 11C6 8 4.8 3 0 3Z" fill="url(#bg'+k+')" stroke="rgba(0,0,0,.28)" stroke-width=".5"/><path d="M-3.4 8C-3.6 11-2.6 13.4-1 14.6" stroke="#fff" stroke-opacity=".8" stroke-width="1.2" fill="none" stroke-linecap="round"/></g>'}
  function q(p0,c,p1,t){return[(1-t)*(1-t)*p0[0]+2*(1-t)*t*c[0]+t*t*p1[0],(1-t)*(1-t)*p0[1]+2*(1-t)*t*c[1]+t*t*p1[1]]}
  function wire(path){return '<path d="'+path+'" fill="none" stroke="#173d29" stroke-width="2.4"/><path d="'+path+'" fill="none" stroke="#2c7a4b" stroke-width="6" stroke-linecap="round" stroke-dasharray="1.2 3.4" opacity=".85"/><path d="'+path+'" fill="none" stroke="#1d5a38" stroke-width="4" stroke-linecap="round" stroke-dasharray="1 5" stroke-dashoffset="2"/>'}
- /* festone a tutta larghezza in cima */
- function top(){var c=document.getElementById('lt');if(!c)return;var W=Math.max(320,innerWidth),st=34,n=Math.ceil(W/st),p='M0 4',g='',i;
+ /* festone in cima con arcate che scendono sui lati */
+ function top(){var c=document.getElementById('lt');if(!c)return;var W=Math.max(320,innerWidth),st=34,n=Math.ceil(W/st),L=58,
+   S=Math.max(1,Math.min(5,Math.floor((innerHeight*.42-6)/L))),H=Math.round(8+S*L+34),i,j,g='',p='M0 4',pl='M3 4',pr='M'+(W-3)+' 4';
   for(i=0;i<n;i++)p+=' Q'+(i*st+st/2)+' 22 '+((i+1)*st)+' 4';
-  for(i=0;i<n;i++)g+=bulb(i*st+st/2,13,i,i%2?7:-7,1);
-  c.innerHTML='<svg width="'+W+'" height="48" viewBox="0 0 '+W+' 48">'+wire(p)+g+'</svg>'}
+  for(j=0;j<S;j++){var y=4+j*L;pl+=' Q19 '+(y+L/2)+' 3 '+(y+L);pr+=' Q'+(W-19)+' '+(y+L/2)+' '+(W-3)+' '+(y+L)}
+  var idx=0;
+  for(j=S-1;j>=0;j--){g+=bulb(11,4+j*L+L/2-2,idx++,-8,1)}
+  for(i=0;i<n;i++)g+=bulb(i*st+st/2,13,idx++,i%2?7:-7,1);
+  for(j=0;j<S;j++){g+=bulb(W-11,4+j*L+L/2-2,idx++,8,1)}
+  c.style.height=H+'px';
+  c.innerHTML='<svg width="'+W+'" height="'+H+'" viewBox="0 0 '+W+' '+H+'">'+wire(p)+wire(pl)+wire(pr)+g+'</svg>'}
  /* ghirlanda sulla foto */
  function gar(){var e=document.querySelector('svg.gar');if(!e)return;
   var sg=[[[-10,12],[100,70],[200,16]],[[200,16],[300,70],[410,12]]],g='',i=0;
@@ -981,6 +1016,33 @@ $('entra').addEventListener('click',function(){
    o.b.style.transform='rotate('+(o.th*57.3).toFixed(2)+'deg)'});
   requestAnimationFrame(step)}
  if(!rm&&bs.length)requestAnimationFrame(step);
+})();
+</script>
+<script>
+(function(){
+ var ct=document.getElementById('ct'),cx=document.getElementById('cx'),pv=document.getElementById('cpv');if(!ct||!cx||!pv)return;
+ var pt=document.getElementById('cpt'),px=document.getElementById('cpx'),cn=document.getElementById('ccn'),mf=document.getElementById('cmf'),X=window.__xm||{};
+ function pop(){pv.classList.remove('pop');void pv.offsetWidth;pv.classList.add('pop')}
+ function upd(){
+  var t=ct.value.trim(),x=cx.value.trim();
+  pt.textContent=t||'Il titolo del tuo coupon';pt.classList.toggle('ph0',!t);
+  px.textContent=x||'Qui compare quello che scrivi.';px.classList.toggle('ph0',!x);
+  var n=cx.value.length,m=+cx.getAttribute('maxlength')||200;cn.textContent=n+' / '+m;mf.style.width=Math.min(100,n/m*100)+'%'}
+ ct.addEventListener('input',upd);cx.addEventListener('input',upd);upd();
+ /* idee al volo */
+ document.querySelectorAll('#idee .chip').forEach(function(c){c.addEventListener('click',function(){
+  ct.value=c.getAttribute('data-t');cx.value=c.getAttribute('data-x');upd();pop();
+  var r=pv.getBoundingClientRect();if(X.spark)X.spark(r.left+r.width/2,r.top+r.height/2,'#FF8A80');if(X.ding)X.ding(2)})});
+ /* invio: il coupon vola via */
+ var go=document.getElementById('cinv');
+ if(go)go.addEventListener('click',function(){if(!ct.value.trim()||!cx.value.trim())return;pv.classList.remove('pop');pv.classList.add('sent');
+  var r=pv.getBoundingClientRect();if(X.spark)X.spark(r.left+r.width/2,r.top+r.height/2,'#F5D98B');
+  setTimeout(function(){pv.classList.remove('sent');upd()},1300)},true);
+ /* cuori che scoppiano */
+ function heart(x,y){for(var i=0;i<9;i++){var s=document.createElement('i'),a=Math.random()*6.283,d=30+Math.random()*70;s.className='sk';s.textContent='♥';s.style.left=x+'px';s.style.top=y+'px';s.style.color=i%2?'#FF6B73':'#C2272D';s.style.fontSize=(10+Math.random()*14)+'px';
+  s.style.setProperty('--dx',(Math.cos(a)*d).toFixed(0)+'px');s.style.setProperty('--dy',(Math.sin(a)*d-20).toFixed(0)+'px');document.body.appendChild(s);setTimeout(function(q){q.remove()},950,s)}}
+ document.querySelectorAll('.hz i').forEach(function(h,i){h.addEventListener('pointerdown',function(e){var r=h.getBoundingClientRect();heart(r.left+r.width/2,r.top+r.height/2);
+  h.classList.remove('pp');void h.offsetWidth;h.classList.add('pp');if(X.ding)X.ding(i);try{navigator.vibrate&&navigator.vibrate(10)}catch(x){}})});
 })();
 </script>
 </body>
