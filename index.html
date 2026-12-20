@@ -7,7 +7,8 @@
 <meta name="claude:search" content="Pagina per riscuotere buoni massaggio inserendo il codice stampato sul coupon. Mostra il tipo di massaggio e la durata, poi prepara un messaggio WhatsApp con la richiesta. Stile natalizio ed elegante in rosso, oro e verde, con neve che cade e una foto in bianco e nero.">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <link rel="manifest" href="manifest.webmanifest">
-<meta name="theme-color" content="#1F5B3F">
+<meta name="theme-color" content="#17090E">
+<script>try{var _q=JSON.parse(localStorage.getItem('imp')||'{}');if(_q.pal)document.documentElement.setAttribute('data-pal',_q.pal)}catch(e){}</script>
 <link rel="apple-touch-icon" href="icons/apple-touch-icon.png">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@600;700&family=Nunito+Sans:wght@400;700&display=swap">
 <style>
@@ -463,6 +464,13 @@ ol.st li{padding-left:74px;min-height:76px}
  .holly{width:70px;top:-27px}
 }
 #v-crea .txt,#v-crea textarea{width:100%;display:block}
+:root{--intro:#0C1A13;--introtxt:#BFE3CC}
+:root[data-pal="rubino"]{--intro:#17090E;--introtxt:#F0C9C2}
+:root[data-pal="bosco"]{--intro:#0C1A13;--introtxt:#BFE3CC}
+:root[data-pal="notte"]{--intro:#0B1424;--introtxt:#BCD0EE}
+:root[data-pal="classico"]{--intro:#0C1A13;--introtxt:#BFE3CC}
+.intro{background:radial-gradient(62% 48% at 50% 40%,color-mix(in srgb,var(--intro) 72%,#E4B965 24%),var(--intro) 78%)}
+.intro .p1{color:var(--introtxt)}
 </style>
 </head>
 <body>
@@ -1175,6 +1183,17 @@ $('entra').addEventListener('click',function(){
  function ap(){var p=cur();R.setAttribute('data-pal',p);ch.forEach(function(c){c.classList.toggle('on',c.getAttribute('data-p')===p)})}
  ch.forEach(function(c){c.addEventListener('click',function(){if(window.SET){window.SET.pal=c.getAttribute('data-p');try{saveSet()}catch(e){}}ap()})});
  ap();
+})();
+</script>
+<script>
+(function(){
+ var m=document.querySelector('meta[name="theme-color"]');if(!m)return;var R=document.documentElement;
+ function col(){var it=document.getElementById('intro'),cs=getComputedStyle(R);return((it&&!it.classList.contains('out'))?cs.getPropertyValue('--intro'):cs.getPropertyValue('--bg')).trim()}
+ function sync(){var c=col();if(c)m.setAttribute('content',c)}
+ new MutationObserver(sync).observe(R,{attributes:true,attributeFilter:['data-pal','data-theme','data-sera']});
+ var it=document.getElementById('intro');if(it)new MutationObserver(sync).observe(it,{attributes:true,attributeFilter:['class']});
+ try{var q=matchMedia('(prefers-color-scheme:dark)');if(q.addEventListener)q.addEventListener('change',sync)}catch(e){}
+ sync();
 })();
 </script>
 </body>
