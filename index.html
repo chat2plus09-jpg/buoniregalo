@@ -413,7 +413,7 @@ ol.st li{padding-left:74px;min-height:76px}
  .plq{font-size:10px;padding:5px 15px}
  .bb3{zoom:.7}
  .np{--s:38px!important}
- ol.st li{padding-left:66px;min-height:68px}
+ ol.st li{padding-left:66px;min-height:78px}
  .luci-top{opacity:calc(.3 + var(--lux)*.7)}
 }
 
@@ -448,6 +448,21 @@ ol.st li{padding-left:74px;min-height:76px}
 @media (prefers-color-scheme: dark){:root[data-pal="notte"]:not([data-theme="light"]){--bg:#0B1424;--card:#12203A;--ink:#F1F4FA;--muted:#9FB2CC;--green:#F0868C;--brass:#F0C76B;--line:#243A5C;--err:#F5A3A9}}
 :root[data-pal="notte"][data-theme="dark"],:root[data-pal="notte"][data-sera]{--bg:#0B1424;--card:#12203A;--ink:#F1F4FA;--muted:#9FB2CC;--green:#F0868C;--brass:#F0C76B;--line:#243A5C;--err:#F5A3A9}
 .chips.pal .chip{min-width:84px}
+
+/* ===== Riquadro foto rifatto, pensato per il telefono ===== */
+.ph{border:4px solid transparent;background:linear-gradient(#111,#111) padding-box,linear-gradient(135deg,#fbeab5,#c8982f 26%,#fff0c0 46%,#a57a22 68%,#f1d488) border-box;box-shadow:0 0 0 5px var(--bg),0 0 0 6.5px color-mix(in srgb,var(--brass) 50%,transparent),0 40px 58px -26px rgba(20,4,8,.8)}
+.rim{inset:7px}
+.ph img{object-position:50% 38%}
+.plq{letter-spacing:.22em;padding:7px 20px;border-width:1.5px;background:linear-gradient(180deg,var(--card),color-mix(in srgb,var(--card) 88%,var(--brass)))}
+.top{margin-top:8px}
+.hero .prog{margin-top:6px}.nat{margin-top:10px}
+@media (max-width:640px){
+ main{padding-top:50px}
+ .frame{width:min(68vw,262px);margin:16px auto 34px}
+ .bb3{display:none}
+ .holly{width:70px;top:-27px}
+}
+#v-crea .txt,#v-crea textarea{width:100%;display:block}
 </style>
 </head>
 <body>
@@ -497,7 +512,7 @@ ol.st li{padding-left:74px;min-height:76px}
 <div class="chips" id="chips2"></div><div id="tiles"></div><div id="det"></div>
 </section>
 <section id="v-crea" hidden>
-<div class="hz" aria-hidden="true"><i style="left:5%;top:24px;animation-delay:-1s">♥</i><i style="right:7%;top:78px;font-size:20px;animation-delay:-3s">♥</i><i style="right:14%;top:250px;font-size:15px;animation-delay:-5s">♥</i></div>
+<div class="hz" aria-hidden="true"><i style="left:3%;top:-14px;font-size:22px;animation-delay:-1s">♥</i><i style="right:5%;top:-10px;font-size:18px;animation-delay:-3s">♥</i><i style="right:3%;top:355px;font-size:16px;animation-delay:-5s">♥</i></div>
 <p class="sub" style="text-align:center">Qui inventi un coupon intimo, solo per voi due. Non vale finché Matteo non dà il suo consenso.</p>
 <p class="sub" style="text-align:center;font-size:14px">Sono validi solo i coupon di coppia in ambito sessuale, sensuale o intimo: coccole spinte, giochi a due, una serata speciale e simili. Per tutto il resto usa i buoni massaggio.</p>
 <div class="box">
@@ -999,7 +1014,7 @@ $('entra').addEventListener('click',function(){
  function q(p0,c,p1,t){return[(1-t)*(1-t)*p0[0]+2*(1-t)*t*c[0]+t*t*p1[0],(1-t)*(1-t)*p0[1]+2*(1-t)*t*c[1]+t*t*p1[1]]}
  function wire(path){return '<path d="'+path+'" fill="none" stroke="#173d29" stroke-width="2.4"/><path d="'+path+'" fill="none" stroke="#2c7a4b" stroke-width="6" stroke-linecap="round" stroke-dasharray="1.2 3.4" opacity=".85"/><path d="'+path+'" fill="none" stroke="#1d5a38" stroke-width="4" stroke-linecap="round" stroke-dasharray="1 5" stroke-dashoffset="2"/>'}
  /* festone in cima + due diagonali (ipotenusa) che tagliano gli angoli */
- function top(){var c=document.getElementById('lt');if(!c)return;var W=Math.max(320,innerWidth),D=Math.round(Math.min(168,W*.34)),
+ function top(){var c=document.getElementById('lt');if(!c)return;var W=Math.max(320,innerWidth),D=Math.round(window.__LITE?Math.min(72,W*.19):Math.min(168,W*.34)),
    cnt=Math.max(2,Math.round((W-2*D)/(window.__LITE?50:34))),st=(W-2*D)/cnt,H=D+40,i,k,idx=0,g='',p='M'+D+' 4';
   for(i=0;i<cnt;i++)p+=' Q'+(D+i*st+st/2)+' 22 '+(D+(i+1)*st)+' 4';
   var pl='M3 '+D+' Q'+(D/2+10)+' '+(D/2+26)+' '+D+' 4',pr='M'+(W-3)+' '+D+' Q'+(W-D/2-10)+' '+(D/2+26)+' '+(W-D)+' 4';
@@ -1075,20 +1090,20 @@ $('entra').addEventListener('click',function(){
  bs.forEach(function(o){
   var sx,sy,t0,mv,pv,pt;
   o.u.addEventListener('pointerdown',function(e){o.drag=true;sx=e.clientX;sy=e.clientY;t0=Date.now();mv=0;pv=o.th;pt=performance.now();o.w=0;try{o.u.setPointerCapture(e.pointerId)}catch(x){}e.preventDefault()});
-  o.u.addEventListener('pointermove',function(e){if(!o.drag)return;var r=o.b.getBoundingClientRect(),dx=e.clientX-r.left,dy=e.clientY-r.top,th=Math.max(-1.3,Math.min(1.3,Math.atan2(-dx,Math.max(8,dy))));
+  o.u.addEventListener('pointermove',function(e){if(!o.drag)return;var r=o.b.getBoundingClientRect(),dx=e.clientX-r.left,dy=e.clientY-r.top,th=Math.max(-.9,Math.min(.9,Math.atan2(-dx,Math.max(8,dy))));
    var n=performance.now();if(n>pt){o.w=(th-pv)/((n-pt)/1000)*.6+o.w*.4}pv=th;pt=n;o.th=th;mv=Math.max(mv,Math.abs(e.clientX-sx)+Math.abs(e.clientY-sy))});
   function up(e){if(!o.drag)return;o.drag=false;o.w=Math.max(-9,Math.min(9,o.w));
-   if(mv<8&&Date.now()-t0<400){var r=o.u.getBoundingClientRect(),cx=r.left+r.width/2,cy=r.top+r.height/2;o.w+=(e.clientX<cx?1:-1)*3.4;
+   if(mv<8&&Date.now()-t0<400){var r=o.u.getBoundingClientRect(),cx=r.left+r.width/2,cy=r.top+r.height/2;o.w+=(e.clientX<cx?1:-1)*2.1;
     if(X.ding)X.ding(o.k);if(X.spark)X.spark(cx,cy,C[o.k%3]==='#1F7A4A'?'#7FE0A2':C[o.k%3]);
     o.u.classList.remove('ring');void o.u.offsetWidth;o.u.classList.add('ring');try{navigator.vibrate&&navigator.vibrate(12)}catch(x){}}}
   o.u.addEventListener('pointerup',up);o.u.addEventListener('pointercancel',up)});
  var lt=0;
  function step(ts){var el=ts-lt;if(window.__LITE&&el<50){requestAnimationFrame(step);return}var dt=Math.min(.033,el/1000||.016);lt=ts;
   if(!document.hidden)bs.forEach(function(o){
-   if(!o.seen&&o.li.classList.contains('in')){o.seen=true;o.w=(o.k%2?-1:1)*4}
+   if(!o.seen&&o.li.classList.contains('in')){o.seen=true;o.w=(o.k%2?-1:1)*1.7}
    if(o.drag){o.b.style.transform='rotate('+(o.th*57.3).toFixed(1)+'deg)';return}
    var w2=900/(o.l+28),acc=-w2*Math.sin(o.th)-.5*o.w+.4*Math.sin(ts/1500+o.ph)-(window.__gust||0)*3;
-   o.w+=acc*dt;o.th+=o.w*dt;if(o.th>1.3){o.th=1.3;o.w*=-.4}if(o.th<-1.3){o.th=-1.3;o.w*=-.4}
+   o.w+=acc*dt;o.th+=o.w*dt;if(o.th>.9){o.th=.9;o.w*=-.4}if(o.th<-.9){o.th=-.9;o.w*=-.4}
    o.b.style.transform='rotate('+(o.th*57.3).toFixed(2)+'deg)'});
   requestAnimationFrame(step)}
  if(!rm&&bs.length)requestAnimationFrame(step);
