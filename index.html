@@ -859,7 +859,7 @@ if("serviceWorker" in navigator){window.addEventListener("load",function(){navig
 function sha(s){return crypto.subtle.digest('SHA-256',new TextEncoder().encode(s)).then(function(b){return Array.from(new Uint8Array(b)).map(function(x){return x.toString(16).padStart(2,'0')}).join('')})}
 var HU={"MS-J8PC": "158f8e00276abf3987c5f82e6a76b0680f0dbac31ada5f85a18481b20158f583", "MS-D8R3": "f457c433620cb6fe3734e24a4f43cbc23e4bd3bf86148b710b2aa9e2d9864136", "MS-99RV": "8d64a6a189bb58de0b6de8a4740c53582fd878257b47c2137200fdfd95eca9c7", "MS-QYG3": "c6f5ced9f1a039ada9e30cc68f75bcfc388c06192678ca7de9c65fc6e11a40d1", "MS-SD7J": "606d86deead072a0409f4de74352963274077fffc2ef87ba21ca16a1bc291960", "MS-Y6PN": "318d25e7bdc768d35cf7e37a2dbb613bf32a558a7d22d438d3e210cdf93f2644", "MS-3APC": "e5c83fcf963a6c87be84740283bcfc9382f349da7e67622455e4e4d574900e25", "MS-K35T": "72b774c4737eff8b6fb8e5af117d7005cd4a82585b1c56d90f49112976967517", "MS-9Q89": "31d25bac678da89a2de233a19680ccbd7c73911360be1a5923ea1e8fba4ccd0f", "MS-VRTJ": "5138aef4dfb49dd10e354db048947756e2418aeb66e87cb814d6d5c2a5011cfe", "MS-UJFM": "44779e23d8000887ce7ecad1199766cf413a6c062ddd061bb86c23538e4c4f9c", "MS-J4T2": "02816428c324c526264a39b10da3b6a57224a7f782cc190bf92c94b094fda7d1", "MS-Q846": "c9054157abd783b28afcd43ffd70398d4dac6fd1aa3399c0a8a50900958008ec", "MS-KYCF": "e8e64b86d1f51d88d8a7c4a8bdb649181cbe50e4d9f16430e321badb4b692d7d", "MS-7Y4B": "8a1689082a445cc09475a1e44fba2ea129e4a204d229ff5acf1f840598495e81", "MS-7GCN": "1c4b1a4801f0141575ca9c9062f394e3eba8e6dd2a0dfd137cc7d8e45b7b325a", "MS-VAQE": "c3ce1b6ec886aec339487ef8a22eb87dad452e4de4e0d46c6bbf4336f9930523", "MS-REMP": "3541bf4ec2abe47f134a6d88dfee31fde45ec2569ab7769d98b9cbf9d53d05aa", "MS-E2K4": "f2399a4a6b704a4c8d0cf024bff428290dfa9e5652783fa453a608fe9939537b", "MS-42BW": "4727d9f0cbc3cde0ae25341e76270965f3b1c7aa9333857553687ca6b0dfd20f", "MS-97H5": "81e62b3e0cf9eb878ba6b360a49be59d690e11e02c94c3c6215225876230b7d1", "MS-K9UT": "1bfa91dea54441e647b05bee1ea65310716befb533379077124b062637679f3b", "MS-C6XE": "ddb1cc0f3122cc5202ba5f979f47be9d2403c408e3277e0189766b5bba597356", "MS-TTCW": "ff21e414f81bad526b97cbbe56b6918d5f7ebb5b0a47798ea7215a95867010e3"};
 var USM={};try{USM=JSON.parse(localStorage.getItem('usatiM')||'{}')}catch(e){}
-var SBL=null,NOTA='';
+var SBL=null,SBLT=null,NOTA='';
 function saveU(){try{localStorage.setItem('usatiM',JSON.stringify(USM))}catch(e){}}
 function usato(b){return !!(st[b.code]||USM[b.code])}
 function quando(b){var t=USM[b.code];if(t)return 'richiesto il '+new Date(t).toLocaleDateString('it-IT',{day:'numeric',month:'long'})+' alle '+ora(t);return st[b.code]?'riscosso il '+st[b.code]:''}
@@ -867,17 +867,38 @@ function storico(){return fetch(WORKER_URL+'/usati',{headers:{'X-App-Key':APP_KE
  d.usati.forEach(function(u){if(/^MS-[A-Z0-9]{4}$/.test(u.id)&&!USM[u.id]){USM[u.id]=u.ts||u.visto||Date.now();n++}});if(n)saveU();return n}).catch(function(){return 0})}
 function linkSblocco(b,pin){return sha('sblocca:'+pin+':'+b.code).then(function(h){return BASE+'?sblocca='+b.code+'.'+h.slice(0,10)})}
 function avvisaSblocco(b){return fetch(WORKER_URL+'/sblocca',{method:'POST',headers:{'Content-Type':'application/json','X-App-Key':APP_KEY},body:JSON.stringify({id:b.code})}).catch(function(){})}
+function sbloccaTutti(pin,a){B.forEach(function(b){delete st[b.code];delete USM[b.code]});salva();saveU();liste();
+ Promise.all(B.map(function(b){avvisaSblocco(b);return sha('sblocca:'+pin+':'+b.code).then(function(h){return b.code+'.'+h.slice(0,10)})})).then(function(l){SBLT=BASE+'?sblocca='+l.join(',');area(a,pin)})}
+function wdiag(){var nu=B.filter(usato).length;
+ return fetch(WORKER_URL,{cache:'no-store'}).then(function(r){return r.text()}).then(function(t){
+  if(!/Worker attivo/.test(t))return 'Il Worker risponde in modo inatteso.';
+  if(!/\(stato:/.test(t))return 'Il Worker è la versione vecchia: carica il nuovo worker.js, altrimenti i telefoni non si sincronizzano.';
+  if(!/stato: sì/.test(t))return 'Il Worker non ha l’archivio: collega il KV con il nome STATO.';
+  var v3=/v3/.test(t);
+  return fetch(WORKER_URL+'/usati',{headers:{'X-App-Key':APP_KEY}}).then(function(r){return r.json()}).then(function(d){
+   if(!d||!d.ok)return 'Il Worker rifiuta la chiave dell’app: controlla APP_KEY.';
+   return 'Collegamento ok: il Worker ricorda '+d.usati.length+' buoni, questo telefono ne segna '+nu+' come usati.'+(v3?'':' Per lo sblocco automatico su Eliana aggiorna il Worker alla v3.')})
+ }).catch(function(){return 'Non riesco a raggiungere il Worker: controlla la rete.'})}
 function sbloccaUno(b,pin,a){delete st[b.code];delete USM[b.code];salva();saveU();liste();avvisaSblocco(b);
  linkSblocco(b,pin).then(function(u){SBL={b:b,u:u};area(a,pin)})}
 function applicaSblocco(code){var b=B.filter(function(x){return x.code===code})[0];if(!b||!st[code])return false;delete st[code];salva();liste();toast('Matteo ha riattivato il buono «'+b.t+'»: puoi riscuoterlo di nuovo.');return true}
-(function(){var q=new URLSearchParams(location.search).get('sblocca');if(!q)return;var p=q.split('.'),code=p[0],tok=p[1]||'';
- try{history.replaceState(null,'',location.pathname)}catch(e){}
- if(!(window.crypto&&crypto.subtle)||!HU[code]){toast('Link di sblocco non valido.');return}
- sha(tok).then(function(h){if(h===HU[code]){if(!applicaSblocco(code))toast('Questo buono è già disponibile.')}else toast('Link di sblocco non valido.')})})();
+(function(){var q=new URLSearchParams(location.search).get('sblocca');if(!q)return;try{history.replaceState(null,'',location.pathname)}catch(e){}
+ if(!(window.crypto&&crypto.subtle)){toast('Link di sblocco non valido.');return}
+ var voci=q.split(',').filter(Boolean),fatti=0,ko=0,fin=0;
+ function chiudi(){if(++fin<voci.length)return;if(fatti){salva();liste();toast(fatti===1?'Matteo ha riattivato un buono: puoi riscuoterlo di nuovo.':'Matteo ha riattivato '+fatti+' buoni: puoi riscuoterli di nuovo.')}else toast(ko?'Link di sblocco non valido.':'Questi buoni sono già disponibili.')}
+ voci.forEach(function(v){var p=v.split('.'),code=p[0],tok=p[1]||'';if(!HU[code]){ko++;chiudi();return}
+  sha(tok).then(function(h){if(h===HU[code]){if(st[code]){delete st[code];fatti++}}else ko++;chiudi()})})})();
 // Sincronizzazione tra dispositivi: il Worker è la fonte dei buoni usati
 var MISS={},WS={};try{WS=JSON.parse(localStorage.getItem('wseen')||'{}')}catch(e){}
+var APPL={};try{APPL=JSON.parse(localStorage.getItem('appl')||'{}')}catch(e){}
+function sincSbloccati(){return fetch(WORKER_URL+'/sbloccati').then(function(r){return r.json()}).then(function(d){
+ if(!d||!d.ok||!Array.isArray(d.sbloccati))return;var sb=[];
+ d.sbloccati.forEach(function(u){if(!u||!/^MS-[A-Z0-9]{4}$/.test(u.id)||(APPL[u.id]||0)>=u.ts)return;APPL[u.id]=u.ts;
+  if((st[u.id]||USM[u.id])&&u.ts>(+REQ[u.id]||0)){delete st[u.id];delete USM[u.id];sb.push(u.id)}});
+ try{localStorage.setItem('appl',JSON.stringify(APPL))}catch(e){}
+ if(sb.length){salva();saveU();liste();toast(sb.length===1?'Matteo ha riattivato un buono: puoi riscuoterlo di nuovo.':'Matteo ha riattivato '+sb.length+' buoni.')}}).catch(function(){})}
 function sincUsati(){
- return fetch(WORKER_URL+'/usati',{headers:{'X-App-Key':APP_KEY}}).then(function(r){return r.json()}).then(function(d){
+ sincSbloccati();return fetch(WORKER_URL+'/usati',{headers:{'X-App-Key':APP_KEY}}).then(function(r){return r.json()}).then(function(d){
   if(!d||!d.ok||!Array.isArray(d.usati))return;
   var now={},ch=false,sb=[];
   d.usati.forEach(function(u){
@@ -897,21 +918,26 @@ function area(a,pin){
  n.appendChild(document.createTextNode('Le richieste arrivano sul bot Telegram. Tocca «Visto ✓» sui buoni e «Approva» o «Rifiuta» sui coupon di Eliana.'));
  var pr=el('button','ghost','Invia notifica di prova');pr.style.marginTop='10px';pr.addEventListener('click',function(){pr.textContent='Invio…';invia('Prova: le notifiche funzionano ✓','PROVA').then(function(ok){pr.textContent=ok?'Inviata ✓':'Non partita: '+(NERR||'riprova')})});
  n.appendChild(el('br'));n.appendChild(pr);a.appendChild(n);
+ var ws=el('p','meta','Controllo il collegamento con il Worker…');a.appendChild(ws);wdiag().then(function(t){ws.textContent=t});
+ if(SBLT){var s2=el('div','msg');s2.appendChild(el('strong',null,'Tutti i buoni riattivati'));s2.appendChild(el('br'));s2.appendChild(document.createTextNode('Eliana li riceve appena apre l’app. Per esserne sicuro, mandale il link:'));
+  var w2=el('a','btn','Manda il link su WhatsApp');w2.href='https://wa.me/?text='+encodeURIComponent('Ho riattivato tutti i tuoi buoni. Toccando questo link tornano disponibili: '+SBLT);w2.target='_blank';w2.rel='noopener';w2.style.marginTop='10px';s2.appendChild(el('br'));s2.appendChild(w2);a.appendChild(s2)}
  if(SBL){var s=el('div','msg');s.appendChild(el('strong',null,'Buono «'+SBL.b.t+'» riattivato'));s.appendChild(el('br'));s.appendChild(document.createTextNode('Eliana lo riceve appena apre l’app (entro 12 ore). Per esserne sicuro, mandale il link:'));
   var w=el('a','btn','Manda il link su WhatsApp');w.href='https://wa.me/?text='+encodeURIComponent('Ho riattivato il tuo buono «'+SBL.b.t+'». Toccando questo link torna disponibile: '+SBL.u);w.target='_blank';w.rel='noopener';w.style.marginTop='10px';s.appendChild(el('br'));s.appendChild(w);a.appendChild(s)}
  var nu=B.filter(usato).length;a.appendChild(el('p','meta','Buoni usati da Eliana: '+nu+' su '+B.length));
  var ag=el('button','ghost','Aggiorna dalle notifiche ricevute');ag.style.marginBottom='8px';ag.addEventListener('click',function(){ag.textContent='Controllo…';storico().then(function(n){NOTA='Aggiornamento tramite Worker Telegram attivo.';area(a,pin)})});if(NOTA)a.appendChild(el('p','meta',NOTA));a.appendChild(ag);
- var dt=el('details');dt.appendChild(el('summary',null,'Tutti i codici'));
+ var dt=el('details');dt.appendChild(el('summary',null,'Tutti i codici: segna usato o sblocca'));
  B.forEach(function(b){var u=usato(b),r=el('div','it'+(u?' off':''));r.appendChild(ic('ic',b));var d=el('div');d.appendChild(el('strong',null,b.t));d.appendChild(el('br'));d.appendChild(el('span',null,b.code+(u?' · '+quando(b):'')));r.appendChild(d);
-  if(!u){var sg=el('button','ghost','Segna usato');sg.style.marginLeft='auto';sg.addEventListener('click',function(){USM[b.code]=Date.now();saveU();area(a,pin)});r.appendChild(sg)}
+  var ac=el('div','acts');ac.style.marginLeft='auto';ac.style.flexWrap='nowrap';
+  if(!u){var sg=el('button','ghost','Segna usato');sg.addEventListener('click',function(){USM[b.code]=Date.now();saveU();area(a,pin)});ac.appendChild(sg)}
+  var sl=el('button','ghost','Sblocca');sl.addEventListener('click',function(){sbloccaUno(b,pin,a)});ac.appendChild(sl);r.appendChild(ac);
   dt.appendChild(r)});
  a.appendChild(dt);
  var us=B.filter(usato);
- if(!us.length){a.appendChild(el('p','meta','Nessun buono da sbloccare.'));return}
+ if(!us.length)a.appendChild(el('p','meta','Nessun buono segnato come usato su questo telefono. Se su Eliana ne risulta uno usato, aprilo in «Tutti i codici» e tocca «Sblocca».'));
  us.forEach(function(b){var r=el('div','row');r.style.margin='8px 0';r.style.alignItems='center';
   r.appendChild(el('span',null,b.code+' · '+b.t));
   var s=el('button','ghost','Sblocca');s.addEventListener('click',function(){sbloccaUno(b,pin,a)});r.appendChild(s);a.appendChild(r)});
- var t=el('button',null,'Sblocca tutti');t.addEventListener('click',function(){us.forEach(function(b){avvisaSblocco(b)});st={};USM={};salva();saveU();liste();area(a,pin)});a.appendChild(t);
+ var t=el('button',null,'Sblocca tutti (anche su Eliana)');t.style.marginTop='8px';t.addEventListener('click',function(){sbloccaTutti(pin,a)});a.appendChild(t);
 }
 setInterval(function(){var a=$('area');if(document.hidden||!window.__apin||!a||!a.textContent)return;storico().then(function(n){if(n>0)area(a,window.__apin)})},15000);
 $('entra').addEventListener('click',function(){
