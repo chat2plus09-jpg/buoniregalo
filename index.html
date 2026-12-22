@@ -471,6 +471,26 @@ ol.st li{padding-left:74px;min-height:76px}
 :root[data-pal="classico"]{--intro:#0C1A13;--introtxt:#BFE3CC}
 .intro{background:radial-gradient(62% 48% at 50% 40%,color-mix(in srgb,var(--intro) 72%,#E4B965 24%),var(--intro) 78%)}
 .intro .p1{color:var(--introtxt)}
+
+/* ===== Più leggero e dimensione regolabile ===== */
+main{zoom:var(--ui,1)}
+.top{position:relative;z-index:40}
+[data-lite="1"] .fx{display:none}
+[data-lite="1"] .tile,[data-lite="1"] .tile:hover,[data-lite="1"] .tile.on,[data-lite="1"] .it,[data-lite="1"] .cpv{transform:none!important;transform-style:flat}
+[data-lite="1"] .tile .tb,[data-lite="1"] .tile .tt{transform:none}
+[data-lite="1"] .tkt{transform:none}
+[data-lite="1"] .rv{transform:none;transition:opacity .5s}
+[data-lite="1"] .hero h1,[data-lite="1"] .box,[data-lite="1"] .tile{animation-duration:.01s}
+[data-lite="1"] .np{will-change:auto}
+
+#snow2{position:fixed;inset:0;pointer-events:none;z-index:40;overflow:hidden}
+#snow2 i{position:absolute;top:-10px;left:var(--x);width:var(--s);height:var(--s);border-radius:50%;background:var(--flake);opacity:var(--o);will-change:transform;animation:fall var(--d) linear infinite;animation-delay:var(--l)}
+@keyframes fall{to{transform:translate3d(var(--dx),calc(100vh + 20px),0)}}
+@media (prefers-reduced-motion:reduce){#snow2{display:none}}
+
+/* modalità minima: solo grafica ferma */
+[data-min="1"] #snow2,[data-min="1"] .hz,[data-min="1"] .fx,[data-min="1"] .sk{display:none}
+[data-min="1"] main *{animation:none!important}
 </style>
 </head>
 <body>
@@ -501,8 +521,9 @@ ol.st li{padding-left:74px;min-height:76px}
 <p class="sub" style="font-size:14px">Dopo il tramonto la pagina si scalda e le animazioni rallentano.</p>
 <p class="meta" style="margin:14px 0 6px">Neve</p><div class="chips"><button class="chip" id="nevebtn">Rimuovi la neve</button></div>
 <p class="meta" style="margin:14px 0 6px">Luci di Natale</p><div class="rng"><input type="range" id="luxr" min="0" max="100" step="5" value="80" aria-label="Intensità delle lucine"><span id="luxv">80%</span></div>
+<p class="meta" style="margin:14px 0 6px">Dimensione</p><div class="chips" id="uic"><button class="chip" data-u="compatta">Compatta</button><button class="chip" data-u="media">Media</button><button class="chip" data-u="grande">Grande</button></div>
 <p class="meta" style="margin:14px 0 6px">Colori</p><div class="chips pal" id="palc"><button class="chip" data-p="rubino">Rubino</button><button class="chip" data-p="bosco">Bosco</button><button class="chip" data-p="notte">Notte</button><button class="chip" data-p="classico">Classico</button></div>
-<p class="meta" style="margin:14px 0 6px">Effetti grafici</p><div class="chips" id="fxc"><button class="chip" data-f="auto">Automatici</button><button class="chip" data-f="lite">Leggeri</button><button class="chip" data-f="full">Completi</button></div>
+<p class="meta" style="margin:14px 0 6px">Effetti grafici</p><div class="chips" id="fxc"><button class="chip" data-f="auto">Automatici</button><button class="chip" data-f="lite">Leggeri</button><button class="chip" data-f="min">Minimi</button><button class="chip" data-f="full">Completi</button></div>
 <div class="chips" id="lmc"><button class="chip" data-m="chase">Rincorsa</button><button class="chip" data-m="fade">Dissolvenza</button><button class="chip" data-m="twinkle">Scintillio</button><button class="chip" data-m="steady">Fisse</button></div>
 <p class="meta" style="margin:14px 0 6px">Avvisi sul telefono (facoltativo)</p>
 <div class="chips"><button class="chip" id="avvbtn">Attiva gli avvisi</button></div><p class="sub" id="avvst" style="font-size:14px"></p>
@@ -947,11 +968,15 @@ $('entra').addEventListener('click',function(){
 });
 
 </script>
-<script>(function(){var f=window.SET&&window.SET.fx,l=f==='lite'?true:f==='full'?false:(innerWidth<640||(navigator.hardwareConcurrency||8)<=4||(navigator.deviceMemory||8)<=4);window.__LITE=l;document.documentElement.setAttribute('data-lite',l?'1':'0')})();</script>
+<script>(function(){var f=window.SET&&window.SET.fx,l=(f==='lite'||f==='min')?true:f==='full'?false:(innerWidth<640||(navigator.hardwareConcurrency||8)<=4||(navigator.deviceMemory||8)<=4);window.__LITE=l;window.__MIN=(f==='min');document.documentElement.setAttribute('data-lite',l?'1':'0');if(f==='min')document.documentElement.setAttribute('data-min','1')})();</script>
 <script>
 (function(){
  var rm=matchMedia('(prefers-reduced-motion:reduce)').matches,c=document.getElementById('snow'),LT=window.__LITE;
  if(rm){if(c)c.remove();return}
+ if(LT){c.remove();var hh=document.createElement('div');hh.id='snow2';hh.setAttribute('aria-hidden','true');
+  for(var k=0;k<16;k++){var f=document.createElement('i');f.style.cssText='--x:'+(Math.random()*100).toFixed(1)+'%;--s:'+(1.6+Math.random()*2.6).toFixed(1)+'px;--d:'+(9+Math.random()*9).toFixed(1)+'s;--l:-'+(Math.random()*14).toFixed(1)+'s;--dx:'+((Math.random()*60-30)|0)+'px;--o:'+(.45+Math.random()*.45).toFixed(2);hh.appendChild(f)}
+  document.body.appendChild(hh);
+  setInterval(function(){var g=window.__gust||0;window.__gust=g>.01?g*.9:0;hh.style.display=(window.SET&&window.SET.neve==='off')?'none':''},300);return}
  var x=c.getContext('2d'),W,H,P=[],dpr=Math.min(window.devicePixelRatio||1,2),col='rgba(255,255,255,.85)',f=0,off=false,
      hero=document.querySelector('.hero'),PX=0,PY=0,tx=0,ty=0,last=0,cur=null,ta=0;
  function rs(){W=innerWidth;H=innerHeight;c.width=W*dpr;c.height=H*dpr;x.setTransform(dpr,0,0,dpr,0,0);
@@ -1048,7 +1073,7 @@ $('entra').addEventListener('click',function(){
  function q(p0,c,p1,t){return[(1-t)*(1-t)*p0[0]+2*(1-t)*t*c[0]+t*t*p1[0],(1-t)*(1-t)*p0[1]+2*(1-t)*t*c[1]+t*t*p1[1]]}
  function wire(path){return '<path d="'+path+'" fill="none" stroke="#173d29" stroke-width="2.4"/><path d="'+path+'" fill="none" stroke="#2c7a4b" stroke-width="6" stroke-linecap="round" stroke-dasharray="1.2 3.4" opacity=".85"/><path d="'+path+'" fill="none" stroke="#1d5a38" stroke-width="4" stroke-linecap="round" stroke-dasharray="1 5" stroke-dashoffset="2"/>'}
  /* festone in cima + due diagonali (ipotenusa) che tagliano gli angoli */
- function top(){var c=document.getElementById('lt');if(!c)return;var W=Math.max(320,innerWidth),D=Math.round(window.__LITE?Math.min(72,W*.19):Math.min(168,W*.34)),
+ function top(){var c=document.getElementById('lt');if(!c)return;var W=Math.max(320,innerWidth),D=Math.round(window.__LITE?Math.min(104,W*.27):Math.min(168,W*.34)),
    cnt=Math.max(2,Math.round((W-2*D)/(window.__LITE?50:34))),st=(W-2*D)/cnt,H=D+40,i,k,idx=0,g='',p='M'+D+' 4';
   for(i=0;i<cnt;i++)p+=' Q'+(D+i*st+st/2)+' 22 '+(D+(i+1)*st)+' 4';
   var pl='M3 '+D+' Q'+(D/2+10)+' '+(D/2+26)+' '+D+' 4',pr='M'+(W-3)+' '+D+' Q'+(W-D/2-10)+' '+(D/2+26)+' '+(W-D)+' 4';
@@ -1110,7 +1135,7 @@ $('entra').addEventListener('click',function(){
    o.w+=acc*dt;o.th+=o.w*dt;if(o.th>1.4){o.th=1.4;o.w*=-.4}if(o.th<-1.4){o.th=-1.4;o.w*=-.4}
    o.b.style.transform='rotate('+(o.th*57.3).toFixed(2)+'deg)'});
   requestAnimationFrame(step)}
- if(!rm)requestAnimationFrame(step);
+ if(!rm&&!window.__MIN)requestAnimationFrame(step);
  window.__xm={ding:ding,spark:spark};
 })();
 </script>
@@ -1136,11 +1161,12 @@ $('entra').addEventListener('click',function(){
   if(!document.hidden)bs.forEach(function(o){
    if(!o.seen&&o.li.classList.contains('in')){o.seen=true;o.w=(o.k%2?-1:1)*1.7}
    if(o.drag){o.b.style.transform='rotate('+(o.th*57.3).toFixed(1)+'deg)';return}
-   var w2=900/(o.l+28),acc=-w2*Math.sin(o.th)-.5*o.w+.4*Math.sin(ts/1500+o.ph)-(window.__gust||0)*3;
+   var g=window.__gust||0;if(window.__LITE&&!g&&Math.abs(o.w)<.04&&Math.abs(o.th)<.004){if(!o.z){o.z=1;o.b.style.transform='none'}return}o.z=0;
+   var w2=900/(o.l+28),acc=-w2*Math.sin(o.th)-.5*o.w+(window.__LITE?0:.4*Math.sin(ts/1500+o.ph))-g*3;
    o.w+=acc*dt;o.th+=o.w*dt;if(o.th>.9){o.th=.9;o.w*=-.4}if(o.th<-.9){o.th=-.9;o.w*=-.4}
    o.b.style.transform='rotate('+(o.th*57.3).toFixed(2)+'deg)'});
   requestAnimationFrame(step)}
- if(!rm&&bs.length)requestAnimationFrame(step);
+ if(!rm&&!window.__MIN&&bs.length)requestAnimationFrame(step);
 })();
 </script>
 <script>
@@ -1220,6 +1246,15 @@ $('entra').addEventListener('click',function(){
  var it=document.getElementById('intro');if(it)new MutationObserver(sync).observe(it,{attributes:true,attributeFilter:['class']});
  try{var q=matchMedia('(prefers-color-scheme:dark)');if(q.addEventListener)q.addEventListener('change',sync)}catch(e){}
  sync();
+})();
+</script>
+<script>
+(function(){
+ var R=document.documentElement,ch=[].slice.call(document.querySelectorAll('#uic .chip')),Z={compatta:.8,media:.9,grande:1};
+ function cur(){var u=window.SET&&window.SET.ui;return Z[u]?u:(innerWidth<640?'media':'grande')}
+ function ap(){var u=cur();R.style.setProperty('--ui',Z[u]);ch.forEach(function(c){c.classList.toggle('on',c.getAttribute('data-u')===u)})}
+ ch.forEach(function(c){c.addEventListener('click',function(){if(window.SET){window.SET.ui=c.getAttribute('data-u');try{saveSet()}catch(e){}}ap()})});
+ ap();
 })();
 </script>
 </body>
