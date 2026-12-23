@@ -6,7 +6,7 @@
 <title>Riscuoti il tuo massaggio</title>
 <meta name="claude:search" content="Pagina per riscuotere buoni massaggio inserendo il codice stampato sul coupon. Mostra il tipo di massaggio e la durata, poi prepara un messaggio WhatsApp con la richiesta. Stile natalizio ed elegante in rosso, oro e verde, con neve che cade e una foto in bianco e nero.">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<link rel="manifest" href="manifest.webmanifest">
+<link rel="manifest" href="manifest.webmanifest" crossorigin="use-credentials">
 <meta name="theme-color" content="#17090E">
 <script>try{var _q=JSON.parse(localStorage.getItem('imp')||'{}');if(_q.pal)document.documentElement.setAttribute('data-pal',_q.pal)}catch(e){}</script>
 <link rel="apple-touch-icon" href="icons/apple-touch-icon.png">
@@ -402,6 +402,7 @@ ol.st li{padding-left:74px;min-height:76px}
 [data-lite="1"] .bb3,[data-lite="1"] .gar{translate:none}
 [data-lite="1"] #v-crea::before{transform:none}
 [data-lite="1"] .tile{transform-style:flat}
+[data-lite="1"] .tabs{background:color-mix(in srgb,var(--card) 97%,transparent)}
 [data-lite="1"] .bb3 b:nth-child(even){display:none}
 [data-lite="1"] .luci-top svg,[data-lite="1"] .gar{shape-rendering:optimizeSpeed}
 [data-lite="1"] .box,[data-lite="1"] .tkt,[data-lite="1"] ol.st li,[data-lite="1"] details{box-shadow:0 10px 18px -14px rgba(60,10,20,.5)}
@@ -491,6 +492,32 @@ main{zoom:var(--ui,1)}
 /* modalità minima: solo grafica ferma */
 [data-min="1"] #snow2,[data-min="1"] .hz,[data-min="1"] .fx,[data-min="1"] .sk{display:none}
 [data-min="1"] main *{animation:none!important}
+
+/* ===== Pacco regalo, buono a sorpresa, quando lo vuoi ===== */
+.tkt.wrapped{display:none}
+.gift{text-align:center;padding:14px 0 6px;cursor:pointer;-webkit-tap-highlight-color:transparent;outline:0}
+.gift p{margin:12px 0 0;font:800 12px 'Nunito Sans',sans-serif;letter-spacing:.2em;text-transform:uppercase;color:var(--brass);transition:opacity .3s}
+.gx{position:relative;width:164px;height:156px;margin:0 auto;perspective:700px;animation:gwob 2.8s ease-in-out infinite}
+@keyframes gwob{0%,100%{transform:rotateY(-14deg) rotateX(4deg)}50%{transform:rotateY(14deg) rotateX(4deg)}}
+.gbox{position:absolute;left:14px;right:14px;bottom:0;height:100px;border-radius:9px;background:linear-gradient(180deg,var(--green),color-mix(in srgb,var(--green) 52%,#000));box-shadow:inset -12px 0 20px rgba(0,0,0,.3),inset 6px 0 12px rgba(255,255,255,.1),0 26px 26px -14px rgba(0,0,0,.65)}
+.gbox:before,.glid:before{content:'';position:absolute;left:50%;top:0;bottom:0;width:24px;margin-left:-12px;background:linear-gradient(90deg,#c8982f,#fbeab5 45%,#b8892b)}
+.glid{position:absolute;left:4px;right:4px;bottom:94px;height:36px;border-radius:8px;background:linear-gradient(180deg,color-mix(in srgb,var(--green) 78%,#fff),var(--green));box-shadow:0 10px 12px -6px rgba(0,0,0,.5);transform-origin:20% 100%;transition:transform .75s cubic-bezier(.3,1.4,.5,1),opacity .5s .45s}
+.bw1,.bw2{position:absolute;top:-26px;left:50%;width:36px;height:28px;border:6px solid #E7BE63;border-radius:50% 50% 50% 4px;box-shadow:0 2px 3px rgba(0,0,0,.35)}
+.bw1{transform:translateX(-96%) rotate(-14deg)}.bw2{transform:translateX(-4%) rotate(14deg) scaleX(-1)}
+.gglow{position:absolute;left:50%;top:38%;width:20px;height:20px;margin:-10px;border-radius:50%;background:radial-gradient(circle,#fff6c8,rgba(255,215,120,0) 70%);opacity:0;pointer-events:none}
+.gift.open .glid{transform:translateY(-84px) rotate(-26deg);opacity:0}
+.gift.open .gx{animation:gshk .5s}
+.gift.open .gglow{animation:gglw 1s ease-out forwards}
+.gift.open p{opacity:0}
+@keyframes gshk{20%{transform:translateX(-5px) rotate(-3deg)}40%{transform:translateX(5px) rotate(3deg)}60%{transform:translateX(-3px)}}
+@keyframes gglw{0%{opacity:.95;transform:scale(0)}100%{opacity:0;transform:scale(16)}}
+.sorpw{text-align:center;margin:4px 0 14px}
+#sorp{background:linear-gradient(135deg,#E7BE63,#B8892B);color:#3a2606;box-shadow:0 1px 0 rgba(255,255,255,.5) inset,0 -3px 0 rgba(0,0,0,.2) inset,0 14px 20px -12px #B8892B;letter-spacing:.04em}
+#sorp:disabled{opacity:.7}
+.tile.hl{outline:3px solid var(--brass);outline-offset:2px;transform:scale(1.05);z-index:2;position:relative;box-shadow:0 0 22px color-mix(in srgb,var(--brass) 60%,transparent)}
+.qw{margin:12px 0 4px}
+.qw input[type=datetime-local]{width:100%;margin-top:8px;font:700 16px 'Nunito Sans',sans-serif;letter-spacing:0;text-transform:none;padding:12px;border-radius:12px;background:color-mix(in srgb,var(--bg) 88%,#000);color:var(--ink);border:1.5px solid color-mix(in srgb,var(--brass) 40%,var(--line))}
+@media (prefers-reduced-motion:reduce){.gx{animation:none}.gift.open .gx,.gift.open .gglow{animation:none}}
 </style>
 </head>
 <body>
@@ -538,7 +565,7 @@ main{zoom:var(--ui,1)}
 <section id="v-scegli" hidden>
 <p class="sub" style="text-align:center">Tocca il massaggio che ti piace: qui trovi il codice anche senza il buono stampato.</p>
 <p class="sub" style="text-align:center;font-size:14px">Accessori che puoi trovare: tisana calda, candele, crema profumata (lavanda, arancio dolce, vaniglia), borsa dell’acqua calda, vino, musica soft, luce soffusa e, se ti va, melatonina.</p>
-<div class="chips" id="chips2"></div><div id="tiles"></div><div id="det"></div>
+<div class="sorpw"><button id="sorp" type="button">✦ Sorprendimi con un buono a caso</button></div><div class="chips" id="chips2"></div><div id="tiles"></div><div id="det"></div>
 </section>
 <section id="v-crea" hidden>
 <div class="hz" aria-hidden="true"><i style="left:3%;top:-14px;font-size:22px;animation-delay:-1s">♥</i><i style="right:5%;top:-10px;font-size:18px;animation-delay:-3s">♥</i><i style="right:3%;top:355px;font-size:16px;animation-delay:-5s">♥</i></div>
@@ -570,8 +597,8 @@ function el(tag,cls,txt){var e=document.createElement(tag);if(cls)e.className=cl
 function oggi(){return new Date().toLocaleDateString('it-IT',{day:'numeric',month:'long'})}
 function find(c){c=c.trim().toUpperCase().replace(/\s+/g,'');if(c.indexOf('-')<0&&c.indexOf('MS')===0)c='MS-'+c.slice(2);return B.filter(function(b){return b.code===c})[0]}
 function messaggio(b){var z=b.z.charAt(0).toLowerCase()+b.z.slice(1);return 'Matteoooo, è arrivato il momento del mio massaggio '+b.t+', '+b.d+', zona '+z+' (codice '+b.code+'). Daiiii su muoviti! '+String.fromCodePoint(0x1F981)}
-var CUSTOM='';
-function testo(b){var c=CUSTOM.trim();return c?c+'\n\n('+b.t+', '+b.d+' · codice '+b.code+')':messaggio(b)}
+var CUSTOM='',QUANDO='',QDATE=null,OPEN={};
+function testo(b){var c=CUSTOM.trim(),q=QUANDO?'\n\nQuando: '+QUANDO:'';return (c?c+'\n\n('+b.t+', '+b.d+' · codice '+b.code+')':messaggio(b))+q}
 function href(b){return 'https://wa.me/'+NUM+'?text='+encodeURIComponent(testo(b))}
 var RUG=new Audio('ruggito.mp3');RUG.preload='auto';
 (function(){var it=$('intro'),suono=false,fineT;
@@ -596,17 +623,35 @@ function vista(v){['home','scegli','crea'].forEach(function(k){$('v-'+k).hidden=
  document.querySelectorAll('.tab').forEach(function(t){t.classList.toggle('on',t.getAttribute('data-v')===v)});
  try{history.replaceState(null,'',v==='scegli'?'#scegli':v==='crea'?'#crea':location.pathname)}catch(e){}
  if(v==='scegli')scegli();if(v==='crea'){MINE.forEach(function(c){c.nuovo=false});saveM();badge();miei();poll()}}
+function sorprendi(){var bt=$('sorp'),L=ordinati().filter(function(b){return !st[b.code]});
+ if(!L.length){toast('Hai già usato tutti i buoni!');return}
+ bt.disabled=true;FIL2='';scegli();
+ var tl=[].slice.call(document.querySelectorAll('#tiles .tile:not(.off)')),pick=L[Math.floor(Math.random()*L.length)],
+     target=tl.filter(function(t){return t.getAttribute('data-c')===pick.code})[0],seq=[],i,k=0;
+ if(!target){bt.disabled=false;return}
+ for(i=0;i<16;i++)seq.push(tl[Math.floor(Math.random()*tl.length)]);seq.push(target);
+ (function step(){var pv=document.querySelector('#tiles .tile.hl');if(pv)pv.classList.remove('hl');var t=seq[k];t.classList.add('hl');
+  try{t.scrollIntoView({block:'center',behavior:'smooth'})}catch(e){}try{navigator.vibrate&&navigator.vibrate(6)}catch(e){}
+  if(++k<seq.length)setTimeout(step,80+k*k*1.4);else setTimeout(function(){t.classList.remove('hl');bt.disabled=false;t.click()},500)})()}
 function scegli(){
  var ch=$('chips2');ch.textContent='';
  ['Tutti','15 minuti','20 minuti','30 minuti'].forEach(function(t,i){var k=i?t:'';var c=el('button','chip'+(FIL2===k?' on':''),t);c.addEventListener('click',function(){FIL2=k;scegli()});ch.appendChild(c)});
  var g=$('tiles');g.textContent='';
  GROUPS.forEach(function(gr){var L=ordinati().filter(function(b){return cat(b)===gr&&(!FIL2||b.d===FIL2)});if(!L.length)return;
   g.appendChild(el('h4','gh',gr+' · '+L.length));var w=el('div','tiles');
-  L.forEach(function(b){var t=el('button','tile'+(b.code===SEL?' on':'')+(st[b.code]?' off':''));t.appendChild(ic('tb',b));t.appendChild(el('span','tt',b.t));t.appendChild(el('small',null,b.d));
+  L.forEach(function(b){var t=el('button','tile'+(b.code===SEL?' on':'')+(st[b.code]?' off':''));t.setAttribute('data-c',b.code);t.appendChild(ic('tb',b));t.appendChild(el('span','tt',b.t));t.appendChild(el('small',null,b.d));
    t.addEventListener('click',function(){SEL=b.code;scegli();dettaglio(b)});w.appendChild(t)});g.appendChild(w)});
 }
+function regalo(t,b){if(OPEN[b.code])return;t.classList.add('wrapped');
+ var g=el('div','gift');g.setAttribute('role','button');g.tabIndex=0;g.setAttribute('aria-label','Tocca il pacco per aprirlo');
+ g.innerHTML='<div class="gx"><div class="gbox"></div><div class="glid"><i class="bw1"></i><i class="bw2"></i></div><div class="gglow"></div></div><p>Tocca il pacco per aprirlo</p>';
+ t.parentNode.insertBefore(g,t);
+ function apri(){if(g.classList.contains('open'))return;OPEN[b.code]=1;g.classList.add('open');try{boom()}catch(e){}
+  var X=window.__xm||{};if(X.ding)X.ding(2);try{navigator.vibrate&&navigator.vibrate([18,40,18])}catch(e){}
+  setTimeout(function(){g.remove();t.classList.remove('wrapped');try{t.scrollIntoView({behavior:'smooth',block:'nearest'})}catch(e){}},950)}
+ g.addEventListener('click',apri);g.addEventListener('keydown',function(e){if(e.key==='Enter'||e.key===' '){e.preventDefault();apri()}})}
 function dettaglio(b){
- var d=$('det');d.textContent='';var t=biglietto(b);d.appendChild(t);var tk=t.querySelector('.tbd');
+ var d=$('det');d.textContent='';var t=biglietto(b);d.appendChild(t);regalo(t,b);var tk=t.querySelector('.tbd');
  var inc=el('ul','inc'),tx=b.x.toLowerCase();INC.forEach(function(k){if(k[0].test(tx))inc.appendChild(el('li',null,k[1]))});if(inc.children.length){tk.appendChild(el('p','meta','Cosa aspettarti'));tk.appendChild(inc)}
  tk.appendChild(el('p','meta','Il tuo codice'));
  var cd=el('div','cd');b.code.split('').forEach(function(ch,i){var sp=el('span',null,ch);sp.style.animationDelay=(i*90)+'ms';cd.appendChild(sp)});tk.appendChild(cd);
@@ -618,6 +663,7 @@ function dettaglio(b){
  try{d.scrollIntoView({behavior:'smooth',block:'nearest'})}catch(e){}
 }
 document.querySelectorAll('.tab').forEach(function(t){t.addEventListener('click',function(){vista(t.getAttribute('data-v'))})});
+$('sorp').addEventListener('click',sorprendi);
 var RESP='risposte-49ea6c8bb30a',BASE=location.origin+location.pathname.replace(/[^\/]*$/,'');
 var MINE=[];try{MINE=JSON.parse(localStorage.getItem('mine')||'[]')}catch(e){}
 MINE.forEach(function(c){if(!c.ok&&!c.usato&&c.stato==='pronto')c.stato='attesa'});
@@ -836,18 +882,34 @@ function wa(b,onclick){
   l.addEventListener('click',onclick);
   return l;
 }
+function scaricaIcs(b,d){var p=function(n){return('0'+n).slice(-2)},f=function(x){return x.getFullYear()+p(x.getMonth()+1)+p(x.getDate())+'T'+p(x.getHours())+p(x.getMinutes())+'00'},
+ e=new Date(d.getTime()+(parseInt(b.d,10)||30)*60000),stamp=new Date().toISOString().replace(/[-:]/g,'').split('.')[0]+'Z',
+ L=['BEGIN:VCALENDAR','VERSION:2.0','PRODID:-//Buoni di Eliana//IT','BEGIN:VEVENT','UID:'+b.code+'-'+d.getTime()+'@buoni','DTSTAMP:'+stamp,'DTSTART:'+f(d),'DTEND:'+f(e),'SUMMARY:Massaggio con Matteo – '+b.t,'DESCRIPTION:Buono '+b.code+' ('+b.d+')','BEGIN:VALARM','TRIGGER:-PT30M','ACTION:DISPLAY','DESCRIPTION:Tra poco il tuo massaggio','END:VALARM','END:VEVENT','END:VCALENDAR'];
+ var u=URL.createObjectURL(new Blob([L.join('\r\n')],{type:'text/calendar'})),a=document.createElement('a');a.href=u;a.download='massaggio-'+b.code+'.ics';document.body.appendChild(a);a.click();setTimeout(function(){a.remove();URL.revokeObjectURL(u)},1500)}
 function esito(){
  var o=$('esito');o.textContent='';var v=$('cod').value;if(!v.trim()){o.appendChild(el('p','err','Scrivi il codice che trovi sul buono.'));$('cod').focus();return}
  var b=find(v);
  if(!b){o.appendChild(el('p','err','Codice non valido. Controlla di averlo scritto come sul buono.'));return}
  if(st[b.code]){o.appendChild(el('p','err','Questo buono è già stato richiesto il '+st[b.code]+'.'));return}
- var tkt=biglietto(b);o.appendChild(tkt);o=tkt.querySelector('.tbd');
+ var tkt=biglietto(b);o.appendChild(tkt);regalo(tkt,b);o=tkt.querySelector('.tbd');
  CUSTOM='';var mg=el('div','msg',messaggio(b));o.appendChild(mg);
  var sc=el('div','chips'),c1=el('button','chip on','Messaggio pronto'),c2=el('button','chip','Scrivi il tuo'),ta=el('textarea');
  ta.hidden=true;ta.maxLength=240;ta.rows=3;ta.placeholder='Scrivi cosa vuoi dire a Matteo…';ta.setAttribute('aria-label','Il tuo messaggio');
- c1.addEventListener('click',function(){CUSTOM='';ta.hidden=true;c1.className='chip on';c2.className='chip';mg.textContent=messaggio(b)});
+ c1.addEventListener('click',function(){CUSTOM='';ta.hidden=true;c1.className='chip on';c2.className='chip';mg.textContent=testo(b)});
  c2.addEventListener('click',function(){ta.hidden=false;c2.className='chip on';c1.className='chip';ta.focus();CUSTOM=ta.value;mg.textContent=testo(b)});
  ta.addEventListener('input',function(){CUSTOM=ta.value;mg.textContent=testo(b)});
+ QUANDO='';QDATE=null;
+ var qw=el('div','qw');qw.appendChild(el('p','meta','Quando lo vuoi?'));
+ var qc=el('div','chips'),qi=el('input');qi.type='datetime-local';qi.hidden=true;qi.setAttribute('aria-label','Data e ora');
+ function fmt(d){return d.toLocaleString('it-IT',{weekday:'long',day:'numeric',month:'long',hour:'2-digit',minute:'2-digit'})}
+ function setQ(k,btn){var n=new Date(),d=null,t='';
+  if(k==='st'){d=new Date(n.getFullYear(),n.getMonth(),n.getDate(),21,0);if(d<n)d.setDate(d.getDate()+1);t=fmt(d)}
+  else if(k==='dm'){d=new Date(n.getFullYear(),n.getMonth(),n.getDate()+1,21,0);t=fmt(d)}
+  else if(k==='sc'){if(qi.value){d=new Date(qi.value);t=isNaN(d)?'':fmt(d);if(isNaN(d))d=null}}
+  QUANDO=t;QDATE=d;qi.hidden=k!=='sc';[].forEach.call(qc.children,function(x){x.classList.toggle('on',x===btn)});mg.textContent=testo(b)}
+ [['Appena puoi','ap'],['Stasera','st'],['Domani sera','dm'],['Scegli data e ora','sc']].forEach(function(p,i){var c=el('button','chip'+(i?'':' on'),p[0]);c.addEventListener('click',function(){setQ(p[1],c);if(p[1]==='sc')try{qi.focus()}catch(e){}});qc.appendChild(c)});
+ qi.addEventListener('change',function(){setQ('sc',qc.children[3])});
+ qw.appendChild(qc);qw.appendChild(qi);o.appendChild(qw);
  sc.appendChild(c1);sc.appendChild(c2);o.appendChild(sc);o.appendChild(ta);
  var a=el('div','acts');
 var inv=el('button',null,'Invia la richiesta a Matteo');
@@ -858,7 +920,7 @@ inv.addEventListener('click',function(){
       st[b.code]=oggi();salva();o.textContent='';boom();
       o.appendChild(el('p','meta','Richiesta inviata a Matteo su Telegram!'));var vs=el('p','vis');vs.setAttribute('data-c',b.code);vs.textContent=statoVisto(b.code);o.appendChild(vs);
       o.appendChild(el('p',null,'Se preferisci, puoi mandare il messaggio anche su WhatsApp qui sotto.'));
-      var w=wa(b,function(){});var ac=el('div','acts');ac.appendChild(w);
+      var w=wa(b,function(){});var ac=el('div','acts');ac.appendChild(w);if(QDATE){var cb=el('button','ghost','Aggiungi al calendario');cb.addEventListener('click',function(){scaricaIcs(b,QDATE)});ac.appendChild(cb)}
       var r=el('button','ghost','Annulla richiesta');r.addEventListener('click',function(){delete st[b.code];salva();tkt.remove();liste()});ac.appendChild(r);
       o.appendChild(ac);liste();poll();
     }else{
